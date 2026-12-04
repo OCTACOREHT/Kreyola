@@ -89,6 +89,7 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
+<<<<<<< HEAD
             VALUE "CompanyName", "com.example" "\0"
             VALUE "FileDescription", "kreyola_app" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
@@ -96,6 +97,15 @@ BEGIN
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
             VALUE "OriginalFilename", "kreyola_app.exe" "\0"
             VALUE "ProductName", "kreyola_app" "\0"
+=======
+            VALUE "CompanyName", "com.octacoreht" "\0"
+            VALUE "FileDescription", "kreyola" "\0"
+            VALUE "FileVersion", VERSION_AS_STRING "\0"
+            VALUE "InternalName", "kreyola" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.octacoreht. All rights reserved." "\0"
+            VALUE "OriginalFilename", "kreyola.exe" "\0"
+            VALUE "ProductName", "kreyola" "\0"
+>>>>>>> origin/main
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
