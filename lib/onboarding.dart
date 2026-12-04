@@ -1,28 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// First-run introduction. Persistence is owned by the caller.
+import 'theme.dart';
+
+/// Premye eksperyans itilizatè a (Onboarding KREYOLA).
 class WelcomeOnboarding extends StatefulWidget {
   const WelcomeOnboarding({required this.onComplete, super.key});
 
-  final void Function(String name, int age) onComplete;
+  final void Function(String name, int age, String goal, String level)
+  onComplete;
 
   @override
   State<WelcomeOnboarding> createState() => _WelcomeOnboardingState();
 }
 
 class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
-  static const _orange = Color(0xFFFF9800);
-  static const _orangeDark = Color(0xFFD87D00);
-  static const _ink = Color(0xFF172238);
-  static const _muted = Color(0xFF667085);
-  static const _border = Color(0xFFE0E6ED);
-
   final _ageController = TextEditingController();
   final _nameController = TextEditingController();
   int _step = 0;
-  bool _languageSelected = false;
+  String _selectedGoal = 'Pou pale chak jou';
+  String _selectedLevel = 'Debitan';
   String? _error;
+
+  static const _goals = [
+    'Pou lekòl ak etid',
+    'Pou pale chak jou',
+    'Pou travay ak pwofesyon',
+    'Pou dekouvri kilti ayisyèn',
+  ];
+
+  static const _levels = [
+    ('Debitan', 'Mwen fèk ap kòmanse'),
+    ('Entèmedyè', 'Mwen konprann, mwen vle pale pi byen'),
+    ('Avanse', 'Mwen pale deja, mwen vle pèfeksyone l'),
+  ];
 
   @override
   void dispose() {
@@ -41,25 +52,25 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
   }
 
   void _next() {
-    if (_step == 1 && !_languageSelected) {
-      setState(() => _error = 'Chwazi kreyòl ayisyen pou kontinye.');
-      return;
-    }
-    if (_step == 2) {
+    if (_step == 1) {
       final age = int.tryParse(_ageController.text.trim());
       if (age == null || age < 3 || age > 120) {
         setState(() => _error = 'Mete yon laj ant 3 ak 120 an.');
         return;
       }
     }
-    if (_step == 3) {
+    if (_step == 2) {
       final name = _nameController.text.trim().replaceAll(RegExp(r'\s+'), ' ');
       if (name.isEmpty) {
-        setState(() => _error = 'Ekri non ou pou kontinye.');
+        setState(() => _error = 'Ekri prenon ou pou kontinye.');
         return;
       }
+    }
+    if (_step == 3) {
+      final name = _nameController.text.trim().replaceAll(RegExp(r'\s+'), ' ');
+      final age = int.parse(_ageController.text.trim());
       FocusScope.of(context).unfocus();
-      widget.onComplete(name, int.parse(_ageController.text.trim()));
+      widget.onComplete(name, age, _selectedGoal, _selectedLevel);
       return;
     }
     FocusScope.of(context).unfocus();
@@ -73,7 +84,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
   Widget build(BuildContext context) {
     final isWelcome = _step == 0;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: KreyolaColors.background,
       resizeToAvoidBottomInset: true,
       body: SafeArea(
         child: LayoutBuilder(
@@ -92,8 +103,8 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (!isWelcome) _progressHeader() else _brand(),
-                      SizedBox(height: isWelcome ? 42 : 36),
+                      if (!isWelcome) _progressHeader(),
+                      SizedBox(height: isWelcome ? 16 : 28),
                       Expanded(child: _stepContent()),
                       if (_error != null) ...[
                         const SizedBox(height: 12),
@@ -102,7 +113,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
                           child: Text(
                             _error!,
                             style: const TextStyle(
-                              color: Color(0xFFB42318),
+                              color: KreyolaColors.red,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -122,33 +133,6 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
     );
   }
 
-  Widget _brand() => Row(
-    children: [
-      Container(
-        width: 42,
-        height: 42,
-        decoration: BoxDecoration(
-          color: _orange,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: const Icon(
-          Icons.auto_stories_rounded,
-          color: Colors.white,
-          size: 25,
-        ),
-      ),
-      const SizedBox(width: 10),
-      const Text(
-        'Kreyola',
-        style: TextStyle(
-          color: _ink,
-          fontSize: 23,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-    ],
-  );
-
   Widget _progressHeader() => Row(
     children: [
       IconButton(
@@ -157,7 +141,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
         icon: const Icon(Icons.arrow_back_rounded),
         style: IconButton.styleFrom(
           backgroundColor: Colors.white,
-          foregroundColor: _ink,
+          foregroundColor: KreyolaColors.text,
         ),
       ),
       const SizedBox(width: 14),
@@ -169,8 +153,8 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
             child: LinearProgressIndicator(
               value: _step / 3,
               minHeight: 12,
-              backgroundColor: const Color(0xFFE8EDF3),
-              color: _orange,
+              backgroundColor: KreyolaColors.border,
+              color: KreyolaColors.blue,
             ),
           ),
         ),
@@ -178,7 +162,10 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
       const SizedBox(width: 12),
       Text(
         '$_step/3',
-        style: const TextStyle(color: _muted, fontWeight: FontWeight.w800),
+        style: const TextStyle(
+          color: KreyolaColors.muted,
+          fontWeight: FontWeight.w800,
+        ),
       ),
     ],
   );
@@ -189,126 +176,109 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Center(
-            child: Container(
-              width: 132,
-              height: 132,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFEED6),
-                borderRadius: BorderRadius.circular(38),
-              ),
-              child: const Icon(
-                Icons.waving_hand_rounded,
-                size: 66,
-                color: _orange,
-              ),
+            child: Image.asset(
+              'assets/images/coccinelle.png',
+              width: 150,
+              height: 150,
+              fit: BoxFit.contain,
             ),
           ),
-          const SizedBox(height: 40),
-          const Text(
-            'Byenvini nan Kreyola!',
-            style: TextStyle(
-              color: _ink,
-              fontSize: 32,
-              height: 1.15,
-              fontWeight: FontWeight.w900,
+          const SizedBox(height: 28),
+          Text(
+            'Bonjou! Byenvini nan KREYOLA.',
+            style: AppText.heading(24, color: KreyolaColors.text),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Mwen se asistan IA ou pou aprann ak pratike kreyòl ayisyen chak jou, menm san entènèt.',
+            style: AppText.body(
+              14,
+              color: KreyolaColors.muted,
+              weight: FontWeight.w500,
+              height: 1.45,
             ),
           ),
-          const SizedBox(height: 14),
-          const Text(
-            'Ann aprann ansanm, yon ti pa chak jou.',
-            style: TextStyle(
-              color: _muted,
-              fontSize: 18,
-              height: 1.5,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 18),
           Container(
-            padding: const EdgeInsets.all(16),
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: _border),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: KreyolaColors.border, width: 1.2),
             ),
-            child: const Row(
-              children: [
-                Icon(Icons.bolt_rounded, color: _orange),
-                SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    'Kèk ti kesyon pou nou konnen w pi byen.',
-                    style: TextStyle(
-                      color: _ink,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
+            child: Text(
+              'Ann kreye pakou pèsonalize ou a nan 3 ti etap senp.',
+              style: AppText.body(
+                13,
+                color: KreyolaColors.text,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
         ],
       );
     }
 
-    if (_step == 1) {
+    if (_step == 1 || _step == 2) {
+      final isAge = _step == 1;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _stepTitle(
-            'Ki lang ou vle aprann?',
-            'Pou kounye a, chwazi kreyòl ayisyen.',
+            isAge ? 'Ki laj ou?' : 'Kòman ou rele?',
+            isAge
+                ? 'Sa ede KREYOLA adapte egzanp ak leson yo pou ou.'
+                : 'Ekri prenon ou jan ou ta renmen KREYOLA rele ou.',
           ),
           const SizedBox(height: 28),
-          Material(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(22),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(22),
-              onTap: () => setState(() {
-                _languageSelected = true;
-                _error = null;
-              }),
-              child: Container(
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(
-                    color: _languageSelected ? _orange : _border,
-                    width: 2,
-                  ),
+          TextField(
+            controller: isAge ? _ageController : _nameController,
+            keyboardType: isAge ? TextInputType.number : TextInputType.name,
+            textCapitalization: isAge
+                ? TextCapitalization.none
+                : TextCapitalization.words,
+            textInputAction: TextInputAction.done,
+            inputFormatters: isAge
+                ? [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(3),
+                  ]
+                : [LengthLimitingTextInputFormatter(100)],
+            onChanged: (_) {
+              if (_error != null) setState(() => _error = null);
+            },
+            onSubmitted: (_) => _next(),
+            style: const TextStyle(
+              color: KreyolaColors.text,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+            ),
+            decoration: InputDecoration(
+              labelText: isAge ? 'Laj ou' : 'Prenon ou',
+              hintText: isAge ? 'Egzanp: 17' : 'Egzanp: Wanguy',
+              filled: true,
+              fillColor: Colors.white,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 19,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(20),
+                borderSide: const BorderSide(color: KreyolaColors.border),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(20),
+                borderSide: const BorderSide(
+                  color: KreyolaColors.border,
+                  width: 2,
                 ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFEED6),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: const Icon(Icons.language_rounded, color: _orange),
-                    ),
-                    const SizedBox(width: 14),
-                    const Expanded(
-                      child: Text(
-                        'Kreyòl ayisyen',
-                        style: TextStyle(
-                          color: _ink,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    Icon(
-                      _languageSelected
-                          ? Icons.check_circle_rounded
-                          : Icons.circle_outlined,
-                      color: _languageSelected ? _orange : _muted,
-                    ),
-                  ],
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(20),
+                borderSide: const BorderSide(
+                  color: KreyolaColors.blue,
+                  width: 2,
                 ),
               ),
             ),
@@ -317,62 +287,111 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
       );
     }
 
-    final isAge = _step == 2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _stepTitle(
-          isAge ? 'Ki laj ou?' : 'Kijan ou rele?',
-          isAge
-              ? 'Sa ede nou pi byen akeyi ou.'
-              : 'Ekri non ou jan ou ta renmen nou rele w.',
+          'Objektif ak nivo ou',
+          'Chwazi sa ki pi byen koresponn ak ou.',
         ),
-        const SizedBox(height: 28),
-        TextField(
-          controller: isAge ? _ageController : _nameController,
-          keyboardType: isAge ? TextInputType.number : TextInputType.name,
-          textCapitalization: isAge
-              ? TextCapitalization.none
-              : TextCapitalization.words,
-          textInputAction: TextInputAction.done,
-          inputFormatters: isAge
-              ? [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(3),
-                ]
-              : [LengthLimitingTextInputFormatter(100)],
-          onChanged: (_) {
-            if (_error != null) setState(() => _error = null);
-          },
-          onSubmitted: (_) => _next(),
-          style: const TextStyle(
-            color: _ink,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-          ),
-          decoration: InputDecoration(
-            labelText: isAge ? 'Laj ou' : 'Non konplè ou',
-            hintText: isAge ? 'Egzanp: 18' : 'Egzanp: Marie Pierre',
-            filled: true,
-            fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 19,
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20),
-              borderSide: const BorderSide(color: _border),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20),
-              borderSide: const BorderSide(color: _border, width: 2),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20),
-              borderSide: const BorderSide(color: _orange, width: 2),
-            ),
-          ),
+        const SizedBox(height: 20),
+        Text(
+          'Ki objektif ou?',
+          style: AppText.heading(17, color: KreyolaColors.text),
         ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: _goals.map((goal) {
+            final selected = _selectedGoal == goal;
+            return ChoiceChip(
+              label: Text(
+                goal,
+                style: AppText.body(
+                  14,
+                  color: selected ? Colors.white : KreyolaColors.text,
+                  weight: FontWeight.w700,
+                ),
+              ),
+              selected: selected,
+              selectedColor: KreyolaColors.blue,
+              backgroundColor: Colors.white,
+              side: BorderSide(
+                color: selected ? KreyolaColors.blue : KreyolaColors.border,
+                width: 1.5,
+              ),
+              onSelected: (_) => setState(() => _selectedGoal = goal),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 22),
+        Text(
+          'Ki nivo ou nan kreyòl?',
+          style: AppText.heading(17, color: KreyolaColors.text),
+        ),
+        const SizedBox(height: 10),
+        ..._levels.map((entry) {
+          final selected = _selectedLevel == entry.$1;
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Material(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () => setState(() => _selectedLevel = entry.$1),
+                child: Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    color: selected ? KreyolaColors.blueLight : Colors.white,
+                    border: Border.all(
+                      color: selected
+                          ? KreyolaColors.blue
+                          : KreyolaColors.border,
+                      width: 2,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              entry.$1,
+                              style: AppText.heading(
+                                17,
+                                color: KreyolaColors.text,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              entry.$2,
+                              style: AppText.body(
+                                14,
+                                color: KreyolaColors.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        selected
+                            ? Icons.check_circle_rounded
+                            : Icons.circle_outlined,
+                        color: selected
+                            ? KreyolaColors.blue
+                            : KreyolaColors.softMuted,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }),
       ],
     );
   }
@@ -380,23 +399,15 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
   Widget _stepTitle(String title, String subtitle) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(
-        title,
-        style: const TextStyle(
-          color: _ink,
-          fontSize: 30,
-          height: 1.15,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-      const SizedBox(height: 12),
+      Text(title, style: AppText.heading(23, color: KreyolaColors.text)),
+      const SizedBox(height: 8),
       Text(
         subtitle,
-        style: const TextStyle(
-          color: _muted,
-          fontSize: 17,
-          height: 1.45,
-          fontWeight: FontWeight.w600,
+        style: AppText.body(
+          14,
+          color: KreyolaColors.muted,
+          weight: FontWeight.w500,
+          height: 1.4,
         ),
       ),
     ],
@@ -407,12 +418,14 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
     child: DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [BoxShadow(color: _orangeDark, offset: Offset(0, 5))],
+        boxShadow: const [
+          BoxShadow(color: KreyolaColors.blueDark, offset: Offset(0, 5)),
+        ],
       ),
       child: FilledButton(
         onPressed: _next,
         style: FilledButton.styleFrom(
-          backgroundColor: _orange,
+          backgroundColor: KreyolaColors.blue,
           foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(58),
           shape: RoundedRectangleBorder(
@@ -425,7 +438,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
               : _step == 3
               ? 'Kòmanse aprann'
               : 'Kontinye',
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
       ),
     ),
