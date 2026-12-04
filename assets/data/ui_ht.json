@@ -1,0 +1,85 @@
+{
+  "app_name": "KREYOLA",
+  "tagline": "Aprann kreyòl ayisyen ak entèlijans atifisyèl",
+  "splash": {
+    "loading": "N ap prepare espas pa w la..."
+  },
+  "onboarding": {
+    "welcome_voice": "Bonjou! Mwen se KREYOLA. Kòman ou rele?",
+    "ask_name": "Kòman ou rele?",
+    "name_hint": "Ekri prenon ou la a...",
+    "ask_age": "Ki laj ou, {name}?",
+    "age_hint": "Egzanp: 17",
+    "ask_goal": "Pouki sa ou vle aprann oswa amelyore kreyòl ou?",
+    "goals": [
+      { "id": "school", "label": "Pou lekòl ak etid" },
+      { "id": "daily", "label": "Pou pale chak jou" },
+      { "id": "work", "label": "Pou travay ak pwofesyon" },
+      { "id": "culture", "label": "Pou dekouvri kilti ayisyèn" }
+    ],
+    "ask_level": "Ki nivo ou nan kreyòl ayisyen?",
+    "levels": [
+      { "id": "beginner", "label": "Debitan", "desc": "Mwen fèk ap kòmanse" },
+      { "id": "intermediate", "label": "Entèmedyè", "desc": "Mwen konprann, men mwen vle pale pi byen" },
+      { "id": "advanced", "label": "Avanse", "desc": "Mwen pale deja, mwen vle pèfeksyone l" }
+    ],
+    "next": "Kontinye",
+    "back": "Retounen",
+    "start_journey": "Kòmanse pakou mwen"
+  },
+  "navigation": {
+    "home": "Akèy",
+    "lessons": "Leson yo",
+    "chat": "Pale ak KREYOLA",
+    "games": "Jwèt & Kwiz",
+    "profile": "Pwofil"
+  },
+  "guide": {
+    "step_lessons": "La a ou jwenn tout leson yo, soti nan nivo debutan rive nan nivo avanse.",
+    "step_chat": "Klike isit la pou pale oswa ekri ak KREYOLA nenpòt lè.",
+    "step_profile": "La a ou ka swiv pwen ou yo, badj ou yo ak pwogrè ou."
+  },
+  "chat": {
+    "title": "Pale ak KREYOLA",
+    "subtitle_online": "An liy • IA pare",
+    "subtitle_offline": "San entènèt • Mòd lokal",
+    "input_hint": "Ekri yon mesaj an kreyòl...",
+    "mic_listening": "M ap koute ou...",
+    "mic_tap": "Peze pou pale",
+    "thinking": "KREYOLA ap reflechi...",
+    "listen": "Koute",
+    "quick_replies": [
+      "Bonjou KREYOLA!",
+      "Kòman ou ye?",
+      "Mwen pa konprann sa",
+      "Ban m yon egzanp"
+    ]
+  },
+  "learning": {
+    "vocabulary": "Vokabilè",
+    "dialogue": "Dyalòg",
+    "quiz": "Kwiz",
+    "game": "Jwèt",
+    "locked_title": "Nivo sa a fèmen",
+    "locked_message": "Fini leson anvan an ak omwen 70% pou debloke l!",
+    "check_answer": "Verifye repons lan",
+    "next_question": "Kesyon swivan",
+    "finish_lesson": "Fini leson an"
+  },
+  "feedback": {
+    "correct": "Bravo! Ou fè l byen!",
+    "almost": "Prèske! Gade koreksyon an epi eseye ankò.",
+    "xp_earned": "+{xp} pwen eksperyans",
+    "badge_unlocked": "Nouvo badj debloke!",
+    "streak_days": "{days} jou youn apre lòt"
+  },
+  "profile": {
+    "title": "Pwofil mwen",
+    "level_label": "Nivo",
+    "goal_label": "Objektif",
+    "xp_label": "Pwen XP",
+    "badges_label": "Badj yo",
+    "recent_errors": "Erè pou revize",
+    "no_errors": "Ou pa gen erè resan. Kontinye konsa!"
+  }
+}
