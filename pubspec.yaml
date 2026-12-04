@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 name: kreyola_app
-=======
-name: kreyola
->>>>>>> origin/main
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -23,11 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-<<<<<<< HEAD
   sdk: ^3.10.8
-=======
-  sdk: ^3.14.0
->>>>>>> origin/main
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -38,19 +30,15 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-<<<<<<< HEAD
-=======
-  material_ui: ^1.1.0
->>>>>>> origin/main
+  # The remote template used material_ui: ^1.1.0, but it requires Dart >=3.12.
+  # The active application does not import it; retain the choice here for a
+  # future SDK upgrade instead of breaking the current Dart 3.10.8 build.
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-<<<<<<< HEAD
   google_fonts: ^8.2.1
   shared_preferences: ^2.5.5
-=======
->>>>>>> origin/main
 
 dev_dependencies:
   flutter_test:
@@ -69,12 +57,10 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
 
-<<<<<<< HEAD
   assets:
     - assets/fonts/
+    - assets/data/
 
-=======
->>>>>>> origin/main
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
