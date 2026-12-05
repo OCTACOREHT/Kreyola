@@ -150,230 +150,263 @@ class _SplashScreenState extends State<SplashScreen>
         behavior: HitTestBehavior.opaque,
         onTap: _unlockAndReplay,
         child: SafeArea(
-          child: Center(
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, _) {
-                final t = _controller.value;
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Center(
+                  child: AnimatedBuilder(
+                    animation: _controller,
+                    builder: (context, _) {
+                      final t = _controller.value;
 
-                // Phase 1 (0.0 -> 0.68): Graceful natural glide with gentle deceleration on landing.
-                final flyT = (t / 0.68).clamp(0.0, 1.0);
-                final easeFly = Curves.easeInOutSine.transform(flyT);
+                      // Phase 1 (0.0 -> 0.68): Graceful natural glide with gentle deceleration on landing.
+                      final flyT = (t / 0.68).clamp(0.0, 1.0);
+                      final easeFly = Curves.easeInOutSine.transform(flyT);
 
-                final tangent =
-                    metric.getTangentForOffset(metric.length * easeFly);
-                final pos = tangent?.position ?? Offset.zero;
+                      final tangent = metric.getTangentForOffset(
+                        metric.length * easeFly,
+                      );
+                      final pos = tangent?.position ?? Offset.zero;
 
-                // Natural forward lean during flight, straightening to 0 on touchdown.
-                final leanEnvelope = math.sin(flyT * math.pi);
-                final bankAngle = leanEnvelope * 0.16;
+                      // Natural forward lean during flight, straightening to 0 on touchdown.
+                      final leanEnvelope = math.sin(flyT * math.pi);
+                      final bankAngle = leanEnvelope * 0.16;
 
-                // Gentle alive hovering scale.
-                final flightScale = 0.92 + (easeFly * 0.08);
+                      // Gentle alive hovering scale.
+                      final flightScale = 0.92 + (easeFly * 0.08);
 
-                // Phase 2 (0.68 -> 0.80): Gentle landing cushion on 'l'.
-                final landT = ((t - 0.68) / 0.12).clamp(0.0, 1.0);
-                final squash = landT > 0.0 && landT < 1.0
-                    ? 1.0 - math.sin(landT * math.pi) * 0.08
-                    : 1.0;
+                      // Phase 2 (0.68 -> 0.80): Gentle landing cushion on 'l'.
+                      final landT = ((t - 0.68) / 0.12).clamp(0.0, 1.0);
+                      final squash = landT > 0.0 && landT < 1.0
+                          ? 1.0 - math.sin(landT * math.pi) * 0.08
+                          : 1.0;
 
-                // Fast, subtle wing flutter during flight that tucks away at touchdown.
-                final flapEnvelope =
-                    1.0 - ((flyT - 0.88) / 0.12).clamp(0.0, 1.0);
-                final flapWave = math.sin(t * math.pi * 84);
-                final wingAngle = flapEnvelope * (0.36 + flapWave * 0.40);
-                final flapHoverY = flapEnvelope * flapWave * -1.0;
+                      // Fast, subtle wing flutter during flight that tucks away at touchdown.
+                      final flapEnvelope =
+                          1.0 - ((flyT - 0.88) / 0.12).clamp(0.0, 1.0);
+                      final flapWave = math.sin(t * math.pi * 84);
+                      final wingAngle = flapEnvelope * (0.36 + flapWave * 0.40);
+                      final flapHoverY = flapEnvelope * flapWave * -1.0;
 
-                // Contact shadow appears right before touchdown.
-                final shadowOpacity =
-                    ((t - 0.56) / 0.14).clamp(0.0, 1.0) * 0.18;
+                      // Contact shadow appears right before touchdown.
+                      final shadowOpacity =
+                          ((t - 0.56) / 0.14).clamp(0.0, 1.0) * 0.18;
 
-                // Phase 3 (0.68 -> 0.86): 'la' illuminates from blue to red on touch.
-                final colorT = Curves.easeOutCubic.transform(
-                  ((t - 0.68) / 0.18).clamp(0.0, 1.0),
-                );
-                final laColor = Color.lerp(_kreyoBlue, _laRed, colorT)!;
+                      // Phase 3 (0.68 -> 0.86): 'la' illuminates from blue to red on touch.
+                      final colorT = Curves.easeOutCubic.transform(
+                        ((t - 0.68) / 0.18).clamp(0.0, 1.0),
+                      );
+                      final laColor = Color.lerp(_kreyoBlue, _laRed, colorT)!;
 
-                // Subtle touchdown ripple on 'l'.
-                final rippleT = ((t - 0.68) / 0.24).clamp(0.0, 1.0);
-                final rippleOpacity =
-                    rippleT > 0.0 && rippleT < 1.0 ? (1.0 - rippleT) * 0.35 : 0.0;
+                      // Subtle touchdown ripple on 'l'.
+                      final rippleT = ((t - 0.68) / 0.24).clamp(0.0, 1.0);
+                      final rippleOpacity = rippleT > 0.0 && rippleT < 1.0
+                          ? (1.0 - rippleT) * 0.35
+                          : 0.0;
 
-                // Tagline smooth entrance.
-                final tagT = Curves.easeOut.transform(
-                  ((t - 0.52) / 0.30).clamp(0.0, 1.0),
-                );
+                      // Tagline smooth entrance.
+                      final tagT = Curves.easeOut.transform(
+                        ((t - 0.52) / 0.30).clamp(0.0, 1.0),
+                      );
 
-                return Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 54),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          'Kreyo',
-                          style: wordStyle.copyWith(color: _kreyoBlue),
-                        ),
-                        Stack(
-                          clipBehavior: Clip.none,
-                          alignment: Alignment.topCenter,
-                          children: [
-                            Text(
-                              'l',
-                              style: wordStyle.copyWith(color: laColor),
-                            ),
-                            // Short fading wind-trail dots behind the ladybug (never a permanent pencil line)
-                            Positioned(
-                              top: -14,
-                              left: 9,
-                              child: CustomPaint(
-                                painter: _FadingTrailPainter(
-                                  metric: metric,
-                                  progress: easeFly,
-                                  fadeAfterLand: t > 0.68
-                                      ? (1.0 -
-                                            ((t - 0.68) / 0.20).clamp(0.0, 1.0))
-                                      : 1.0,
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const SizedBox(height: 54),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.baseline,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Text(
+                                  'Kreyo',
+                                  style: wordStyle.copyWith(color: _kreyoBlue),
                                 ),
-                              ),
-                            ),
-                            if (rippleOpacity > 0)
-                              Positioned(
-                                top: -10 - (rippleT * 12),
-                                child: Container(
-                                  width: 18 + (rippleT * 24),
-                                  height: 8 + (rippleT * 10),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                    border: Border.all(
-                                      color: _laRed.withValues(
-                                        alpha: rippleOpacity,
-                                      ),
-                                      width: 2,
+                                Stack(
+                                  clipBehavior: Clip.none,
+                                  alignment: Alignment.topCenter,
+                                  children: [
+                                    Text(
+                                      'l',
+                                      style: wordStyle.copyWith(color: laColor),
                                     ),
-                                  ),
-                                ),
-                              ),
-                            if (shadowOpacity > 0)
-                              Positioned(
-                                top: -1,
-                                child: Container(
-                                  width: 16 * (1.25 - easeFly * 0.25),
-                                  height: 4,
-                                  decoration: BoxDecoration(
-                                    color: Colors.black.withValues(
-                                      alpha: shadowOpacity,
-                                    ),
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                              ),
-                            Positioned(
-                              top: -28 + pos.dy + flapHoverY,
-                              left: -6 + pos.dx,
-                              child: Transform.rotate(
-                                angle: bankAngle,
-                                child: Transform.scale(
-                                  scaleX: flightScale * (2.0 - squash),
-                                  scaleY: flightScale * squash,
-                                  alignment: Alignment.bottomCenter,
-                                  child: SizedBox(
-                                    width: 30,
-                                    height: 30,
-                                    child: Stack(
-                                      clipBehavior: Clip.none,
-                                      children: [
-                                        if (flapEnvelope > 0.01)
-                                          Positioned(
-                                            right: 16,
-                                            top: 9,
-                                            child: Transform.rotate(
-                                              angle: -wingAngle,
-                                              alignment:
-                                                  Alignment.bottomRight,
-                                              child: _SoftInsectWing(
-                                                isLeft: true,
-                                                opacity: 0.60 * flapEnvelope,
-                                              ),
-                                            ),
-                                          ),
-                                        if (flapEnvelope > 0.01)
-                                          Positioned(
-                                            left: 16,
-                                            top: 9,
-                                            child: Transform.rotate(
-                                              angle: wingAngle,
-                                              alignment: Alignment.bottomLeft,
-                                              child: _SoftInsectWing(
-                                                isLeft: false,
-                                                opacity: 0.60 * flapEnvelope,
-                                              ),
-                                            ),
-                                          ),
-                                        Image.asset(
-                                          'assets/images/coccinelle.png',
-                                          width: 30,
-                                          height: 30,
-                                          fit: BoxFit.contain,
-                                          gaplessPlayback: true,
+                                    // Short fading wind-trail dots behind the ladybug (never a permanent pencil line)
+                                    Positioned(
+                                      top: -14,
+                                      left: 9,
+                                      child: CustomPaint(
+                                        painter: _FadingTrailPainter(
+                                          metric: metric,
+                                          progress: easeFly,
+                                          fadeAfterLand: t > 0.68
+                                              ? (1.0 -
+                                                    ((t - 0.68) / 0.20).clamp(
+                                                      0.0,
+                                                      1.0,
+                                                    ))
+                                              : 1.0,
                                         ),
-                                      ],
+                                      ),
                                     ),
+                                    if (rippleOpacity > 0)
+                                      Positioned(
+                                        top: -10 - (rippleT * 12),
+                                        child: Container(
+                                          width: 18 + (rippleT * 24),
+                                          height: 8 + (rippleT * 10),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              20,
+                                            ),
+                                            border: Border.all(
+                                              color: _laRed.withValues(
+                                                alpha: rippleOpacity,
+                                              ),
+                                              width: 2,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    if (shadowOpacity > 0)
+                                      Positioned(
+                                        top: -1,
+                                        child: Container(
+                                          width: 16 * (1.25 - easeFly * 0.25),
+                                          height: 4,
+                                          decoration: BoxDecoration(
+                                            color: Colors.black.withValues(
+                                              alpha: shadowOpacity,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    Positioned(
+                                      top: -28 + pos.dy + flapHoverY,
+                                      left: -6 + pos.dx,
+                                      child: Transform.rotate(
+                                        angle: bankAngle,
+                                        child: Transform.scale(
+                                          scaleX: flightScale * (2.0 - squash),
+                                          scaleY: flightScale * squash,
+                                          alignment: Alignment.bottomCenter,
+                                          child: SizedBox(
+                                            width: 30,
+                                            height: 30,
+                                            child: Stack(
+                                              clipBehavior: Clip.none,
+                                              children: [
+                                                if (flapEnvelope > 0.01)
+                                                  Positioned(
+                                                    right: 16,
+                                                    top: 9,
+                                                    child: Transform.rotate(
+                                                      angle: -wingAngle,
+                                                      alignment:
+                                                          Alignment.bottomRight,
+                                                      child: _SoftInsectWing(
+                                                        isLeft: true,
+                                                        opacity:
+                                                            0.60 * flapEnvelope,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                if (flapEnvelope > 0.01)
+                                                  Positioned(
+                                                    left: 16,
+                                                    top: 9,
+                                                    child: Transform.rotate(
+                                                      angle: wingAngle,
+                                                      alignment:
+                                                          Alignment.bottomLeft,
+                                                      child: _SoftInsectWing(
+                                                        isLeft: false,
+                                                        opacity:
+                                                            0.60 * flapEnvelope,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                Image.asset(
+                                                  'assets/images/coccinelle.png',
+                                                  width: 30,
+                                                  height: 30,
+                                                  fit: BoxFit.contain,
+                                                  gaplessPlayback: true,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Text(
+                                  'a',
+                                  style: wordStyle.copyWith(color: laColor),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Opacity(
+                            opacity: tagT,
+                            child: Transform.translate(
+                              offset: Offset(0, (1.0 - tagT) * 10),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                child: Text(
+                                  'Aprann kreyòl ayisyen ak entèlijans atifisyèl',
+                                  textAlign: TextAlign.center,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppText.body(
+                                    14,
+                                    color: KreyolaColors.muted,
+                                    weight: FontWeight.w600,
                                   ),
                                 ),
                               ),
+                            ),
+                          ),
+                          if (_audioBlocked) ...[
+                            const SizedBox(height: 20),
+                            ActionChip(
+                              avatar: const Icon(
+                                Icons.volume_up_rounded,
+                                size: 16,
+                                color: KreyolaColors.blue,
+                              ),
+                              label: Text(
+                                'Klike pou tande son an',
+                                style: AppText.body(
+                                  12,
+                                  color: KreyolaColors.blue,
+                                  weight: FontWeight.w700,
+                                ),
+                              ),
+                              backgroundColor: KreyolaColors.blueLight,
+                              shape: kreyolaSquircle(
+                                14,
+                                borderColor: KreyolaColors.border,
+                              ),
+                              onPressed: _unlockAndReplay,
                             ),
                           ],
-                        ),
-                        Text('a', style: wordStyle.copyWith(color: laColor)),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    Opacity(
-                      opacity: tagT,
-                      child: Transform.translate(
-                        offset: Offset(0, (1.0 - tagT) * 10),
-                        child: Text(
-                          'Aprann kreyòl ayisyen ak entèlijans atifisyèl',
-                          textAlign: TextAlign.center,
-                          style: AppText.body(
-                            14,
-                            color: KreyolaColors.muted,
-                            weight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (_audioBlocked) ...[
-                      const SizedBox(height: 20),
-                      ActionChip(
-                        avatar: const Icon(
-                          Icons.volume_up_rounded,
-                          size: 16,
-                          color: KreyolaColors.blue,
-                        ),
-                        label: Text(
-                          'Klike pou tande son an',
-                          style: AppText.body(
-                            12,
-                            color: KreyolaColors.blue,
-                            weight: FontWeight.w700,
-                          ),
-                        ),
-                        backgroundColor: KreyolaColors.blueLight,
-                        shape: kreyolaSquircle(
-                          14,
-                          borderColor: KreyolaColors.border,
-                        ),
-                        onPressed: _unlockAndReplay,
-                      ),
-                    ],
-                  ],
-                );
-              },
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
             ),
           ),
         ),

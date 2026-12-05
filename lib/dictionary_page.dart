@@ -45,14 +45,20 @@ class _DictionaryPageState extends State<DictionaryPage> {
   ];
 
   final _searchController = TextEditingController();
+  final _wordsScrollController = ScrollController();
+  final _listViewportKey = GlobalKey();
+  final Map<String, GlobalKey> _letterHeaderKeys = {};
   late Future<DictionaryCatalog> _catalogFuture;
   int _selectedSection = 0;
   String? _selectedLetter;
+  String? _filteredLetter;
+  bool _activeLetterUpdateScheduled = false;
 
   @override
   void initState() {
     super.initState();
     _catalogFuture = _loadCatalog();
+    _wordsScrollController.addListener(_scheduleActiveLetterUpdate);
   }
 
   Future<DictionaryCatalog> _loadCatalog() =>
@@ -62,9 +68,80 @@ class _DictionaryPageState extends State<DictionaryPage> {
     setState(() => _catalogFuture = _loadCatalog());
   }
 
+  void _scheduleActiveLetterUpdate() {
+    if (_activeLetterUpdateScheduled) return;
+    _activeLetterUpdateScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _activeLetterUpdateScheduled = false;
+      if (!mounted ||
+          _selectedSection != 0 ||
+          _searchController.text.isNotEmpty) {
+        return;
+      }
+
+      final viewportContext = _listViewportKey.currentContext;
+      final viewport = viewportContext?.findRenderObject();
+      if (viewport is! RenderBox || !viewport.hasSize) return;
+      final viewportTop = viewport.localToGlobal(Offset.zero).dy;
+      String? visibleLetter;
+      var nearestTop = double.negativeInfinity;
+
+      for (final entry in _letterHeaderKeys.entries) {
+        final headerContext = entry.value.currentContext;
+        final renderObject = headerContext?.findRenderObject();
+        if (renderObject is! RenderBox || !renderObject.hasSize) continue;
+        final headerTop = renderObject.localToGlobal(Offset.zero).dy;
+        if (headerTop <= viewportTop + 28 && headerTop > nearestTop) {
+          nearestTop = headerTop;
+          visibleLetter = entry.key;
+        }
+      }
+
+      if (visibleLetter != null && visibleLetter != _selectedLetter) {
+        setState(() => _selectedLetter = visibleLetter);
+      }
+    });
+  }
+
+  void _jumpToLetter(String letter) {
+    if (_filteredLetter == letter) {
+      setState(() {
+        _filteredLetter = null;
+        _selectedLetter = null;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_wordsScrollController.hasClients) {
+          _wordsScrollController.jumpTo(0);
+        }
+      });
+      return;
+    }
+
+    setState(() {
+      _selectedSection = 0;
+      _selectedLetter = letter;
+      _filteredLetter = letter;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final targetContext = _letterHeaderKeys[letter]?.currentContext;
+      if (targetContext != null) {
+        Scrollable.ensureVisible(
+          targetContext,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+          alignment: 0,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
+        );
+      }
+    });
+  }
+
   @override
   void dispose() {
     _searchController.dispose();
+    _wordsScrollController
+      ..removeListener(_scheduleActiveLetterUpdate)
+      ..dispose();
     super.dispose();
   }
 
@@ -170,6 +247,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
                   onTap: () => setState(() {
                     _selectedSection = 0;
                     _selectedLetter = null;
+                    _filteredLetter = null;
                   }),
                 ),
                 const SizedBox(width: 8),
@@ -197,6 +275,8 @@ class _DictionaryPageState extends State<DictionaryPage> {
                     children: [
                       Expanded(
                         child: ListView.builder(
+                          key: _listViewportKey,
+                          controller: _wordsScrollController,
                           padding: const EdgeInsets.fromLTRB(20, 4, 8, 28),
                           itemCount: items.length,
                           itemBuilder: (context, index) =>
@@ -210,11 +290,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
                               .map((word) => _letterForTerm(word.term))
                               .toSet(),
                           selectedLetter: _selectedLetter,
-                          onSelect: (letter) => setState(() {
-                            _selectedLetter = _selectedLetter == letter
-                                ? null
-                                : letter;
-                          }),
+                          onSelect: _jumpToLetter,
                         ),
                     ],
                   ),
@@ -272,7 +348,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
 
     switch (_selectedSection) {
       case 0:
-        final letter = _selectedLetter;
+        final letter = _filteredLetter;
         addWords(
           letter == null
               ? catalog.words
@@ -309,6 +385,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
         );
       case _DictionaryListItemType.alphabet:
         return Padding(
+          key: _letterHeaderKeys.putIfAbsent(item.label!, GlobalKey.new),
           padding: const EdgeInsets.only(top: 6, bottom: 8),
           child: Text(
             item.label!,
@@ -355,17 +432,24 @@ class _AlphabetIndex extends StatelessWidget {
             label: 'Chwazi lèt $letter',
             child: InkWell(
               onTap: available ? () => onSelect(letter) : null,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(12),
               child: Center(
                 child: Container(
                   width: 27,
                   alignment: Alignment.center,
-                  decoration: selected
-                      ? BoxDecoration(
-                          color: KreyolaColors.blue,
-                          borderRadius: BorderRadius.circular(6),
-                        )
-                      : null,
+                  decoration: BoxDecoration(
+                    color: !available
+                        ? Colors.transparent
+                        : selected
+                        ? KreyolaColors.blue
+                        : KreyolaColors.blueLight.withValues(alpha: 0.42),
+                    borderRadius: const BorderRadiusDirectional.only(
+                      topStart: Radius.circular(12),
+                      topEnd: Radius.circular(5),
+                      bottomEnd: Radius.circular(12),
+                      bottomStart: Radius.circular(5),
+                    ),
+                  ),
                   child: Text(
                     letter,
                     style: AppText.body(

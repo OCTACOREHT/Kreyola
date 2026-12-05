@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kreyola_app/main.dart';
 import 'package:kreyola_app/onboarding.dart';
+import 'package:kreyola_app/splash_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> completeOnboarding(WidgetTester tester) async {
@@ -120,6 +121,21 @@ void main() {
     await completeOnboarding(tester);
 
     expect(find.text('Bonjou, Marie Pierre!'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('splash screen avoids pixel overflow in tiny and narrow views', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(2, 2));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(MaterialApp(home: SplashScreen(onFinished: () {})));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(tester.takeException(), isNull);
+
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    await tester.pump();
     expect(tester.takeException(), isNull);
   });
 }
