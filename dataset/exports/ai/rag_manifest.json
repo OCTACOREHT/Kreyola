@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-06T00:00:00Z",
+  "source_corpus_version": "1.0.0-pedagogy-phase6-011",
+  "total_chunks": 2059,
+  "counts_by_doc_type": {
+    "lexicon": 2039,
+    "lesson": 10,
+    "dialogue": 10
+  },
+  "counts_by_pedagogical_level": {
+    "unassigned": 2039,
+    "A1": 10,
+    "A2": 6,
+    "B1": 4
+  },
+  "counts_by_validation_status": {
+    "VALIDATED": 2039,
+    "REVIEW_REQUIRED": 20
+  },
+  "grounding_policy": "Distinguish is_verified_corpus_fact=true (VALIDATED corpus facts with source attribution) from REVIEW_REQUIRED pedagogical drafts and ungrounded LLM generation.",
+  "artifacts": {
+    "chunks_jsonl": "dataset/exports/ai/rag_chunks.jsonl",
+    "sqlite_fts_index": "dataset/exports/ai/rag_index.sqlite"
+  }
+}

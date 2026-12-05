@@ -38,7 +38,7 @@ void main() {
     expect(catalog.words, hasLength(3));
   });
 
-  test('word projection keeps linguistic fields and excludes provenance', () {
+  test('word projection keeps linguistic fields and provenance', () {
     final word = DictionaryWord.tryParse({
       'term': 'egzanp',
       'source_urls': ['https://example.test/hidden'],
@@ -60,6 +60,8 @@ void main() {
     expect(word.partsOfSpeech, ['noun']);
     expect(word.translations.map((item) => item.text), ['example', 'exemple']);
     expect(word.examples, ['Men yon egzanp.']);
+    expect(word.sources, hasLength(2));
+    expect(word.sources.map((item) => item.source), contains('Hidden source'));
 
     final catalog = DictionaryCatalog.fromCollections(
       words: [word],
@@ -100,7 +102,7 @@ void main() {
     expect(catalog, isNotNull);
     final loadedCatalog = catalog!;
 
-    expect(loadedCatalog.words, hasLength(500));
+    expect(loadedCatalog.words.length, greaterThan(500));
     expect(loadedCatalog.proverbs, hasLength(24));
     expect(loadedCatalog.grammarRules, hasLength(19));
     expect(
@@ -117,5 +119,9 @@ void main() {
     );
     expect(loadedCatalog.search('kreyol').isEmpty, isFalse);
     expect(loadedCatalog.search('langkreyolla').isEmpty, isTrue);
+    expect(
+      loadedCatalog.words.firstWhere((item) => item.term == 'yon').sources,
+      isNotEmpty,
+    );
   });
 }

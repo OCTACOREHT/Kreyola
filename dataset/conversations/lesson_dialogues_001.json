@@ -1,0 +1,611 @@
+{
+  "schema_version": "1.0.0",
+  "language": "ht",
+  "updated_at": "2026-12-06T00:00:00Z",
+  "conversations": [
+    {
+      "id": "conv_lesson_01_salitasyon",
+      "situation": "Salitasyon (Salutations)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Bonjou! Kòman ou ye maten an?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Bonjour ! Comment vas-tu ce matin ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_01_salitasyon_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Bonjou KREYOLA! Mwen byen, mèsi. E ou menm?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Bonjour KREYOLA ! Je vais bien, merci. Et toi ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_01_salitasyon_02_el_v"
+        },
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Mwen anfòm! Ann kòmanse aprann ansanm.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Je suis en forme ! Commençons à apprendre ensemble.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_01_salitasyon_03_kreyola"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-5f3a3601aeadec7e",
+        "lex-dd1f3db411f9af92"
+      ],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_01_salitasyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_02_prezantasyon",
+      "situation": "Prezantasyon (Se présenter)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Kòman ou rele e ki kote ou soti?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Comment t'appelles-tu et d'où viens-tu ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_02_prezantasyon_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen rele Wanguy. Mwen soti nan Ayiti.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Je m'appelle Wanguy. Je viens d'Haïti.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_02_prezantasyon_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_02_prezantasyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_03_chif_ak_nonb",
+      "situation": "Chif ak Nonb (Nombres)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Konbyen frè ak sè ou genyen?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Combien de frères et sœurs as-tu ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_03_chif_ak_nonb_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen gen de frè ak youn sè.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "J'ai deux frères et une sœur.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_03_chif_ak_nonb_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-12901dece9ce1f86",
+        "lex-4a82757e0be253cc",
+        "lex-5455fc3fb94cf1d5",
+        "lex-959a45d44e6fcf58",
+        "lex-c625a631703a7802"
+      ],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_03_chif_ak_nonb)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_04_fanmi",
+      "situation": "Fanmi (La famille)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Èske ou rete ak manman ou ak papa ou?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Habites-tu avec ta maman et ton papa ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_04_fanmi_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi, mwen rete ak manman m, papa m ak sè m.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Oui, j'habite avec ma maman, mon papa et ma sœur.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_04_fanmi_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-58cc6181518fbfb4",
+        "lex-aa88cfd4e3bd77c7",
+        "lex-d9dee27071b09e35",
+        "lex-e1eead013b484702"
+      ],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_04_fanmi)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_05_manje",
+      "situation": "Manje ak Bwason (Nourriture et boissons)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ki manje ayisyen ou pi renmen?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Quel plat haïtien préfères-tu ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_05_manje_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen renmen diri ak pwa epi bannann peze.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "J'aime le riz aux haricots et les bananes pesées.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_05_manje_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-1ce13efc24b12796",
+        "lex-b1f571d0a37931e1",
+        "lex-e21a6b0cb193057e"
+      ],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_05_manje)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_06_lekol",
+      "situation": "Lekòl (À l'école)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Èske ou gen liv ou ak kaye ou jodi a?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "As-tu ton livre et ton cahier aujourd'hui ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_06_lekol_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi, tout bagay nan sak lekòl mwen.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Oui, tout est dans mon sac d'école.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_06_lekol_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-84dd94d1c401bd07",
+        "lex-97075e4c4799d70e",
+        "lex-b7178b04f84db011"
+      ],
+      "pedagogical_level": "A2",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_06_lekol)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_07_jounen",
+      "situation": "Moman nan Jounen an (Les moments de la journée)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ki lè ou konn etidye kreyòl?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Quand as-tu l'habitude d'étudier le créole ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_07_jounen_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen etidye nan aprèmidi apre lekòl.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "J'étudie l'après-midi après l'école.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_07_jounen_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-563ea883eb742d7c",
+        "lex-c5c1764a8b1824b5",
+        "lex-d2ca48de1b6ab6ac"
+      ],
+      "pedagogical_level": "A2",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_07_jounen)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_08_emosyon",
+      "situation": "Emosyon ak Santiman (Émotions et sentiments)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Kòman ou santi ou jodi a?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Comment te sens-tu aujourd'hui ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_08_emosyon_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen kontan anpil! Men mwen yon ti jan fatige.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Je suis très content ! Mais je suis un peu fatigué.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_08_emosyon_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-25b93b7b3bb6c1ed",
+        "lex-8ed30b212b39a67b"
+      ],
+      "pedagogical_level": "A2",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_08_emosyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_09_direksyon",
+      "situation": "Direksyon (Les directions)",
+      "roles": [
+        "Elèv",
+        "KREYOLA"
+      ],
+      "turns": [
+        {
+          "speaker": "Elèv",
+          "text_ht": "Eskize m, ki kote bibliyotèk la ye?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Excusez-moi, où se trouve la bibliothèque ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_09_direksyon_01_el_v"
+        },
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ale tout dwat, epi vire adwat!",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Va tout droit, puis tourne à droite !",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_09_direksyon_02_kreyola"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-004a15bd168953b1",
+        "lex-e2ef5cc9de2ea024"
+      ],
+      "pedagogical_level": "B1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_09_direksyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_10_revizyon",
+      "situation": "Revizyon Jeneral (Révision générale)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Bravo! Ou rive nan dènye leson an. Èske ou pare pou defi final la?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Bravo ! Tu es arrivé à la dernière leçon. Es-tu prêt pour le défi final ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_10_revizyon_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi KREYOLA, mwen pare!",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Oui KREYOLA, je suis prêt !",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_10_revizyon_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [],
+      "pedagogical_level": "B1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_10_revizyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kreyola.local/schemas/source_registry.schema.json",
+  "title": "KREYOLA linguistic source registry",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "sources"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "updated_at": { "type": "string", "format": "date" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "url", "language", "resource_type", "access_cost", "license", "reuse_status", "reuse_note", "validation_status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri" },
+          "data_url": { "type": "string", "format": "uri" },
+          "language": { "type": "string" },
+          "resource_type": { "type": "array", "items": { "type": "string" } },
+          "access_cost": { "enum": ["free", "free_to_consult"] },
+          "license": { "type": "array", "items": { "type": "string" } },
+          "reuse_status": { "type": "string" },
+          "reuse_note": { "type": "string" },
+          "validation_status": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

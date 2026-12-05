@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kreyola.local/schemas/corpus_schema.json",
+  "title": "KREYOLA unified linguistic corpus",
+  "description": "Offline-capable master format for Haitian Creole learning content. IDs must be unique across all five collections; check this in the corpus build because JSON Schema cannot enforce uniqueness by one selected object property. A structurally valid record is not automatically linguistically approved; see validation.status.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "language",
+    "lexicon",
+    "grammar",
+    "expressions",
+    "conversations",
+    "audio_records"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "language": { "const": "ht" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "lexicon": { "type": "array", "items": { "$ref": "#/$defs/lexiconEntry" } },
+    "grammar": { "type": "array", "items": { "$ref": "#/$defs/grammarEntry" } },
+    "expressions": { "type": "array", "items": { "$ref": "#/$defs/expressionEntry" } },
+    "conversations": { "type": "array", "items": { "$ref": "#/$defs/conversationEntry" } },
+    "audio_records": { "type": "array", "items": { "$ref": "#/$defs/audioRecord" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "dataset_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["RAW", "CLEANED", "REVIEW_REQUIRED", "VALIDATED", "REJECTED"] },
+        "reviewer_id": { "type": "string" },
+        "reviewed_at": { "type": "string", "format": "date-time" },
+        "review_notes": { "type": "string" },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "orthography": { "enum": ["pass", "fail", "not_checked"] },
+            "meaning": { "enum": ["pass", "fail", "not_checked"] },
+            "grammar": { "enum": ["pass", "fail", "not_checked"] },
+            "part_of_speech": { "enum": ["pass", "fail", "not_checked"] },
+            "example_quality": { "enum": ["pass", "fail", "not_checked"] },
+            "pronunciation": { "enum": ["pass", "fail", "not_checked"] },
+            "provenance": { "enum": ["pass", "fail", "not_checked"] },
+            "license": { "enum": ["pass", "fail", "not_checked"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceReference": {
+      "type": "object",
+      "required": ["source_id", "citation", "license", "reuse_status"],
+      "properties": {
+        "source_id": { "type": "string", "minLength": 1 },
+        "citation": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "locator": { "type": "string" },
+        "author": { "type": "string" },
+        "license": { "type": "string", "minLength": 1 },
+        "reuse_status": { "enum": ["allowed_with_attribution", "allowed_with_share_alike", "allowed_noncommercial", "cc0", "per_item_license_required", "permission_required", "permission_unverified", "reference_only", "unknown"] },
+        "consulted_at": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "translation": {
+      "type": "object",
+      "required": ["language", "text"],
+      "properties": {
+        "language": { "enum": ["ht", "fr", "en"] },
+        "text": { "type": "string", "minLength": 1 },
+        "translation_status": { "enum": ["machine_generated", "reviewed"] },
+        "translator": { "type": "string", "minLength": 1 },
+        "model_revision": { "type": "string", "minLength": 1 },
+          "reviewed_by": { "type": "string", "minLength": 1 },
+          "reviewed_at": { "type": "string", "format": "date-time" },
+        "source_sense_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "object",
+      "required": ["text_ht"],
+      "properties": {
+        "text_ht": { "type": "string", "minLength": 1 },
+        "translations": { "type": "array", "items": { "$ref": "#/$defs/translation" } },
+        "audio_record_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "lexiconEntry": {
+      "type": "object",
+      "required": ["id", "term_ht", "translations", "definitions", "part_of_speech", "themes", "examples", "pedagogical_level", "sources", "validation", "pronunciation"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "term_ht": { "type": "string", "minLength": 1 },
+        "translations": { "type": "array", "items": { "$ref": "#/$defs/translation" } },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "language"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "language": { "enum": ["ht", "fr", "en"] },
+              "source_sense_id": { "type": "string" },
+              "tags": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "part_of_speech": { "type": "array", "items": { "type": "string" } },
+        "themes": { "type": "array", "items": { "type": "string" } },
+        "examples": { "type": "array", "items": { "$ref": "#/$defs/example" } },
+        "pedagogical_level": { "enum": ["A1", "A2", "B1", "B2", "unassigned"], "description": "Use unassigned until the Kreyola team adapts and validates these pedagogical levels for Haitian Creole." },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceReference" } },
+        "validation": { "$ref": "#/$defs/validation" },
+        "pronunciation": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "ipa": { "type": "array", "items": { "type": "string" } },
+            "audio_record_ids": { "type": "array", "items": { "type": "string" } },
+            "status": { "enum": ["unrecorded", "machine_generated", "native_recording", "reviewed"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "grammarEntry": {
+      "type": "object",
+      "required": ["id", "title_ht", "explanation", "examples", "exceptions", "pedagogical_level", "sources", "validation"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "title_ht": { "type": "string", "minLength": 1 },
+        "explanation": { "type": "array", "items": { "$ref": "#/$defs/translation" } },
+        "examples": { "type": "array", "items": { "$ref": "#/$defs/example" } },
+        "exceptions": { "type": "array", "items": { "type": "string" } },
+        "pedagogical_level": { "enum": ["A1", "A2", "B1", "B2", "unassigned"], "description": "Use unassigned until the Kreyola team adapts and validates these pedagogical levels for Haitian Creole." },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceReference" } },
+        "validation": { "$ref": "#/$defs/validation" }
+      },
+      "additionalProperties": false
+    },
+    "expressionEntry": {
+      "type": "object",
+      "required": ["id", "text_ht", "kind", "literal_meaning", "contextual_meaning", "translations", "examples", "cultural_context", "sources", "validation"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "text_ht": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["expression", "proverb"] },
+        "literal_meaning": { "type": "array", "items": { "$ref": "#/$defs/translation" } },
+        "contextual_meaning": { "type": "array", "items": { "$ref": "#/$defs/translation" } },
+        "translations": { "type": "array", "items": { "$ref": "#/$defs/translation" } },
+        "examples": { "type": "array", "items": { "$ref": "#/$defs/example" } },
+        "cultural_context": { "type": "array", "items": { "$ref": "#/$defs/translation" } },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceReference" } },
+        "validation": { "$ref": "#/$defs/validation" }
+      },
+      "additionalProperties": false
+    },
+    "conversationEntry": {
+      "type": "object",
+      "required": ["id", "situation", "roles", "turns", "vocabulary_ids", "pedagogical_level", "sources", "validation"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "situation": { "type": "string", "minLength": 1 },
+        "roles": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "turns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["speaker", "text_ht", "translations"],
+            "properties": {
+              "speaker": { "type": "string" },
+              "text_ht": { "type": "string", "minLength": 1 },
+              "translations": { "type": "array", "items": { "$ref": "#/$defs/translation" } },
+              "vocabulary_ids": { "type": "array", "items": { "type": "string" } },
+              "audio_record_id": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "vocabulary_ids": { "type": "array", "items": { "type": "string" } },
+        "pedagogical_level": { "enum": ["A1", "A2", "B1", "B2", "unassigned"], "description": "Use unassigned until the Kreyola team adapts and validates these pedagogical levels for Haitian Creole." },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceReference" } },
+        "validation": { "$ref": "#/$defs/validation" }
+      },
+      "additionalProperties": false
+    },
+    "audioRecord": {
+      "type": "object",
+      "required": ["id", "text_ht", "file_path", "speaker_id", "duration_seconds", "format", "quality_status", "type", "sources", "validation"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "text_ht": { "type": "string", "minLength": 1 },
+        "file_path": { "type": "string", "minLength": 1, "description": "Relative path to the audio file; store audio outside SQLite and keep this record portable for offline packs." },
+        "speaker_id": { "type": "string", "minLength": 1 },
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "format": { "enum": ["mp3", "opus", "wav", "flac", "other"] },
+        "quality_status": { "enum": ["unreviewed", "usable", "needs_re_recording", "rejected"] },
+        "type": { "enum": ["word", "expression", "sentence", "dialogue", "conversation", "lesson", "other"] },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceReference" } },
+        "validation": { "$ref": "#/$defs/validation" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

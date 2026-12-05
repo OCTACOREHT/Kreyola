@@ -20,9 +20,16 @@ void main() {
 }
 
 class KreyolaApp extends StatelessWidget {
-  const KreyolaApp({super.key, this.showSplash = true});
+  const KreyolaApp({
+    super.key,
+    this.showSplash = true,
+    this.welcomeTextLoader,
+    this.autoPlayWelcomeVoice = true,
+  });
 
   final bool showSplash;
+  final WelcomeTextLoader? welcomeTextLoader;
+  final bool autoPlayWelcomeVoice;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -38,14 +45,25 @@ class KreyolaApp extends StatelessWidget {
         surface: KreyolaColors.background,
       ),
     ),
-    home: KreyolaRoot(showSplash: showSplash),
+    home: KreyolaRoot(
+      showSplash: showSplash,
+      welcomeTextLoader: welcomeTextLoader,
+      autoPlayWelcomeVoice: autoPlayWelcomeVoice,
+    ),
   );
 }
 
 class KreyolaRoot extends StatefulWidget {
-  const KreyolaRoot({required this.showSplash, super.key});
+  const KreyolaRoot({
+    required this.showSplash,
+    this.welcomeTextLoader,
+    this.autoPlayWelcomeVoice = true,
+    super.key,
+  });
 
   final bool showSplash;
+  final WelcomeTextLoader? welcomeTextLoader;
+  final bool autoPlayWelcomeVoice;
 
   @override
   State<KreyolaRoot> createState() => _KreyolaRootState();
@@ -63,12 +81,22 @@ class _KreyolaRootState extends State<KreyolaRoot> {
         },
       );
     }
-    return const KreyolaEntry();
+    return KreyolaEntry(
+      welcomeTextLoader: widget.welcomeTextLoader,
+      autoPlayWelcomeVoice: widget.autoPlayWelcomeVoice,
+    );
   }
 }
 
 class KreyolaEntry extends StatefulWidget {
-  const KreyolaEntry({super.key});
+  const KreyolaEntry({
+    this.welcomeTextLoader,
+    this.autoPlayWelcomeVoice = true,
+    super.key,
+  });
+
+  final WelcomeTextLoader? welcomeTextLoader;
+  final bool autoPlayWelcomeVoice;
 
   @override
   State<KreyolaEntry> createState() => _KreyolaEntryState();
@@ -168,7 +196,11 @@ class _KreyolaEntryState extends State<KreyolaEntry> {
     }
     final name = _name;
     return name == null
-        ? WelcomeOnboarding(onComplete: _complete)
+        ? WelcomeOnboarding(
+            onComplete: _complete,
+            welcomeTextLoader: widget.welcomeTextLoader,
+            autoPlayWelcomeVoice: widget.autoPlayWelcomeVoice,
+          )
         : HomeShell(
             name: name,
             age: _age,
@@ -945,24 +977,9 @@ class ProgressPage extends StatelessWidget {
     final percentText = '${(percent * 100).round()}%';
 
     final badges = [
-      (
-        'Premye Pa',
-        'Fini 1 leson',
-        Icons.flag_rounded,
-        completedCount >= 1,
-      ),
-      (
-        'Pale Kreyòl',
-        '3 mesaj ak IA',
-        Icons.chat_rounded,
-        chatCount >= 3,
-      ),
-      (
-        'Chasè Pwen',
-        'Atann 100 XP',
-        Icons.bolt_rounded,
-        xp >= 100,
-      ),
+      ('Premye Pa', 'Fini 1 leson', Icons.flag_rounded, completedCount >= 1),
+      ('Pale Kreyòl', '3 mesaj ak IA', Icons.chat_rounded, chatCount >= 3),
+      ('Chasè Pwen', 'Atann 100 XP', Icons.bolt_rounded, xp >= 100),
       (
         'Mèt Kreyòl',
         'Fini tout leson yo',
@@ -984,11 +1001,7 @@ class ProgressPage extends StatelessWidget {
         const SizedBox(height: 16),
         Row(
           children: [
-            _StatCard(
-              icon: Icons.bolt_rounded,
-              value: '$xp',
-              label: 'Pwen XP',
-            ),
+            _StatCard(icon: Icons.bolt_rounded, value: '$xp', label: 'Pwen XP'),
             const SizedBox(width: 10),
             const _StatCard(
               icon: Icons.local_fire_department_rounded,
@@ -1061,8 +1074,9 @@ class ProgressPage extends StatelessWidget {
                 color: unlocked ? KreyolaColors.blueLight : Colors.white,
                 shape: kreyolaSquircle(
                   15,
-                  borderColor:
-                      unlocked ? KreyolaColors.blue : KreyolaColors.border,
+                  borderColor: unlocked
+                      ? KreyolaColors.blue
+                      : KreyolaColors.border,
                   width: unlocked ? 1.5 : 1.2,
                 ),
               ),
@@ -1080,8 +1094,7 @@ class ProgressPage extends StatelessWidget {
                     child: Icon(
                       b.$3,
                       size: 18,
-                      color:
-                          unlocked ? Colors.white : KreyolaColors.softMuted,
+                      color: unlocked ? Colors.white : KreyolaColors.softMuted,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -1138,10 +1151,7 @@ class ProgressPage extends StatelessWidget {
           );
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
-            decoration: ShapeDecoration(
-              color: Colors.white,
-              shape: tileShape,
-            ),
+            decoration: ShapeDecoration(color: Colors.white, shape: tileShape),
             child: Material(
               color: Colors.transparent,
               shape: tileShape,
@@ -1242,8 +1252,9 @@ class ProgressPage extends StatelessWidget {
               color: entry.$3 ? KreyolaColors.blueLight : Colors.white,
               shape: kreyolaSquircle(
                 16,
-                borderColor:
-                    entry.$3 ? KreyolaColors.blue : KreyolaColors.border,
+                borderColor: entry.$3
+                    ? KreyolaColors.blue
+                    : KreyolaColors.border,
                 width: entry.$3 ? 1.8 : 1.2,
               ),
             ),
@@ -1301,10 +1312,7 @@ class _StatCard extends StatelessWidget {
             Icon(icon, color: KreyolaColors.blue, size: 20),
             const SizedBox(height: 4),
             Text(value, style: AppText.heading(16, color: KreyolaColors.text)),
-            Text(
-              label,
-              style: AppText.body(11, color: KreyolaColors.muted),
-            ),
+            Text(label, style: AppText.body(11, color: KreyolaColors.muted)),
           ],
         ),
       ),
@@ -1341,8 +1349,9 @@ class RanksPage extends StatelessWidget {
               color: entry.$3 ? KreyolaColors.blueLight : Colors.white,
               shape: kreyolaSquircle(
                 16,
-                borderColor:
-                    entry.$3 ? KreyolaColors.blue : KreyolaColors.border,
+                borderColor: entry.$3
+                    ? KreyolaColors.blue
+                    : KreyolaColors.border,
                 width: entry.$3 ? 1.8 : 1.2,
               ),
             ),
@@ -1476,8 +1485,7 @@ class _SettingsPageState extends State<SettingsPage> {
             final selected = opt.$1 == current;
             final itemShape = kreyolaSquircle(
               14,
-              borderColor:
-                  selected ? KreyolaColors.blue : KreyolaColors.border,
+              borderColor: selected ? KreyolaColors.blue : KreyolaColors.border,
               width: selected ? 1.6 : 1.2,
             );
             return Padding(
@@ -1683,8 +1691,9 @@ class _SettingsPageState extends State<SettingsPage> {
               widget.onLogout();
             },
             style: FilledButton.styleFrom(
-              backgroundColor:
-                  deleteAccount ? KreyolaColors.red : KreyolaColors.blue,
+              backgroundColor: deleteAccount
+                  ? KreyolaColors.red
+                  : KreyolaColors.blue,
               shape: kreyolaSquircle(12),
             ),
             child: Text(deleteAccount ? 'Wi, efase' : 'Dekonekte'),

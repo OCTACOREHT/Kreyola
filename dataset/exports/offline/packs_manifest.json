@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-06T00:00:00Z",
+  "corpus_version": "1.0.0-pedagogy-phase6-011",
+  "sqlite_database": {
+    "file_path": "dataset/exports/offline/kreyola_offline.sqlite",
+    "size_bytes": 2736128,
+    "sha256": "fc8591b0ccd77274c791c4f687e2e7ab9369863ca6405b8030ae8af90cbd81f4",
+    "table_counts": {
+      "lexicon": 2039,
+      "lessons": 10,
+      "conversations": 10,
+      "audio_records": 7,
+      "sync_state": 5
+    }
+  },
+  "sync_protocol": {
+    "strategy": "pack_version_and_sha256",
+    "install_mode": "modular_on_demand",
+    "note": "Seuls les packs required_on_install=true sont embarqués au départ ; les autres sont téléchargés à la demande."
+  },
+  "packs": [
+    {
+      "pack_id": "core_lexicon",
+      "version": "1.0.0",
+      "kind": "lexicon",
+      "pedagogical_level": "all",
+      "required_on_install": false,
+      "record_count": 2039,
+      "dependencies": [],
+      "file_path": "dataset/exports/offline/packs/pack_core_lexicon_v1.json",
+      "size_bytes": 5046207,
+      "sha256": "80683f54a518c523a87a8862f5fb630d5565d3f640d7083f7b1f118c39459f1f"
+    },
+    {
+      "pack_id": "lessons_a1",
+      "version": "1.0.0",
+      "kind": "pedagogical_pack",
+      "pedagogical_level": "A1",
+      "required_on_install": true,
+      "record_count": 10,
+      "dependencies": [],
+      "file_path": "dataset/exports/offline/packs/pack_lessons_a1_v1.json",
+      "size_bytes": 34202,
+      "sha256": "5f85b100ac222ddbebd9b708f4abc4451d0e9f7f3393afd6bcd9b0c4537e1a49"
+    },
+    {
+      "pack_id": "lessons_a2",
+      "version": "1.0.0",
+      "kind": "pedagogical_pack",
+      "pedagogical_level": "A2",
+      "required_on_install": false,
+      "record_count": 6,
+      "dependencies": [],
+      "file_path": "dataset/exports/offline/packs/pack_lessons_a2_v1.json",
+      "size_bytes": 18902,
+      "sha256": "1717074f85d9aa829a8d9e9d09620b739294b9e950cf34c1116d7dd66e7101f1"
+    },
+    {
+      "pack_id": "lessons_b1",
+      "version": "1.0.0",
+      "kind": "pedagogical_pack",
+      "pedagogical_level": "B1",
+      "required_on_install": false,
+      "record_count": 4,
+      "dependencies": [],
+      "file_path": "dataset/exports/offline/packs/pack_lessons_b1_v1.json",
+      "size_bytes": 12076,
+      "sha256": "65dc5034ba651def35c5dc319d50649e7c7da848285758cdc9e2c9c68023fd56"
+    },
+    {
+      "pack_id": "audio_onboarding",
+      "version": "1.0.0",
+      "kind": "audio_metadata",
+      "pedagogical_level": "A1",
+      "required_on_install": true,
+      "record_count": 7,
+      "dependencies": [],
+      "file_path": "dataset/exports/offline/packs/pack_audio_onboarding_v1.json",
+      "size_bytes": 8555,
+      "sha256": "aa0f5f09e9126396fc923231abbd6a6c5cb49985dcd56b91180d617924aff03a"
+    }
+  ]
+}

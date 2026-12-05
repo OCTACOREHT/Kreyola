@@ -12,24 +12,28 @@ class DictionaryRepository {
   static const mainAssetPath = 'assets/data/langkreyolla_dataset.json';
   static const wordsAssetPath =
       'assets/data/langkreyolla_words_with_definitions.json';
+  static const validatedWordsAssetPath =
+      'assets/data/kreyola_validated_words.json';
   static const proverbsAssetPath = 'assets/data/langkreyolla_proverbs.json';
   static const grammarRulesAssetPath =
       'assets/data/langkreyolla_grammar_rules.json';
 
   final AssetBundle _assetBundle;
 
-  /// Uses the combined dataset as the source of truth. The three focused files
-  /// are loaded as local supplements only, then merged by an accent-preserving
-  /// identity key so their duplicate records are never repeated in the UI.
+  /// Loads the reviewed offline lexicon first so its approved French glosses
+  /// take precedence in merged entries. Existing local dictionaries remain
+  /// available as supplements, merged by an accent-preserving identity key.
   Future<DictionaryCatalog> load() async {
     final primary = await _readDocument(mainAssetPath);
     final supplements = await Future.wait([
       _readOptionalDocument(wordsAssetPath),
       _readOptionalDocument(proverbsAssetPath),
       _readOptionalDocument(grammarRulesAssetPath),
+      _readOptionalDocument(validatedWordsAssetPath),
     ]);
 
     final words = <DictionaryWord>[
+      ..._parseWords(_items(supplements[3]?['words'])),
       ..._parseWords(_items(primary['words'])),
       ..._parseWords(_items(supplements[0]?['items'])),
     ];

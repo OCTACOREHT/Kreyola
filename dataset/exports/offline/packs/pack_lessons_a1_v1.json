@@ -1,0 +1,967 @@
+{
+  "pack_id": "lessons_a1",
+  "version": "1.0.0",
+  "language": "ht",
+  "pedagogical_level": "A1",
+  "lessons": [
+    {
+      "id": "lesson_01_salitasyon",
+      "order": 1,
+      "title_ht": "Salitasyon",
+      "title_fr": "Salutations",
+      "pedagogical_level": "A1",
+      "legacy_app_level": "beginner",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Salitasyon ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « Salutations »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo A1 sou « Salitasyon ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire A1) sur « Salutations »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Bonjou",
+          "translation_fr": "Bonjour (le matin / jusqu'à midi)",
+          "lexicon_id": "lex-dd1f3db411f9af92",
+          "audio_target_id": "aud_voc_lesson_01_salitasyon_01_bonjou",
+          "examples": [
+            {
+              "text_ht": "Bonjou manman, kòman ou dòmi?",
+              "translation_fr": "Bonjour maman, comment as-tu dormi ?",
+              "audio_target_id": "aud_sent_lesson_01_salitasyon_01_bonjou"
+            }
+          ]
+        },
+        {
+          "word": "Bonswa",
+          "translation_fr": "Bonsoir (après-midi et soir)",
+          "lexicon_id": "lex-5f3a3601aeadec7e",
+          "audio_target_id": "aud_voc_lesson_01_salitasyon_02_bonswa",
+          "examples": [
+            {
+              "text_ht": "Bonswa pwofesè, mwen kontan wè ou.",
+              "translation_fr": "Bonsoir professeur, je suis content de vous voir.",
+              "audio_target_id": "aud_sent_lesson_01_salitasyon_02_bonswa"
+            }
+          ]
+        },
+        {
+          "word": "Kòman ou ye?",
+          "translation_fr": "Comment vas-tu ?",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_01_salitasyon_03_k_man_ou_ye",
+          "examples": [
+            {
+              "text_ht": "Bonjou Wanguy, kòman ou ye jodi a?",
+              "translation_fr": "Bonjour Wanguy, comment vas-tu aujourd'hui ?",
+              "audio_target_id": "aud_sent_lesson_01_salitasyon_03_k_man_ou_ye"
+            }
+          ]
+        },
+        {
+          "word": "Mwen byen, mèsi",
+          "translation_fr": "Je vais bien, merci",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_01_salitasyon_04_mwen_byen_m_si",
+          "examples": [
+            {
+              "text_ht": "Mwen byen, mèsi! E ou menm?",
+              "translation_fr": "Je vais bien, merci ! Et toi ?",
+              "audio_target_id": "aud_sent_lesson_01_salitasyon_04_mwen_byen_m_si"
+            }
+          ]
+        },
+        {
+          "word": "N a wè pita",
+          "translation_fr": "À plus tard",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_01_salitasyon_05_n_a_w_pita",
+          "examples": [
+            {
+              "text_ht": "Mwen prale lekòl, n a wè pita!",
+              "translation_fr": "Je vais à l'école, à plus tard !",
+              "audio_target_id": "aud_sent_lesson_01_salitasyon_05_n_a_w_pita"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Kòman ou ye?",
+        "Mwen byen, mèsi",
+        "N a wè pita"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Salitasyon »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_01_salitasyon_quiz_and_dialogue",
+          "activity_type": "quiz_and_dialogue",
+          "prompt_fr": "Activité interactive (quiz_and_dialogue) pour la leçon « Salutations »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Ki mo nou di lè nou rankontre yon moun le maten?",
+          "options": [
+            "Bonswa",
+            "Bonjou",
+            "N a wè pita",
+            "Bòn nwit"
+          ],
+          "correct_index": 1,
+          "correction_explanation_ht": "Nou di « Bonjou » le maten, epi « Bonswa » nan aprèmidi ak leswa."
+        },
+        {
+          "question_ht": "Kòman ou reponn lè yon moun mande ou « Kòman ou ye? »?",
+          "options": [
+            "Mwen rele Wanguy",
+            "Mwen byen, mèsi",
+            "Bonjou",
+            "Gôch"
+          ],
+          "correct_index": 1,
+          "correction_explanation_ht": "Pou reponn lè ou anfòm, ou di « Mwen byen, mèsi »."
+        }
+      ],
+      "dialogue_id": "conv_lesson_01_salitasyon",
+      "evaluation": {
+        "xp_reward": 50,
+        "locked_by_default": false,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    },
+    {
+      "id": "lesson_02_prezantasyon",
+      "order": 2,
+      "title_ht": "Prezantasyon",
+      "title_fr": "Se présenter",
+      "pedagogical_level": "A1",
+      "legacy_app_level": "beginner",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Prezantasyon ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « Se présenter »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo A1 sou « Prezantasyon ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire A1) sur « Se présenter »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Mwen rele...",
+          "translation_fr": "Je m'appelle...",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_02_prezantasyon_01_mwen_rele",
+          "examples": [
+            {
+              "text_ht": "Bonjou, mwen rele Kensly.",
+              "translation_fr": "Bonjour, je m'appelle Kensly.",
+              "audio_target_id": "aud_sent_lesson_02_prezantasyon_01_mwen_rele"
+            }
+          ]
+        },
+        {
+          "word": "Mwen soti nan...",
+          "translation_fr": "Je viens de...",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_02_prezantasyon_02_mwen_soti_nan",
+          "examples": [
+            {
+              "text_ht": "Mwen soti nan vil Pòtoprens.",
+              "translation_fr": "Je viens de la ville de Port-au-Prince.",
+              "audio_target_id": "aud_sent_lesson_02_prezantasyon_02_mwen_soti_nan"
+            }
+          ]
+        },
+        {
+          "word": "Mwen gen ... an",
+          "translation_fr": "J'ai ... ans",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_02_prezantasyon_03_mwen_gen_an",
+          "examples": [
+            {
+              "text_ht": "Mwen gen disèt an.",
+              "translation_fr": "J'ai dix-sept ans.",
+              "audio_target_id": "aud_sent_lesson_02_prezantasyon_03_mwen_gen_an"
+            }
+          ]
+        },
+        {
+          "word": "Kontan fè konesans ou",
+          "translation_fr": "Ravi(e) de faire ta connaissance",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_02_prezantasyon_04_kontan_f_konesans_ou",
+          "examples": [
+            {
+              "text_ht": "Mwen kontan fè konesans ou anpil!",
+              "translation_fr": "Je suis très ravi(e) de faire ta connaissance !",
+              "audio_target_id": "aud_sent_lesson_02_prezantasyon_04_kontan_f_konesans_ou"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Mwen rele...",
+        "Mwen soti nan...",
+        "Mwen gen ... an",
+        "Kontan fè konesans ou"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Prezantasyon »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_02_prezantasyon_sentence_builder",
+          "activity_type": "sentence_builder",
+          "prompt_fr": "Activité interactive (sentence_builder) pour la leçon « Se présenter »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Ki fraz ki kòrèk pou di non ou an kreyòl?",
+          "options": [
+            "Mwen gen rele",
+            "Mwen rele...",
+            "Mwen soti rele",
+            "Ou rele mwen"
+          ],
+          "correct_index": 1,
+          "correction_explanation_ht": "Pou di non ou, nou itilize « Mwen rele... »."
+        }
+      ],
+      "dialogue_id": "conv_lesson_02_prezantasyon",
+      "evaluation": {
+        "xp_reward": 60,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    },
+    {
+      "id": "lesson_03_chif_ak_nonb",
+      "order": 3,
+      "title_ht": "Chif ak Nonb",
+      "title_fr": "Nombres",
+      "pedagogical_level": "A1",
+      "legacy_app_level": "beginner",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Chif ak Nonb ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « Nombres »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo A1 sou « Chif ak Nonb ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire A1) sur « Nombres »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Youn",
+          "translation_fr": "Un (1)",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_03_chif_ak_nonb_01_youn",
+          "examples": [
+            {
+              "text_ht": "Mwen gen youn sèl liv.",
+              "translation_fr": "J'ai un seul livre.",
+              "audio_target_id": "aud_sent_lesson_03_chif_ak_nonb_01_youn"
+            }
+          ]
+        },
+        {
+          "word": "De",
+          "translation_fr": "Deux (2)",
+          "lexicon_id": "lex-959a45d44e6fcf58",
+          "audio_target_id": "aud_voc_lesson_03_chif_ak_nonb_02_de",
+          "examples": [
+            {
+              "text_ht": "Li gen de frè.",
+              "translation_fr": "Il a deux frères.",
+              "audio_target_id": "aud_sent_lesson_03_chif_ak_nonb_02_de"
+            }
+          ]
+        },
+        {
+          "word": "Twa",
+          "translation_fr": "Trois (3)",
+          "lexicon_id": "lex-c625a631703a7802",
+          "audio_target_id": "aud_voc_lesson_03_chif_ak_nonb_03_twa",
+          "examples": [
+            {
+              "text_ht": "Nou bezwen twa plim.",
+              "translation_fr": "Nous avons besoin de trois stylos.",
+              "audio_target_id": "aud_sent_lesson_03_chif_ak_nonb_03_twa"
+            }
+          ]
+        },
+        {
+          "word": "Kat",
+          "translation_fr": "Quatre (4)",
+          "lexicon_id": "lex-5455fc3fb94cf1d5",
+          "audio_target_id": "aud_voc_lesson_03_chif_ak_nonb_04_kat",
+          "examples": [
+            {
+              "text_ht": "Gen kat chèz nan sal la.",
+              "translation_fr": "Il y a quatre chaises dans la salle.",
+              "audio_target_id": "aud_sent_lesson_03_chif_ak_nonb_04_kat"
+            }
+          ]
+        },
+        {
+          "word": "Senk",
+          "translation_fr": "Cinq (5)",
+          "lexicon_id": "lex-4a82757e0be253cc",
+          "audio_target_id": "aud_voc_lesson_03_chif_ak_nonb_05_senk",
+          "examples": [
+            {
+              "text_ht": "Mwen gen senk minit.",
+              "translation_fr": "J'ai cinq minutes.",
+              "audio_target_id": "aud_sent_lesson_03_chif_ak_nonb_05_senk"
+            }
+          ]
+        },
+        {
+          "word": "Dis",
+          "translation_fr": "Dix (10)",
+          "lexicon_id": "lex-12901dece9ce1f86",
+          "audio_target_id": "aud_voc_lesson_03_chif_ak_nonb_06_dis",
+          "examples": [
+            {
+              "text_ht": "Gen dis leson nan pakou a.",
+              "translation_fr": "Il y a dix leçons dans le parcours.",
+              "audio_target_id": "aud_sent_lesson_03_chif_ak_nonb_06_dis"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Youn"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Chif ak Nonb »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_03_chif_ak_nonb_matching_and_quiz",
+          "activity_type": "matching_and_quiz",
+          "prompt_fr": "Activité interactive (matching_and_quiz) pour la leçon « Nombres »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Kòman nou ekri chif 5 an kreyòl ayisyen?",
+          "options": [
+            "Cinq",
+            "Senk",
+            "Sank",
+            "Sèt"
+          ],
+          "correct_index": 1,
+          "correction_explanation_ht": "Chif 5 ekri « senk » an kreyòl ayisyen."
+        }
+      ],
+      "dialogue_id": "conv_lesson_03_chif_ak_nonb",
+      "evaluation": {
+        "xp_reward": 60,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    },
+    {
+      "id": "lesson_04_fanmi",
+      "order": 4,
+      "title_ht": "Fanmi",
+      "title_fr": "La famille",
+      "pedagogical_level": "A1",
+      "legacy_app_level": "beginner",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Fanmi ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « La famille »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo A1 sou « Fanmi ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire A1) sur « La famille »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Manman",
+          "translation_fr": "Maman / Mère",
+          "lexicon_id": "lex-d9dee27071b09e35",
+          "audio_target_id": "aud_voc_lesson_04_fanmi_01_manman",
+          "examples": [
+            {
+              "text_ht": "Manman m ap prepare manje.",
+              "translation_fr": "Ma maman prépare à manger.",
+              "audio_target_id": "aud_sent_lesson_04_fanmi_01_manman"
+            }
+          ]
+        },
+        {
+          "word": "Papa",
+          "translation_fr": "Papa / Père",
+          "lexicon_id": "lex-58cc6181518fbfb4",
+          "audio_target_id": "aud_voc_lesson_04_fanmi_02_papa",
+          "examples": [
+            {
+              "text_ht": "Papa m ap travay nan vil la.",
+              "translation_fr": "Mon papa travaille en ville.",
+              "audio_target_id": "aud_sent_lesson_04_fanmi_02_papa"
+            }
+          ]
+        },
+        {
+          "word": "Frè",
+          "translation_fr": "Frère",
+          "lexicon_id": "lex-e1eead013b484702",
+          "audio_target_id": "aud_voc_lesson_04_fanmi_03_fr",
+          "examples": [
+            {
+              "text_ht": "Ti frè m nan renmen jwe foutbòl.",
+              "translation_fr": "Mon petit frère aime jouer au football.",
+              "audio_target_id": "aud_sent_lesson_04_fanmi_03_fr"
+            }
+          ]
+        },
+        {
+          "word": "Sè",
+          "translation_fr": "Sœur",
+          "lexicon_id": "lex-aa88cfd4e3bd77c7",
+          "audio_target_id": "aud_voc_lesson_04_fanmi_04_s",
+          "examples": [
+            {
+              "text_ht": "Sè m nan ap etidye medsin.",
+              "translation_fr": "Ma sœur étudie la médecine.",
+              "audio_target_id": "aud_sent_lesson_04_fanmi_04_s"
+            }
+          ]
+        },
+        {
+          "word": "Grann",
+          "translation_fr": "Grand-mère",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_04_fanmi_05_grann",
+          "examples": [
+            {
+              "text_ht": "Grann mwen rakonte bèl istwa.",
+              "translation_fr": "Ma grand-mère raconte de belles histoires.",
+              "audio_target_id": "aud_sent_lesson_04_fanmi_05_grann"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Grann"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Fanmi »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_04_fanmi_memory_game",
+          "activity_type": "memory_game",
+          "prompt_fr": "Activité interactive (memory_game) pour la leçon « La famille »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Kòman nou rele « Grand-mère » an kreyòl?",
+          "options": [
+            "Sè",
+            "Grann",
+            "Matant",
+            "Kouzin"
+          ],
+          "correct_index": 1,
+          "correction_explanation_ht": "« Grann » vle di grand-mère an kreyòl ayisyen."
+        }
+      ],
+      "dialogue_id": "conv_lesson_04_fanmi",
+      "evaluation": {
+        "xp_reward": 70,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    },
+    {
+      "id": "lesson_05_manje",
+      "order": 5,
+      "title_ht": "Manje ak Bwason",
+      "title_fr": "Nourriture et boissons",
+      "pedagogical_level": "A1",
+      "legacy_app_level": "beginner",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Manje ak Bwason ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « Nourriture et boissons »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo A1 sou « Manje ak Bwason ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire A1) sur « Nourriture et boissons »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Manje",
+          "translation_fr": "Nourriture / Manger",
+          "lexicon_id": "lex-1ce13efc24b12796",
+          "audio_target_id": "aud_voc_lesson_05_manje_01_manje",
+          "examples": [
+            {
+              "text_ht": "Mwen grangou, mwen vle manje.",
+              "translation_fr": "J'ai faim, je veux manger.",
+              "audio_target_id": "aud_sent_lesson_05_manje_01_manje"
+            }
+          ]
+        },
+        {
+          "word": "Dlo",
+          "translation_fr": "Eau",
+          "lexicon_id": "lex-b1f571d0a37931e1",
+          "audio_target_id": "aud_voc_lesson_05_manje_02_dlo",
+          "examples": [
+            {
+              "text_ht": "Tanpri, ban m yon vè dlo.",
+              "translation_fr": "S'il te plaît, donne-moi un verre d'eau.",
+              "audio_target_id": "aud_sent_lesson_05_manje_02_dlo"
+            }
+          ]
+        },
+        {
+          "word": "Pen",
+          "translation_fr": "Pain",
+          "lexicon_id": "lex-e21a6b0cb193057e",
+          "audio_target_id": "aud_voc_lesson_05_manje_03_pen",
+          "examples": [
+            {
+              "text_ht": "Mwen manje pen ak manba le maten.",
+              "translation_fr": "Je mange du pain avec du beurre de cacahuète le matin.",
+              "audio_target_id": "aud_sent_lesson_05_manje_03_pen"
+            }
+          ]
+        },
+        {
+          "word": "Diri ak pwa",
+          "translation_fr": "Riz et haricots",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_05_manje_04_diri_ak_pwa",
+          "examples": [
+            {
+              "text_ht": "Diri ak pwa se yon bon manje ayisyen.",
+              "translation_fr": "Le riz aux haricots est un bon plat haïtien.",
+              "audio_target_id": "aud_sent_lesson_05_manje_04_diri_ak_pwa"
+            }
+          ]
+        },
+        {
+          "word": "Soup joumou",
+          "translation_fr": "Soupe au giraumon",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_05_manje_05_soup_joumou",
+          "examples": [
+            {
+              "text_ht": "Nou bwè soup joumou chak premye janvye.",
+              "translation_fr": "Nous buvons la soupe joumou chaque 1er janvier.",
+              "audio_target_id": "aud_sent_lesson_05_manje_05_soup_joumou"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Diri ak pwa",
+        "Soup joumou"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Manje ak Bwason »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_05_manje_quiz_and_image",
+          "activity_type": "quiz_and_image",
+          "prompt_fr": "Activité interactive (quiz_and_image) pour la leçon « Nourriture et boissons »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Ki sa nou bwè lè nou swaf?",
+          "options": [
+            "Pen",
+            "Dlo",
+            "Diri",
+            "Liv"
+          ],
+          "correct_index": 1,
+          "correction_explanation_ht": "Nou bwè « dlo » lè nou swaf."
+        }
+      ],
+      "dialogue_id": "conv_lesson_05_manje",
+      "evaluation": {
+        "xp_reward": 70,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv_lesson_01_salitasyon",
+      "situation": "Salitasyon (Salutations)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Bonjou! Kòman ou ye maten an?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Bonjour ! Comment vas-tu ce matin ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_01_salitasyon_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Bonjou KREYOLA! Mwen byen, mèsi. E ou menm?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Bonjour KREYOLA ! Je vais bien, merci. Et toi ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_01_salitasyon_02_el_v"
+        },
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Mwen anfòm! Ann kòmanse aprann ansanm.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Je suis en forme ! Commençons à apprendre ensemble.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_01_salitasyon_03_kreyola"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-5f3a3601aeadec7e",
+        "lex-dd1f3db411f9af92"
+      ],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_01_salitasyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_02_prezantasyon",
+      "situation": "Prezantasyon (Se présenter)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Kòman ou rele e ki kote ou soti?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Comment t'appelles-tu et d'où viens-tu ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_02_prezantasyon_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen rele Wanguy. Mwen soti nan Ayiti.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Je m'appelle Wanguy. Je viens d'Haïti.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_02_prezantasyon_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_02_prezantasyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_03_chif_ak_nonb",
+      "situation": "Chif ak Nonb (Nombres)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Konbyen frè ak sè ou genyen?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Combien de frères et sœurs as-tu ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_03_chif_ak_nonb_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen gen de frè ak youn sè.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "J'ai deux frères et une sœur.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_03_chif_ak_nonb_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-12901dece9ce1f86",
+        "lex-4a82757e0be253cc",
+        "lex-5455fc3fb94cf1d5",
+        "lex-959a45d44e6fcf58",
+        "lex-c625a631703a7802"
+      ],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_03_chif_ak_nonb)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_04_fanmi",
+      "situation": "Fanmi (La famille)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Èske ou rete ak manman ou ak papa ou?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Habites-tu avec ta maman et ton papa ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_04_fanmi_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi, mwen rete ak manman m, papa m ak sè m.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Oui, j'habite avec ma maman, mon papa et ma sœur.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_04_fanmi_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-58cc6181518fbfb4",
+        "lex-aa88cfd4e3bd77c7",
+        "lex-d9dee27071b09e35",
+        "lex-e1eead013b484702"
+      ],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_04_fanmi)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_05_manje",
+      "situation": "Manje ak Bwason (Nourriture et boissons)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ki manje ayisyen ou pi renmen?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Quel plat haïtien préfères-tu ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_05_manje_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen renmen diri ak pwa epi bannann peze.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "J'aime le riz aux haricots et les bananes pesées.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_05_manje_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-1ce13efc24b12796",
+        "lex-b1f571d0a37931e1",
+        "lex-e21a6b0cb193057e"
+      ],
+      "pedagogical_level": "A1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_05_manje)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    }
+  ]
+}

@@ -539,7 +539,12 @@ class _WordCard extends StatelessWidget {
             ],
           ),
           if (word.definitions.isNotEmpty)
-            _ContentBlock(label: 'Definisyon', values: word.definitions),
+            _ContentBlock(
+              label: word.frenchDefinitionStatus == 'machine_generated'
+                  ? 'Definisyon (tradiksyon otomatik - pou verifye)'
+                  : 'Definisyon',
+              values: word.definitions,
+            ),
           if (word.translations.isNotEmpty) ...[
             const SizedBox(height: 10),
             _TranslationBlock(translations: word.translations),

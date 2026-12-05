@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-05",
+  "sources": [
+    {
+      "id": "kaikki_wiktionary_ht",
+      "name": "Kaikki / Wiktionary (kreyòl ayisyen)",
+      "url": "https://kaikki.org/dictionary/Haitian%20Creole/index.html",
+      "data_url": "https://kaikki.org/dictionary/Haitian%20Creole/kaikki.org-dictionary-HaitianCreole.jsonl",
+      "language": "ht",
+      "resource_type": ["dictionary", "lexicon"],
+      "access_cost": "free",
+      "license": ["CC BY-SA", "GFDL"],
+      "reuse_status": "allowed_with_share_alike",
+      "reuse_note": "Donnée dérivée de Wiktionary : conserver l'attribution et respecter les licences applicables; vérifier les obligations pour chaque export.",
+      "validation_status": "needs_linguistic_review"
+    },
+    {
+      "id": "kreyolopedia",
+      "name": "Kreyolopedia",
+      "url": "https://kreyolopedia.org/",
+      "language": "ht",
+      "resource_type": ["dictionary", "grammar", "encyclopedia"],
+      "access_cost": "free",
+      "license": ["CC BY-SA 4.0"],
+      "reuse_status": "allowed_with_share_alike",
+      "reuse_note": "Le site déclare son contenu publié sous CC BY-SA 4.0; conserver la référence et la licence par élément.",
+      "validation_status": "needs_linguistic_review"
+    },
+    {
+      "id": "ayiti_dijital_dictionary",
+      "name": "Diksyonè Kreyòl — Ayiti Dijital",
+      "url": "https://github.com/Ayiti-Dijital/diksyone-kreyol",
+      "data_url": "https://github.com/Ayiti-Dijital/diksyone-kreyol/tree/main/entries",
+      "language": "ht",
+      "resource_type": ["dictionary"],
+      "access_cost": "free",
+      "license": ["CC BY-NC-SA 4.0"],
+      "reuse_status": "allowed_noncommercial",
+      "reuse_note": "La licence des textes interdit les usages commerciaux; le dépôt signale que les 33 premières entrées sont des brouillons en attente de validation.",
+      "validation_status": "draft_needs_native_review"
+    },
+    {
+      "id": "tatoeba_ht",
+      "name": "Tatoeba — phrases créoles",
+      "url": "https://tatoeba.org/en/downloads",
+      "language": "ht",
+      "resource_type": ["sentences", "audio"],
+      "access_cost": "free",
+      "license": ["CC BY 2.0 FR par défaut; certains éléments CC0; licence audio distincte"],
+      "reuse_status": "per_item_license_required",
+      "reuse_note": "Importer seulement avec identifiant, auteur, licence et URL d'attribution par phrase; traiter l'audio selon sa propre licence.",
+      "validation_status": "needs_linguistic_review"
+    },
+    {
+      "id": "common_voice_ht",
+      "name": "Mozilla Common Voice — Haitian (ht)",
+      "url": "https://commonvoice.mozilla.org/oc/datasets",
+      "data_url": "https://datacollective.mozillafoundation.org/",
+      "language": "ht",
+      "resource_type": ["speech_audio", "transcriptions", "asr"],
+      "access_cost": "free",
+      "license": ["CC0-1.0"],
+      "reuse_status": "cc0",
+      "reuse_note": "La version Haitian Scripted Speech 27.0 est indiquée CC0-1.0. Le volume disponible est faible; utile pour des essais de reconnaissance vocale, pas une base TTS validée.",
+      "validation_status": "experimental"
+    },
+    {
+      "id": "akademi_kreyol_ayisyen",
+      "name": "Akademi Kreyòl Ayisyen — documents d'orthographe",
+      "url": "https://www.akademikreyol.net/",
+      "language": "ht",
+      "resource_type": ["orthography", "grammar", "official_reference"],
+      "access_cost": "free_to_consult",
+      "license": [],
+      "reuse_status": "permission_unverified",
+      "reuse_note": "Source institutionnelle et documents consultables; licence de redistribution non vérifiée. Ne pas copier les textes dans le corpus sans autorisation.",
+      "validation_status": "authoritative_reference"
+    },
+    {
+      "id": "ti_koze_kreyol_ku",
+      "name": "Ti Koze Kreyòl — University of Kansas",
+      "url": "https://kuscholarworks.ku.edu/bitstream/handle/1808/10934/ihsku_hatlang_ti_koze_kreyol_2007.pdf",
+      "language": "ht",
+      "resource_type": ["teaching_material", "sentences", "audio_reference"],
+      "access_cost": "free_to_consult",
+      "license": ["Copyright © Bryant Freeman (2007)"],
+      "reuse_status": "permission_required",
+      "reuse_note": "Document librement consultable mais protégé par droit d'auteur; ne pas recopier, redistribuer ou utiliser pour l'entraînement sans autorisation.",
+      "validation_status": "reference"
+    },
+    {
+      "id": "kreyolingo",
+      "name": "Kreyo Lingo",
+      "url": "https://kreyolingo.com/terms-of-service/",
+      "language": "ht",
+      "resource_type": ["dictionary"],
+      "access_cost": "free_to_consult",
+      "license": [],
+      "reuse_status": "permission_required",
+      "reuse_note": "Le corpus d'audit contient des définitions provenant de ce site; autorisation écrite requise avant toute redistribution.",
+      "validation_status": "existing_data_unreviewed"
+    },
+    {
+      "id": "haiti_reference",
+      "name": "Haiti-Référence",
+      "url": "https://www.haiti-reference.info/pages/creole/diction/",
+      "language": "ht",
+      "resource_type": ["dictionary", "grammar", "proverbs"],
+      "access_cost": "free_to_consult",
+      "license": [],
+      "reuse_status": "permission_unverified",
+      "reuse_note": "Licence de redistribution non identifiée dans l'audit; conserver comme référence et demander l'autorisation avant nouvelle copie.",
+      "validation_status": "existing_data_unreviewed"
+    },
+    {
+      "id": "langkreyolla",
+      "name": "LangKreyolla (source des exports locaux existants)",
+      "url": "https://langkreyolla.com/",
+      "language": "ht",
+      "resource_type": ["grammar", "proverbs", "sentences"],
+      "access_cost": "free_to_consult",
+      "license": [],
+      "reuse_status": "permission_unverified",
+      "reuse_note": "Les exports locaux contiennent des extraits liés à ce domaine; licence de redistribution non établie et source à revalider avant réutilisation.",
+      "validation_status": "existing_data_unreviewed"
+    },
+    {
+      "id": "kreyola_internal_tts",
+      "name": "KREYOLA — Synthèse vocale interne (onboarding Gemini TTS)",
+      "url": "https://github.com/OCTACOREHT/Kreyola",
+      "language": "ht",
+      "resource_type": ["audio", "tts"],
+      "access_cost": "free",
+      "license": ["Projet KREYOLA (audio généré par IA, revue native requise)"],
+      "reuse_status": "allowed_with_attribution",
+      "reuse_note": "Fichiers WAV générés par kreyola-backend/scripts/generate_onboarding_audio.py pour l'accueil et les rappels. Doivent rester marqués REVIEW_REQUIRED jusqu'à validation par un locuteur natif.",
+      "validation_status": "machine_generated_unreviewed"
+    },
+    {
+      "id": "kreyola_internal_lessons",
+      "name": "KREYOLA — Catalogue de leçons internes (assets/data/lessons.json)",
+      "url": "https://github.com/OCTACOREHT/Kreyola",
+      "language": "ht",
+      "resource_type": ["lessons", "dialogues", "quizzes"],
+      "access_cost": "free",
+      "license": ["Projet KREYOLA (revue linguistique native requise)"],
+      "reuse_status": "allowed_with_attribution",
+      "reuse_note": "Catalogue initial des 10 leçons du hackathon. Orthographe créole, traductions françaises, niveaux A1-B2 et corrigés à faire valider par des locuteurs natifs.",
+      "validation_status": "needs_linguistic_review"
+    }
+  ]
+}
