@@ -2,7 +2,7 @@ import 'dictionary_text.dart';
 
 /// The learner-facing projection of the local dictionary assets.
 ///
-/// It deliberately contains no provenance, URLs, scraper details or raw JSON.
+/// Learner-facing content with source references retained for attribution.
 class DictionaryCatalog {
   const DictionaryCatalog({
     required this.words,
@@ -113,6 +113,8 @@ class DictionaryWord {
     required Iterable<String> definitions,
     required Iterable<DictionaryTranslation> translations,
     required Iterable<String> examples,
+    Iterable<DictionarySourceReference> sources = const [],
+    this.frenchDefinitionStatus,
   }) : partsOfSpeech = List.unmodifiable(
          DictionaryText.deduplicate(partsOfSpeech),
        ),
@@ -120,13 +122,16 @@ class DictionaryWord {
        translations = List.unmodifiable(
          DictionaryTranslation.deduplicate(translations),
        ),
-       examples = List.unmodifiable(DictionaryText.deduplicate(examples));
+       examples = List.unmodifiable(DictionaryText.deduplicate(examples)),
+       sources = DictionarySourceReference.deduplicate(sources);
 
   final String term;
   final List<String> partsOfSpeech;
   final List<String> definitions;
   final List<DictionaryTranslation> translations;
   final List<String> examples;
+  final List<DictionarySourceReference> sources;
+  final String? frenchDefinitionStatus;
 
   late final String _searchIndex = DictionaryText.searchKey(
     [
@@ -147,11 +152,19 @@ class DictionaryWord {
     final definitions = <String>[];
     final translations = <DictionaryTranslation>[];
     final examples = <String>[];
+    final sources = <DictionarySourceReference>[];
 
     final rawDefinitions = raw['definitions'];
     if (rawDefinitions is List<dynamic>) {
       for (final rawDefinition in rawDefinitions) {
         if (rawDefinition is! Map) continue;
+        final source = DictionaryText.displayText(rawDefinition['source']);
+        final sourceUrl = DictionaryText.sourceUrl(rawDefinition['source_url']);
+        if (source != null || sourceUrl != null) {
+          sources.add(
+            DictionarySourceReference(source: source, url: sourceUrl),
+          );
+        }
         definitions.addAll(
           DictionaryText.displayTextList(rawDefinition['glosses']),
         );
@@ -186,12 +199,28 @@ class DictionaryWord {
       }
     }
 
+    // Definition-level citations are the most useful attribution and appear
+    // first. Page-occurrence URLs are retained after them for audit purposes.
+    final topSource = DictionaryText.displayText(raw['source']);
+    final topUrl = DictionaryText.sourceUrl(raw['source_url']);
+    final topUrls = DictionaryText.sourceUrlList(raw['source_urls']);
+    if (topSource != null || topUrl != null) {
+      sources.add(DictionarySourceReference(source: topSource, url: topUrl));
+    }
+    for (final url in topUrls) {
+      sources.add(DictionarySourceReference(source: topSource, url: url));
+    }
+
     return DictionaryWord(
       term: term,
       partsOfSpeech: partsOfSpeech,
       definitions: definitions,
       translations: translations,
       examples: examples,
+      sources: sources,
+      frenchDefinitionStatus: DictionaryText.displayText(
+        raw['french_definition_status'],
+      ),
     );
   }
 
@@ -201,6 +230,9 @@ class DictionaryWord {
     definitions: [...definitions, ...other.definitions],
     translations: [...translations, ...other.translations],
     examples: [...examples, ...other.examples],
+    sources: [...sources, ...other.sources],
+    frenchDefinitionStatus:
+        frenchDefinitionStatus ?? other.frenchDefinitionStatus,
   );
 
   bool matches(List<String> queryTokens) =>
@@ -232,19 +264,48 @@ class DictionaryTranslation {
   }
 }
 
+class DictionarySourceReference {
+  const DictionarySourceReference({this.source, this.url});
+
+  final String? source;
+  final String? url;
+
+  String get label => source ?? url ?? 'Sous ref';
+
+  static List<DictionarySourceReference> deduplicate(
+    Iterable<DictionarySourceReference> values,
+  ) {
+    final seen = <String>{};
+    final result = <DictionarySourceReference>[];
+    for (final value in values) {
+      final source = DictionaryText.displayText(value.source);
+      final url = DictionaryText.sourceUrl(value.url);
+      if (source == null && url == null) continue;
+      final key = '${source ?? ''}|${url ?? ''}';
+      if (seen.add(key)) {
+        result.add(DictionarySourceReference(source: source, url: url));
+      }
+    }
+    return List.unmodifiable(result);
+  }
+}
+
 class DictionaryProverb {
   DictionaryProverb({
     required this.identity,
     required this.proverb,
     this.explanation,
     required Iterable<String> examples,
-  }) : examples = List.unmodifiable(DictionaryText.deduplicate(examples));
+    Iterable<DictionarySourceReference> sources = const [],
+  }) : examples = List.unmodifiable(DictionaryText.deduplicate(examples)),
+       sources = DictionarySourceReference.deduplicate(sources);
 
   /// Internal deduplication key. It is never sent to the interface.
   final String identity;
   final String proverb;
   final String? explanation;
   final List<String> examples;
+  final List<DictionarySourceReference> sources;
 
   late final String _searchIndex = DictionaryText.searchKey(
     [proverb, explanation, ...examples].whereType<String>().join(' '),
@@ -268,6 +329,7 @@ class DictionaryProverb {
           : DictionaryText.identityKey(identifier),
       proverb: proverb,
       explanation: DictionaryText.displayText(raw['content']),
+      sources: _sourceReferences(raw),
       examples: [
         ...DictionaryText.displayTextList(raw['example']),
         ...DictionaryText.displayTextList(raw['examples']),
@@ -288,6 +350,7 @@ class DictionaryProverb {
     proverb: proverb,
     explanation: explanation ?? other.explanation,
     examples: [...examples, ...other.examples],
+    sources: [...sources, ...other.sources],
   );
 
   bool matches(List<String> queryTokens) =>
@@ -300,13 +363,16 @@ class GrammarRule {
     required this.title,
     this.content,
     required Iterable<String> examples,
-  }) : examples = List.unmodifiable(DictionaryText.deduplicate(examples));
+    Iterable<DictionarySourceReference> sources = const [],
+  }) : examples = List.unmodifiable(DictionaryText.deduplicate(examples)),
+       sources = DictionarySourceReference.deduplicate(sources);
 
   /// Internal deduplication key. It is never sent to the interface.
   final String identity;
   final String title;
   final String? content;
   final List<String> examples;
+  final List<DictionarySourceReference> sources;
 
   late final String _searchIndex = DictionaryText.searchKey(
     [title, content, ...examples].whereType<String>().join(' '),
@@ -324,6 +390,7 @@ class GrammarRule {
           : DictionaryText.identityKey(identifier),
       title: title,
       content: DictionaryText.displayText(raw['content']),
+      sources: _sourceReferences(raw),
       examples: [
         ...DictionaryText.displayTextList(raw['example']),
         ...DictionaryText.displayTextList(raw['examples']),
@@ -336,8 +403,17 @@ class GrammarRule {
     title: title,
     content: content ?? other.content,
     examples: [...examples, ...other.examples],
+    sources: [...sources, ...other.sources],
   );
 
   bool matches(List<String> queryTokens) =>
       DictionaryText.matchesQuery(_searchIndex, queryTokens);
+}
+
+List<DictionarySourceReference> _sourceReferences(Map raw) {
+  final source = DictionaryText.displayText(raw['source']);
+  final url = DictionaryText.displayText(raw['source_url']);
+  return source == null && url == null
+      ? const []
+      : [DictionarySourceReference(source: source, url: url)];
 }

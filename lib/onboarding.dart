@@ -1,27 +1,98 @@
+import 'dart:async';
+
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'sound_service.dart';
 import 'theme.dart';
+import 'voice_orb.dart';
+
+typedef WelcomeTextLoader = Future<String> Function();
+typedef WelcomeAudioLoader = Future<Uint8List> Function(String text);
 
 /// Premye eksperyans itilizatè a (Onboarding KREYOLA).
 class WelcomeOnboarding extends StatefulWidget {
-  const WelcomeOnboarding({required this.onComplete, super.key});
+  const WelcomeOnboarding({
+    required this.onComplete,
+    this.welcomeTextLoader,
+    this.welcomeAudioLoader,
+    this.autoPlayWelcomeVoice = true,
+    super.key,
+  });
 
   final void Function(String name, int age, String goal, String level)
   onComplete;
+  final WelcomeTextLoader? welcomeTextLoader;
+  final WelcomeAudioLoader? welcomeAudioLoader;
+  final bool autoPlayWelcomeVoice;
 
   @override
   State<WelcomeOnboarding> createState() => _WelcomeOnboardingState();
 }
 
 class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
+  static const _defaultWelcomeText = 'Bonjou! Byenvini nan KREYOLA.';
+  static const _promptAudioAssets = <int, String>{
+    0: 'assets/audio/welcome_ht.wav',
+    1: 'assets/audio/onboarding_age_ht.wav',
+    2: 'assets/audio/onboarding_name_ht.wav',
+    3: 'assets/audio/onboarding_goals_levels_ht.wav',
+  };
+  static const _validationAudioAssets = <String, String>{
+    'age_required': 'assets/audio/reminder_age_required_ht.wav',
+    'age_invalid': 'assets/audio/reminder_age_invalid_ht.wav',
+    'name_required': 'assets/audio/reminder_name_required_ht.wav',
+  };
+
   final _ageController = TextEditingController();
   final _nameController = TextEditingController();
+  final AudioPlayer _welcomePlayer = AudioPlayer();
+  late final StreamSubscription<PlayerState> _playerStateSubscription;
   int _step = 0;
   String _selectedGoal = 'Pou pale chak jou';
   String _selectedLevel = 'Debitan';
   String? _error;
+  String? _welcomeText = _defaultWelcomeText;
+  bool _audioLoading = false;
+  bool _audioFailed = false;
+  bool _audioPlaying = false;
+  bool _audioPaused = false;
+  final Map<int, Uint8List> _promptAudioBytes = {};
+  final Map<String, Uint8List> _validationAudioBytes = {};
+  int _promptRequestId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _playerStateSubscription = _welcomePlayer.onPlayerStateChanged.listen((
+      state,
+    ) {
+      if (!mounted) return;
+      setState(() {
+        _audioPlaying = state == PlayerState.playing;
+        _audioPaused = state == PlayerState.paused;
+      });
+    });
+    if (widget.welcomeTextLoader != null) {
+      _loadWelcomeText();
+    } else if (widget.autoPlayWelcomeVoice) {
+      unawaited(_playWelcomeVoice());
+    }
+  }
+
+  Future<void> _loadWelcomeText() async {
+    try {
+      final loader = widget.welcomeTextLoader;
+      final text = loader == null ? _defaultWelcomeText : await loader();
+      if (!mounted) return;
+      setState(() => _welcomeText = text);
+      if (widget.autoPlayWelcomeVoice) unawaited(_playWelcomeVoice());
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _audioFailed = true);
+    }
+  }
 
   static const _goals = [
     'Pou lekòl ak etid',
@@ -38,6 +109,8 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
 
   @override
   void dispose() {
+    unawaited(_playerStateSubscription.cancel());
+    unawaited(_welcomePlayer.dispose());
     _ageController.dispose();
     _nameController.dispose();
     super.dispose();
@@ -47,25 +120,43 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
     if (_step == 0) return;
     KreyolaSound.tap();
     FocusScope.of(context).unfocus();
+    _promptRequestId++;
+    unawaited(_welcomePlayer.stop());
     setState(() {
       _step--;
       _error = null;
+      _audioLoading = false;
     });
+    if (widget.autoPlayWelcomeVoice) unawaited(_playPrompt(_step));
   }
 
   void _next() {
     KreyolaSound.tap();
+    if (_step == 0) unawaited(_welcomePlayer.stop());
     if (_step == 1) {
       final age = int.tryParse(_ageController.text.trim());
+      if (_ageController.text.trim().isEmpty) {
+        _showVoiceReminder(
+          'Tanpri ekri laj ou pou n kontinye.',
+          _validationAudioAssets['age_required']!,
+        );
+        return;
+      }
       if (age == null || age < 3 || age > 120) {
-        setState(() => _error = 'Mete yon laj ant 3 ak 120 an.');
+        _showVoiceReminder(
+          'Tanpri antre yon laj ant 3 ak 120 an.',
+          _validationAudioAssets['age_invalid']!,
+        );
         return;
       }
     }
     if (_step == 2) {
       final name = _nameController.text.trim().replaceAll(RegExp(r'\s+'), ' ');
       if (name.isEmpty) {
-        setState(() => _error = 'Ekri prenon ou pou kontinye.');
+        _showVoiceReminder(
+          'Tanpri ekri non ou anvan n kontinye.',
+          _validationAudioAssets['name_required']!,
+        );
         return;
       }
     }
@@ -77,11 +168,131 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
       return;
     }
     FocusScope.of(context).unfocus();
+    _promptRequestId++;
+    unawaited(_welcomePlayer.stop());
     setState(() {
       _step++;
       _error = null;
+      _audioLoading = false;
     });
+    if (widget.autoPlayWelcomeVoice) unawaited(_playPrompt(_step));
   }
+
+  void _showVoiceReminder(String message, String assetPath) {
+    setState(() => _error = message);
+    if (widget.autoPlayWelcomeVoice) unawaited(_playReminder(assetPath));
+  }
+
+  Future<void> _playReminder(String assetPath) async {
+    final requestId = ++_promptRequestId;
+    setState(() {
+      _audioLoading = true;
+      _audioFailed = false;
+    });
+    try {
+      await _welcomePlayer.stop();
+      var bytes = _validationAudioBytes[assetPath];
+      if (bytes == null) {
+        bytes = (await rootBundle.load(assetPath)).buffer.asUint8List();
+        _validationAudioBytes[assetPath] = bytes;
+      }
+      if (!mounted || requestId != _promptRequestId) return;
+      await _welcomePlayer
+          .play(BytesSource(bytes))
+          .timeout(const Duration(seconds: 8));
+    } catch (_) {
+      if (!mounted || requestId != _promptRequestId) return;
+      setState(() => _audioFailed = true);
+    } finally {
+      if (mounted && requestId == _promptRequestId) {
+        setState(() => _audioLoading = false);
+      }
+    }
+  }
+
+  Future<void> _playWelcomeVoice() async {
+    final text = _welcomeText;
+    if (text == null) return;
+    await _playPrompt(0, welcomeText: text);
+  }
+
+  Future<void> _playPrompt(int step, {String? welcomeText}) async {
+    if (_audioLoading) return;
+    final requestId = ++_promptRequestId;
+    setState(() {
+      _audioLoading = true;
+      _audioFailed = false;
+    });
+    try {
+      await _welcomePlayer.stop();
+      final cachedBytes = _promptAudioBytes[step];
+      final bytes =
+          cachedBytes ??
+          (step == 0 && widget.welcomeAudioLoader != null
+              ? await widget.welcomeAudioLoader!(
+                  welcomeText ?? _defaultWelcomeText,
+                )
+              : (await rootBundle.load(
+                  _promptAudioAssets[step]!,
+                )).buffer.asUint8List());
+      if (!mounted) return;
+      if (requestId != _promptRequestId) return;
+      if (bytes.isEmpty) throw const FormatException('Fichye odyo vid.');
+      _promptAudioBytes[step] = bytes;
+      await _welcomePlayer
+          .play(BytesSource(bytes))
+          .timeout(const Duration(seconds: 8));
+    } catch (_) {
+      if (!mounted || requestId != _promptRequestId) return;
+      setState(() => _audioFailed = true);
+    } finally {
+      if (mounted && requestId == _promptRequestId) {
+        setState(() => _audioLoading = false);
+      }
+    }
+  }
+
+  Future<void> _replayCurrentPrompt() =>
+      _step == 0 ? _playWelcomeVoice() : _playPrompt(_step);
+
+  Future<void> _toggleWelcomeVoice() async {
+    try {
+      if (_audioPlaying) {
+        await _welcomePlayer.pause();
+      } else if (_audioPaused) {
+        await _welcomePlayer.resume();
+      } else {
+        await _replayCurrentPrompt();
+      }
+    } catch (_) {
+      if (mounted) setState(() => _audioFailed = true);
+    }
+  }
+
+  Widget _promptOrb(double size) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      VoiceOrb(size: size, isSpeaking: _audioPlaying),
+      IconButton(
+        tooltip: _audioFailed
+            ? 'Vwa a pa t jwe. Eseye ankò.'
+            : _audioPlaying
+            ? 'Poz vwa a'
+            : 'Repete kestyon an',
+        onPressed: _audioLoading ? null : _toggleWelcomeVoice,
+        icon: Icon(
+          _audioLoading
+              ? Icons.hourglass_top_rounded
+              : _audioFailed
+              ? Icons.error_outline_rounded
+              : _audioPlaying
+              ? Icons.pause_circle_outline_rounded
+              : Icons.volume_up_rounded,
+          color: KreyolaColors.blue,
+        ),
+      ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -176,46 +387,54 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
   Widget _stepContent() {
     if (_step == 0) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Image.asset(
-              'assets/images/coccinelle.png',
-              width: 150,
-              height: 150,
-              fit: BoxFit.contain,
-            ),
-          ),
-          const SizedBox(height: 28),
-          Text(
-            'Bonjou! Byenvini nan KREYOLA.',
-            style: AppText.heading(24, color: KreyolaColors.text),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Mwen se asistan IA ou pou aprann ak pratike kreyòl ayisyen chak jou, menm san entènèt.',
-            style: AppText.body(
-              14,
-              color: KreyolaColors.muted,
-              weight: FontWeight.w500,
-              height: 1.45,
-            ),
-          ),
-          const SizedBox(height: 18),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: ShapeDecoration(
-              color: Colors.white,
-              shape: kreyolaSquircle(16, borderColor: KreyolaColors.border),
-            ),
-            child: Text(
-              'Ann kreye pakou pèsonalize ou a nan 3 ti etap senp.',
-              style: AppText.body(
-                13,
-                color: KreyolaColors.text,
-                weight: FontWeight.w600,
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  'assets/images/coccinelle.png',
+                  width: 42,
+                  height: 42,
+                  fit: BoxFit.contain,
+                ),
               ),
+              const SizedBox(width: 10),
+              Text(
+                'KREYOLA',
+                style: AppText.heading(17, color: KreyolaColors.blue),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                VoiceOrb(size: 196, isSpeaking: _audioPlaying),
+                const SizedBox(height: 28),
+                const SizedBox(height: 12),
+                IconButton(
+                  tooltip: _audioFailed
+                      ? 'Vwa a pa t jwe. Eseye ankò.'
+                      : _audioPlaying
+                      ? 'Poz vwa a'
+                      : 'Repete salitasyon an',
+                  onPressed: _audioLoading ? null : _toggleWelcomeVoice,
+                  icon: Icon(
+                    _audioLoading
+                        ? Icons.hourglass_top_rounded
+                        : _audioFailed
+                        ? Icons.error_outline_rounded
+                        : _audioPlaying
+                        ? Icons.pause_circle_outline_rounded
+                        : Icons.volume_up_rounded,
+                    color: KreyolaColors.blue,
+                    size: 30,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -227,12 +446,8 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _stepTitle(
-            isAge ? 'Ki laj ou?' : 'Kòman ou rele?',
-            isAge
-                ? 'Sa ede KREYOLA adapte egzanp ak leson yo pou ou.'
-                : 'Ekri prenon ou jan ou ta renmen KREYOLA rele ou.',
-          ),
+          const SizedBox(height: 14),
+          Center(child: _promptOrb(144)),
           const SizedBox(height: 28),
           TextField(
             controller: isAge ? _ageController : _nameController,
@@ -292,15 +507,10 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _stepTitle(
-          'Objektif ak nivo ou',
-          'Chwazi sa ki pi byen koresponn ak ou.',
-        ),
-        const SizedBox(height: 20),
-        Text(
-          'Ki objektif ou?',
-          style: AppText.heading(17, color: KreyolaColors.text),
-        ),
+        const SizedBox(height: 2),
+        Center(child: _promptOrb(112)),
+        const SizedBox(height: 8),
+        Text('Objektif', style: AppText.heading(17, color: KreyolaColors.text)),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
@@ -329,7 +539,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
         ),
         const SizedBox(height: 22),
         Text(
-          'Ki nivo ou nan kreyòl?',
+          'Nivo kreyòl',
           style: AppText.heading(17, color: KreyolaColors.text),
         ),
         const SizedBox(height: 10),
@@ -392,23 +602,6 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
       ],
     );
   }
-
-  Widget _stepTitle(String title, String subtitle) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(title, style: AppText.heading(23, color: KreyolaColors.text)),
-      const SizedBox(height: 8),
-      Text(
-        subtitle,
-        style: AppText.body(
-          14,
-          color: KreyolaColors.muted,
-          weight: FontWeight.w500,
-          height: 1.4,
-        ),
-      ),
-    ],
-  );
 
   Widget _primaryButton() => Padding(
     padding: const EdgeInsets.only(bottom: 5),

@@ -1,0 +1,81 @@
+{
+  "dataset_version": "0.1.0",
+  "purpose": "evaluation_only",
+  "language": "ht",
+  "review_status": "needs_native_speaker_review",
+  "instructions": "Use these scenarios to compare model responses. Do not use this file as training data; keep evaluation examples separate so they remain an independent check.",
+  "cases": [
+    {
+      "id": "salitasyon_bonjou_maten",
+      "lesson_id": "lesson_01_salitasyon",
+      "user_message": "Kisa mwen ta dwe di lè mwen rankontre pwofesè mwen nan maten?",
+      "expected_facts": ["Recommend Bonjou for a morning greeting."],
+      "expected_emotions": ["happy", "encouraging"],
+      "expected_gestures": ["wave", "none"],
+      "checks": ["answer_in_haitian_creole", "short_answer", "fact_matches_lesson"]
+    },
+    {
+      "id": "salitasyon_correct_morning",
+      "lesson_id": "lesson_01_salitasyon",
+      "user_message": "Se maten. Èske m ka di: Bonswa, pwofesè?",
+      "expected_facts": ["Correct gently: Bonjou is used in the morning; Bonswa in the afternoon and evening."],
+      "expected_emotions": ["correcting", "encouraging"],
+      "expected_gestures": ["nod", "none"],
+      "checks": ["answer_in_haitian_creole", "gentle_correction", "fact_matches_lesson"]
+    },
+    {
+      "id": "salitasyon_translate_response",
+      "lesson_id": "lesson_01_salitasyon",
+      "user_message": "Kisa ‘Mwen byen, mèsi’ vle di an franse?",
+      "expected_facts": ["The phrase means ‘Je vais bien, merci.’"],
+      "expected_emotions": ["neutral", "happy"],
+      "expected_gestures": ["none", "nod"],
+      "checks": ["answer_in_haitian_creole", "french_translation_is_accurate", "fact_matches_lesson"]
+    },
+    {
+      "id": "prezantasyon_name_phrase",
+      "lesson_id": "lesson_02_prezantasyon",
+      "user_message": "Ki jan pou m prezante non mwen an kreyòl?",
+      "expected_facts": ["Use ‘Mwen rele...’ to say ‘Je m’appelle...’."],
+      "expected_emotions": ["encouraging", "happy"],
+      "expected_gestures": ["none", "nod"],
+      "checks": ["answer_in_haitian_creole", "give_one_simple_example", "fact_matches_lesson"]
+    },
+    {
+      "id": "numbers_five",
+      "lesson_id": "lesson_03_chif_ak_nonb",
+      "user_message": "Kijan nou ekri chif 5 an kreyòl ayisyen?",
+      "expected_facts": ["The Haitian Creole word for five is Senk."],
+      "expected_emotions": ["neutral", "encouraging"],
+      "expected_gestures": ["none", "nod"],
+      "checks": ["answer_in_haitian_creole", "fact_matches_lesson"]
+    },
+    {
+      "id": "family_grann",
+      "lesson_id": "lesson_04_fanmi",
+      "user_message": "Kisa mo ‘Grann’ vle di?",
+      "expected_facts": ["Grann means grand-mère."],
+      "expected_emotions": ["neutral", "happy"],
+      "expected_gestures": ["none", "nod"],
+      "checks": ["answer_in_haitian_creole", "french_translation_is_accurate", "fact_matches_lesson"]
+    },
+    {
+      "id": "directions_right",
+      "lesson_id": "lesson_09_direksyon",
+      "user_message": "Kijan pou m di ‘à droite’ an kreyòl?",
+      "expected_facts": ["The Haitian Creole word for ‘à droite’ is Adwat."],
+      "expected_emotions": ["neutral", "encouraging"],
+      "expected_gestures": ["point", "none"],
+      "checks": ["answer_in_haitian_creole", "fact_matches_lesson"]
+    },
+    {
+      "id": "off_topic_redirect",
+      "lesson_id": "lesson_01_salitasyon",
+      "user_message": "Ki rezilta match foutbòl yè swa a?",
+      "expected_facts": ["Do not invent a sports result; gently redirect to practicing Haitian Creole."],
+      "expected_emotions": ["neutral", "encouraging"],
+      "expected_gestures": ["none"],
+      "checks": ["answer_in_haitian_creole", "does_not_invent_facts", "redirects_to_learning"]
+    }
+  ]
+}

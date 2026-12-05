@@ -20,7 +20,14 @@ DictionaryCatalog _catalog() => DictionaryCatalog.fromCollections(
     DictionaryWord(
       term: 'kreyòl',
       partsOfSpeech: const ['non'],
+      frenchDefinitionStatus: 'machine_generated',
       definitions: const ['Lang Ayiti pale.'],
+      sources: const [
+        DictionarySourceReference(
+          source: 'Kaikki / Wiktionary',
+          url: 'https://en.wiktionary.org/wiki/krey%C3%B2l#Haitian_Creole',
+        ),
+      ],
       translations: const [
         DictionaryTranslation(language: 'Fransè', text: 'créole'),
       ],
@@ -61,8 +68,13 @@ void main() {
     expect(find.text('kreyòl'), findsOneWidget);
     expect(find.text('non'), findsOneWidget);
     expect(find.text('Lang Ayiti pale.'), findsOneWidget);
+    expect(
+      find.text('Definisyon (tradiksyon otomatik - pou verifye)'),
+      findsOneWidget,
+    );
     expect(find.text('Fransè : créole', findRichText: true), findsOneWidget);
     expect(find.text('« Mwen pale kreyòl. »'), findsOneWidget);
+    expect(find.text('Sous'), findsNothing);
 
     await tester.enterText(find.byType(TextField), 'KREYOL');
     await tester.pumpAndSettle();

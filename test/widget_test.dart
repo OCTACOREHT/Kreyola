@@ -5,6 +5,8 @@ import 'package:kreyola_app/main.dart';
 import 'package:kreyola_app/onboarding.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+Future<String> testWelcomeText() async => 'Bonjou! Byenvini nan KREYOLA.';
+
 Future<void> completeOnboarding(WidgetTester tester) async {
   expect(find.text('Bonjou! Byenvini nan KREYOLA.'), findsOneWidget);
   await tester.ensureVisible(find.text('Ann kòmanse'));
@@ -39,7 +41,13 @@ void main() {
   testWidgets('first launch completes and saves the welcome flow', (
     tester,
   ) async {
-    await tester.pumpWidget(const KreyolaApp(showSplash: false));
+    await tester.pumpWidget(
+      KreyolaApp(
+        showSplash: false,
+        welcomeTextLoader: testWelcomeText,
+        autoPlayWelcomeVoice: false,
+      ),
+    );
     await tester.pumpAndSettle();
 
     await completeOnboarding(tester);
@@ -67,7 +75,13 @@ void main() {
       'kreyola_goal': 'Pou lekòl ak etid',
       'kreyola_level': 'Debitan',
     });
-    await tester.pumpWidget(const KreyolaApp(showSplash: false));
+    await tester.pumpWidget(
+      KreyolaApp(
+        showSplash: false,
+        welcomeTextLoader: testWelcomeText,
+        autoPlayWelcomeVoice: false,
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Bonjou, Marie Pierre!'), findsOneWidget);
@@ -84,7 +98,10 @@ void main() {
     var completed = false;
     await tester.pumpWidget(
       MaterialApp(
-        home: WelcomeOnboarding(onComplete: (_, _, _, _) => completed = true),
+        home: WelcomeOnboarding(
+          onComplete: (_, _, _, _) => completed = true,
+          autoPlayWelcomeVoice: false,
+        ),
       ),
     );
     await tester.tap(find.text('Ann kòmanse'));
@@ -114,7 +131,13 @@ void main() {
   testWidgets('welcome flow and home fit a narrow phone', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 640));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const KreyolaApp(showSplash: false));
+    await tester.pumpWidget(
+      KreyolaApp(
+        showSplash: false,
+        welcomeTextLoader: testWelcomeText,
+        autoPlayWelcomeVoice: false,
+      ),
+    );
     await tester.pumpAndSettle();
 
     await completeOnboarding(tester);

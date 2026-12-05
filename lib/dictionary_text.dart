@@ -130,6 +130,25 @@ class DictionaryText {
     return deduplicate(raw.map(displayText).whereType<String>());
   }
 
+  /// Retains web URLs for source attribution while rejecting malformed values.
+  static String? sourceUrl(dynamic raw) {
+    if (raw is! String) return null;
+    final value = raw.trim();
+    final uri = Uri.tryParse(value);
+    if (uri == null ||
+        !const {'http', 'https'}.contains(uri.scheme.toLowerCase()) ||
+        uri.host.isEmpty) {
+      return null;
+    }
+    return value;
+  }
+
+  static List<String> sourceUrlList(dynamic raw) {
+    final values = raw is String ? [raw] : raw;
+    if (values is! List<dynamic>) return const [];
+    return List.unmodifiable(values.map(sourceUrl).whereType<String>().toSet());
+  }
+
   static List<String> deduplicate(Iterable<String> values) {
     final seen = <String>{};
     final result = <String>[];
