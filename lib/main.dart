@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'chat_page.dart';
+import 'dictionary_page.dart';
 import 'kreyola_mascot.dart';
 import 'lesson_flow_page.dart';
 import 'onboarding.dart';
@@ -128,9 +129,7 @@ class _KreyolaEntryState extends State<KreyolaEntry> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              'Nou pa t ka anrejistre pwofil ou sou aparèy sa a.',
-            ),
+            content: Text('Nou pa t ka anrejistre pwofil ou sou aparèy sa a.'),
           ),
         );
       }
@@ -345,9 +344,10 @@ class _HomeShellState extends State<HomeShell> {
         lessons: _lessons,
         completedIds: _completedIds,
         xp: _xp,
+        name: widget.name,
         onOpenLesson: (lesson) => _openLesson(lesson),
       ),
-      RanksPage(name: widget.name, xp: _xp),
+      const DictionaryPage(),
       SettingsPage(
         name: widget.name,
         age: widget.age,
@@ -359,7 +359,9 @@ class _HomeShellState extends State<HomeShell> {
     ];
 
     return Scaffold(
-      body: SafeArea(child: IndexedStack(index: _selectedIndex, children: pages)),
+      body: SafeArea(
+        child: IndexedStack(index: _selectedIndex, children: pages),
+      ),
       bottomNavigationBar: KreyolaBottomNav(
         selectedIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
@@ -383,15 +385,17 @@ class KreyolaBottomNav extends StatelessWidget {
     const items = [
       (Icons.home_rounded, 'Akèy'),
       (Icons.chat_bubble_rounded, 'KREYOLA'),
-      (Icons.menu_book_rounded, 'Pwogrè'),
-      (Icons.emoji_events_rounded, 'Klasman'),
+      (Icons.trending_up_rounded, 'Pwogrè'),
+      (Icons.menu_book_rounded, 'Diksyonè'),
       (Icons.person_rounded, 'Paramèt'),
     ];
 
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: KreyolaColors.border, width: 1.5)),
+        border: Border(
+          top: BorderSide(color: KreyolaColors.border, width: 1.5),
+        ),
       ),
       child: SafeArea(
         top: false,
@@ -919,6 +923,7 @@ class ProgressPage extends StatelessWidget {
     required this.lessons,
     required this.completedIds,
     required this.xp,
+    required this.name,
     required this.onOpenLesson,
     super.key,
   });
@@ -926,6 +931,7 @@ class ProgressPage extends StatelessWidget {
   final List<Map<String, dynamic>> lessons;
   final Set<String> completedIds;
   final int xp;
+  final String name;
   final ValueChanged<Map<String, dynamic>> onOpenLesson;
 
   @override
@@ -1060,6 +1066,52 @@ class ProgressPage extends StatelessWidget {
             ),
           );
         }),
+        const SizedBox(height: 18),
+        Text('Klasman', style: AppText.heading(24)),
+        const SizedBox(height: 4),
+        Text(
+          'Gwoup aprann Kreyòl • Semèn sa a',
+          style: AppText.body(13, color: KreyolaColors.muted),
+        ),
+        const SizedBox(height: 16),
+        ..._leaderboard(name, xp).asMap().entries.map((ranked) {
+          final index = ranked.key;
+          final entry = ranked.value;
+          return Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: entry.$3 ? KreyolaColors.blueLight : Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(
+                color: entry.$3 ? KreyolaColors.blue : KreyolaColors.border,
+                width: entry.$3 ? 2 : 1.2,
+              ),
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: index == 0
+                      ? KreyolaColors.blue
+                      : KreyolaColors.background,
+                  child: Text(
+                    '${index + 1}',
+                    style: AppText.heading(
+                      16,
+                      color: index == 0 ? Colors.white : KreyolaColors.text,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(child: Text(entry.$1, style: AppText.heading(17))),
+                Text(
+                  '${entry.$2} XP',
+                  style: AppText.heading(16, color: KreyolaColors.blue),
+                ),
+              ],
+            ),
+          );
+        }),
       ],
     );
   }
@@ -1073,12 +1125,7 @@ class RanksPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final leaderboard = [
-      (name, xp + 120, true),
-      ('Kensly', 110, false),
-      ('Piton', 90, false),
-      ('Mireille', 75, false),
-    ]..sort((a, b) => b.$2.compareTo(a.$2));
+    final leaderboard = _leaderboard(name, xp);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
@@ -1131,6 +1178,13 @@ class RanksPage extends StatelessWidget {
     );
   }
 }
+
+List<(String, int, bool)> _leaderboard(String name, int xp) => [
+  (name, xp + 120, true),
+  ('Kensly', 110, false),
+  ('Piton', 90, false),
+  ('Mireille', 75, false),
+]..sort((a, b) => b.$2.compareTo(a.$2));
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({
@@ -1271,7 +1325,8 @@ class _SettingsPageState extends State<SettingsPage> {
                 title: 'Tablo ide ak sijesyon',
                 subtitle: 'Pataje ide ou pou amelyore aplikasyon an',
                 chevron: true,
-                onTap: () => _showInfo('Mèsi! Sijesyon ou anrejistre lokalman.'),
+                onTap: () =>
+                    _showInfo('Mèsi! Sijesyon ou anrejistre lokalman.'),
               ),
               _SettingsRow(
                 icon: Icons.support_outlined,

@@ -1,0 +1,265 @@
+﻿{
+    "metadata":  {
+                     "source":  "https://langkreyolla.com/",
+                     "scraped_at":  "2026-12-05T01:50:47.1244668Z",
+                     "language":  "ht",
+                     "schema_version":  "1.0.0",
+                     "counts":  {
+                                    "words":  0,
+                                    "proverbs":  25,
+                                    "grammar_rules":  19
+                                }
+                 },
+    "items":  [
+                  {
+                      "id":  "avanoumontebwa",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/avanoumontebwa.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97a958"
+                                ],
+                      "proverb":  "Avan ou monte bwa, gad si ou ka desann li"
+                  },
+                  {
+                      "id":  "babyepoul",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/babyepoul.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97f694"
+                                ],
+                      "proverb":  "Babye poul, babye malfini"
+                  },
+                  {
+                      "id":  "bwetoutmanjetout",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/bwetoutmanjetout.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97oem0"
+                                ],
+                      "proverb":  "Bwè tout, manje tout, pa di tout"
+                  },
+                  {
+                      "id":  "chayoupakapote",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/chayoupakapote.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x987gia"
+                                ],
+                      "proverb":  "Chay ou paka pote, ou mete l atè dousman"
+                  },
+                  {
+                      "id":  "chemenlong",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/chemenlong.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97m502"
+                                ],
+                      "proverb":  "Chemen long, gonbo di"
+                  },
+                  {
+                      "id":  "dlolachoblan",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/dlolachoblan.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97cvrw"
+                                ],
+                      "proverb":  "Dlo lacho blan, men li pa lèt pou sa"
+                  },
+                  {
+                      "id":  "fesamdipafesamfe",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/fesamdipafesamfe.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97xtww"
+                                ],
+                      "proverb":  "Fè sa m di, pa fè sa m fè"
+                  },
+                  {
+                      "id":  "Jansivtelaavandan",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/Jansivtelaavandan.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x970jqo"
+                                ],
+                      "proverb":  "Jansiv te la avan dan"
+                  },
+                  {
+                      "id":  "koutopagratemanchli",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/koutopagratemanchli.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x9800sc"
+                                ],
+                      "proverb":  "Kouto pa grate manch li"
+                  },
+                  {
+                      "id":  "krazebouteylaseyoun",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/krazebouteylaseyoun.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97xtwy"
+                                ],
+                      "proverb":  "Kraze boutèy la se youn, ranmase zenglen an se de"
+                  },
+                  {
+                      "id":  "lanmebel",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/lanmebel.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x978c88"
+                                ],
+                      "proverb":  "Lanmè bèl, makak kapitèn"
+                  },
+                  {
+                      "id":  "lebabkamaradouprandife",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/lebabkamaradouprandife.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x976zwm"
+                                ],
+                      "proverb":  "Lè bab kamarad ou pran dife mete pa w ala tranp"
+                  },
+                  {
+                      "id":  "lemizebarebourik",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/lemizebarebourik.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x96tjuk"
+                                ],
+                      "proverb":  "Lè mizè bare bourik, li kouri pi vit pase chwal"
+                  },
+                  {
+                      "id":  "machekochi",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/machekochi.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x96ya86"
+                                ],
+                      "proverb":  "Mache kochi, mache kanmenm"
+                  },
+                  {
+                      "id":  "mandechimen",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/mandechimen.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x96ty9m"
+                                ],
+                      "proverb":  "Mande chimen pa pèdi pou sa"
+                  },
+                  {
+                      "id":  "ouwemarechwal",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/ouwemarechwal.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97hzka"
+                                ],
+                      "proverb":  "Ou wè mare chwal, mare bourik pi rèd"
+                  },
+                  {
+                      "id":  "palefransepavledilespri",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/palefransepavledilespri.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x987gi8"
+                                ],
+                      "proverb":  "Pale fransè pa vle di lespri"
+                  },
+                  {
+                      "id":  "pripyewveyetonbew",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/pripyewveyetonbew.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x983zko"
+                                ],
+                      "proverb":  "Pri pye w, veye tonbe w"
+                  },
+                  {
+                      "id":  "ratmanjekann",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/ratmanjekann.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97r6zc"
+                                ],
+                      "proverb":  "Rat manje kann, zandolit mouri inosan"
+                  },
+                  {
+                      "id":  "rayichendidanlblan",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/rayichendidanlblan.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x975stw"
+                                ],
+                      "proverb":  "Rayi chen, di dan l blan"
+                  },
+                  {
+                      "id":  "rayichen",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/rayichen.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x972gxq"
+                                ],
+                      "proverb":  "Rayi chen, pa di l fimen tabak"
+                  },
+                  {
+                      "id":  "seledominofemen",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/seledominofemen.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x97u7he"
+                                ],
+                      "proverb":  "Se lè domino fèmen w ap konn enpòtans doub blan"
+                  },
+                  {
+                      "id":  "tiratpajanmfetsanke",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/tiratpajanmfetsanke.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x983zkm"
+                                ],
+                      "proverb":  "Ti rat pa janm fèt san ke"
+                  },
+                  {
+                      "id":  "wepawe",
+                      "content":  "",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/wepawe.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+                                    "https://geo.dailymotion.com/player.html?video=x96ty9o"
+                                ],
+                      "proverb":  "Wè pa wè, antèman pou katrè"
+                  },
+                  {
+                      "id":  "akpokowtevini",
+                      "content":  "Monogram Eclipse\n\nDamier Graphite Canvas\n\nDamier Graphite\n\nTaiga\n\nMonogram Macassar Canvas\n\nTaigarama\n\nXYZ33 mempersembahkan nuansa kemegahan Golden Casino Throne dalam ranah game slot online kelas dunia. Platform interaktif XYZ33 memadukan keanggunan estetika visual dengan kecepatan respon sistem yang optimal untuk kenyamanan hiburan digital setiap saat.\n\nSistem penutup ritsleting\n\n1 saku flat di bagian internal\n\n6 slot kartu di bagian internal\n\nMicrofiber lining\n\nReferensi ini dibuat di Prancis, Spanyol, Italia, atau Amerika Serikat.\n\nBeware not to scratch or rub your product against abrasive surfaces, especially the leather trim.\n\nKeep your product away from damp or humid environments and avoid direct exposure to sunlight, keep your product away from any direct source of heat (radiators, car interiors overheated by the sun, etc).\n\nAvoid contact with greasy substances, cosmetics, perfume, and hydroalcoholic solutions, as well as any material (magazines, other leathers, etc.) that may transfer their colored pigments onto the product.\n\nKeep your product away from water. Should it get wet or dirty on the surface, dry with a lint free, light-colored, absorbent cloth. Never use soap or solvent.\n\nIf your lining gets dirty or in case of superficial stains, we recommend that you wipe it with a soft and light-colored cloth.\n\nIn order to protect your product when you are not using it, store it in the felt protective pouch provided.\n\nNatural cowhide leather: The trimmings are in natural cowhide leather, the skin is finished through a vegetal tanning process. Some natural marks or genuine irregularities in the leather may show through. Over time, this delicate leather, which is sensitive to scratches, will acquire a beautiful patina.\n\nTaking proper care of your Louis Vuitton product will allow you to fully appreciate its beauty for many years.\n\nFor any enquiries about your product, please do not hesitate to contact any Louis Vuitton store.",
+                      "source_url":  "https://langkreyolla.com/eksplikasyon/akpokowtevini.html",
+                      "source_type":  "proverb_explanation",
+                      "media":  [
+
+                                ],
+                      "proverb":  "XYZ33: Portal Hiburan Interaktif Game Slot Online Bernuansa Golden Casino Throne"
+                  }
+              ]
+}

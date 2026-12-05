@@ -1,0 +1,205 @@
+﻿{
+    "metadata":  {
+                     "source":  "https://langkreyolla.com/",
+                     "scraped_at":  "2026-12-05T01:50:47.1244668Z",
+                     "language":  "ht",
+                     "schema_version":  "1.0.0",
+                     "counts":  {
+                                    "words":  0,
+                                    "proverbs":  25,
+                                    "grammar_rules":  19
+                                }
+                 },
+    "items":  [
+                  {
+                      "id":  "chan-leksikal-ak-semantik",
+                      "title":  "Chan Leksikal ak chan semantik",
+                      "content":  "Rezo sans yo enpòtan anpil nan yon tèks, se nan relasyon yo youn ak lòt tèks la ap konstwi. Ou kapab tabli relasyon anndan yon menm rezo sou plizyè baz : Relasyon yon ansanm ak diferan pati ki ladann epi relasyon diferan pati ki konpoze yon ansanm ak ansanm nan menm. kidonk nou gen :\n\nChan semantik : se diferan sans menm mo a kapab genyen suivan diferan kontèks kote li anplwye : pa egzanp si nou pran mo pyès la nou kapab di yon pyès kay, yon pyès senkant santim, yon pyès teyat, dosye a manke yon pyès... tout sans sa yo ba nou sa yo rele chan semantik mo Pyès la.\n\nChan leksikal : chan leksikal se yon teyori ki lye plizyè mo ansanm selon kategori sentaksik yo e selon sans yo : pa egzanp chan eksiku pyebwa se forè, branch, fèy, rasin, eksetera.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/chan-leksikal-ak-semantik.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "chema-naratif-aktansyel",
+                      "title":  "Chema naratif ak aktansyèl",
+                      "content":  "Chema naratif : Se yon konfigirasyon ki genyen ladan li pi gwo pwen ou kapab jwenn lè wap analize (etidye chak moso anndan) yon tèks naratif. Chema naratif la Chita sou aksyon ki genyen anndan tèks genyen plizyè etap ladan tankou : eta inisyal, mank, ket, rezilta, eta final. Eta inisyal : etap sa a kòmanse nan yon istwa lè pèsonaj prensipal la pa konsyans li manke yon bagay.\n\nMank - kèt - rezilta : Pou li ka konble mank la, pèsonaj la prale an kèt solisyon. Konsa, yon seri aksyon ap deklannche pou li ka jwenn yon rezilta .\n\nEta final : etap sa a pa koresponn tout tan ak lè istwa a fini. Li koresponn ak lè pèsonaj prensipal la jwenn rezilta pou seri aksyon ki te deklannche a.\n\nN.B:Rezilta a gen dwa amelyore, konsève oubyen degrade eta inisyal la.\n\nChema aktansyèl : Se yon konfigirasyon ki genyen ladan li pèsonaj ou kapab jwenn anndan yon tèks naratif. Pa gen pèsonaj ki p ap fè anyen nan yon tèks naratif. Yo rele aktan. Pami aktan yo genyen prensipal yo ak aktan segondè yo.\n\nAktan prensipal yo : Ajan an k\u0027ap aji , se li ki responsab aksyon an Pasyan k\u0027ap sibi , se li menm aksyon ap afekte\n\nAktan segondè yo : Alye a , se li ki ede Ajan an akonpli aksyon an (si se pa yon moun, yo rele li oksilyè) Opozan an , se li ki kontrarye Ajan an nan aksyon li; Destinatè a , se li ki pouse Ajan an aji: Benefisyè , se li ki pral jwi aksyon an si Ajan an reyisi.\n\nEgzanp : Kala (Ajan) ouvri pòt kabinè sekrè a (Pasyan) ak yon fo kle(oksilyè) malgre entèdiksyon mari li (opozan) / Destinatè : kiryozite Kala: Benefisyè: Kala.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/chema-naratif-aktansyel.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "diferan-tip-pwennvi-narat%C3%A8",
+                      "title":  "Diferan tip pwennvi yon naratè",
+                      "content":  "Pvennvi ekstèn : se youn nan twa fason naratè a ka prezante bay lektè a istwa l ap rakonte a. Naratè a prezante sèlman sa je l ba li. Lektè a pa konnen ni panse, ni emosyon, ni santiman naratè a oubyen pèsonaj yo. Se kòmsi lektè a te nan yon sinema pou bèbè : se sa kamera a montre li sèlman li wè.\n\nPwennvi entèn : Se kòmsi istwa a tap dewoule nan tèt yon pèsonaj. Sa lektè a konnen de istwa a se sa pèsonaj la di li. Nan ka sa a lektè a konnen alafwa panse, emosyon ak santiman pèesonaj la.\n\nPvennvi zewo : Nan ka sa a pa genyen yon sèl pwennvi, se poutèt sa naratè a se yon mesye jesètou. Naratè a se tankou Bondye : li konnen tout sa kap pase. Anvan menm pèsonaj la te panse yon bagay, naratè a te gentan konn sa. Naratè a konn pase pèsonaj yo, li konn avni yo. Anpil otè renmen itilize teknik sa a anpil anpil.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/diferan-tip-pwennvi-naratè.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "diferans-te-ta-ap",
+                      "title":  "Diferans ant \"te\", \"ta\" ak \"ap\"",
+                      "content":  "An kreyòl « te » se mak tan pase, alòske « ta» se mak kondisyonèl. Egzanp : timoun yo te nan lari a. Si li te gen kòb li ta (t\u0027ap) achte yon machin.\n\n« ap, pral (pray nan nò peyi a)... .» se mak fiti an kreyòl: Egzanp Mwen pral travay a katrè. M\u0027ap rele ou demen.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/diferans-te-ta-ap.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "diferans-ant-lokite-alokite-ak-destinate",
+                      "title":  "Diferans ant lokitè, alokitè ak destinatè",
+                      "content":  "Nan literati alokitè ak destinatè pa vle di menm bagay. Nou kapab konsidere chak lektè tankou yon alokitè posib kelkeswa tèks la. Men chak lektè pa konprann yon tèks literè menm jan. Se sa ki fe menm tèks literè a gen dwa gen plizyè destinatè. Pa egzanp, yon fraz konsa : Nou p\u0027ap tolere ankenn dezòd nan vil la. Si se yon minis ki pwononse fraz sa a, lokitè a se minis la. Tout sitwayen k\u0027ap viv nan vil la se alokitè. Men, bon sitwayen yo ap konprann fraz sa a tankou yon garanti minis la voye ba yo: yo se destinatè. Move sitwayen nan vil la ap konprann menm fraz sa a tankou yon menas minis la ap fè yo: yo se destinatè tou. Kidonk, menm fraz sa a gen de kalite destinatè. Se menm jan an yon tèks literè kapab genyen youn, de, twa, dis, x destinatè suivan jan chak moun konprann tèks la.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/diferans-ant-lokite-alokite-ak-destinate.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "etewojeneyite-teksty%C3%A8l",
+                      "title":  "Etewojeneyite tekstyèl",
+                      "content":  "Se yon ipotèz ki di yon tèks ka genyen plizyè sekans la dan li. Sekans sa yo ka: sekans naratif, sekans deskriptif, sekans agimantatif, sekans konvèsasyon-dyalòg ekt. Sa vle di yon moun ka fè yon ti deskripsyon pandan l ap rakonte yon istwa; li ka rakonte yon ti istwa pandan l\u0027ap defann yon lide, eksetera. Konsa lè w\u0027 pran tout tèks la li genyen plizyè sekans ladan l.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/etewojeneyite-tekstyèl.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "fonksyon-%C3%B2ganizasyon-naratif",
+                      "title":  "Fonksyon ak òganizasyon tèks naratif",
+                      "content":  "Fonksyon\n\nYon tèks naratif ka genyen plizyè fonksyon tankou fonksyon rakonte yon evennman, fonksyon reyalis, dokimantè, senbolik ak agimantatif.\n\nOganizasyon\n\nYon tèks naratif genyen plizyè òganizasyon tankou òganizasyon kronolojik, retounen dèyè (flachbak) ak mete pèsonaj prensipal la nan mitan aksyon yo.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/fonksyon-òganizasyon-naratif.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "fraz-senp-konpleks",
+                      "title":  "Fraz senp ak Fraz konplèks",
+                      "content":  "An kreyòl menm jan ak anpil lòt lang, genyen fraz senp ak fraz konplèks. Yo pale de fraz senp, lè fraz la genyen yon sèl pwopozisyon : yo pale de fraz konplèks lè li genyen plizyè pwopozisyon.\n\nFraz senp : Fraz senp lan prezante sou fòm sijè - vèb - objè : Jan manje diri. Jan (sijè) manje (vèb) diri (objè). Se vèb la ki di nou ki lè yon non jwe fonksyon sijè ak ki lè li jwe fonksyon objè. Konsa nou jwenn vèb ki konstwi avèk Konpleman Objè Dirèk (KOD), vèb ki pa konstwi avèk KOD, vèb ki tolere yon KOD, vèb ki reklame yon Konpleman Objè Endirèk (KOE).\n\nVèb ki konstwi avèk KOD : ede, pran, di, bat... : Woje ap ede Jera (KOD)\n\nVèb ki pa konstwi avèk KOD : ale, pati, vini.... : Jaklin ale yè swa (Konpleman sikonstansyèl tan)\n\nVèb ki tolere KOD : Chante, li, manje.. : Map li (pa gen KOD)/M\u0027ap li jounal (gen KOD)\n\nVèb ki reklame yon KOE : pale, pote, voye ... : Polo ap pale de tifi li a (KOE) / Kalo voye lèt la (KOD) Bay Polo (KOE).\n\nNB: An jeneral vèb la jwe wòl pilye nan fraz la, men gen lòt eleman tankou non, Adjektif, advèb ekt ki ka jwe wòl sa a tou. Egzanp : Pòtoprens lwen Okap (adv.)\n\nFraz konplèks : genyen plizyè kalite fraz konplèks, fraz konpleks pa kowòdinasyon, fraz konplèks pa jistapozisyon, ak fraz konplèks pa sibòdinasyon: Egzanp : Mwen te envite w, men ou pa vin nan fèt mwen an. (kowòdinasyon) Jak etidye, li fè devwa li. (jistapozisyon) Papouch pa te ka vini paske manman li malad (sibòdinasyon)\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/fraz-senp-konpleks.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "ki-enpotans-pwonon-yo-genyen-nan-analiz-yon-teks",
+                      "title":  "Ki enpòtans pwonon yo genyen nan analiz yon tèks?",
+                      "content":  "Pwonon yo enpòtan anpil nan analiz yon tèks. Li pèmèt ou wè ki moun k ap pale anndan tèks la. Pwonom tankou Ou : Montre genyen yon dyalòg ant de pèsonaj paske yon ou vle genyen yon mwen se pa rapò ak mwen an ou a pran tout sans li. Men lè ou sèvi ak pwonon tankou li ak yo se pou fè referans ak yon moun oswa yon eleman. Genyen grame ki ale pi lwen pou di de eleman sa yo pa pwonon menm pito se referan yo ye. Yo pa patispe nan dyalòg la. Egz : Mwen pa vle manje. Pou ki ou pa vle manje ? La a nou wè yon dyalòg ant de moun. Men si mwen sèvi ak Li oswa yo : Li (yo) pa vle manje. Pa genyen dyalòg ant moun ki pa vle manje a (yo) ak mwen menm, men mwen fè referans ak li (oubyen yo).\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/ki-enpotans-pwonon-yo-genyen-nan-analiz-yon-teks.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "kisa-yon-mo-prete-ye",
+                      "title":  "Kisa yon mo prete ye?",
+                      "content":  "Mo prete se lè yon lang prete mo nan yon lòt lang. Pa egzanp, \"Vyewo\" se yon mo prete. Li sòti nan mo panyòl \"viejo,\" ki vle di moun ki genyen anpil laj, ki granmoun. Yo itilize li nan batey yo pou moun ki genyen lontan depi y\u0027ap travay nan batey. Yo fin vye nan travay sa.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/kisa-yon-mo-prete-ye.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "kisa-yon-sone-ye",
+                      "title":  "Kisa yon sonè ye ?",
+                      "content":  "Yon sonè se yon powèm ki gen fòm fiks. Sa vle di ou pa ka ekri sonè jan ou vle. Sonè a genyen katòz vè ki divize an de katren ak de tèsè. De katren yo fèt ak de rim, men chak katren prezante yon sans konplè. Li pa nesesè pou tèsè yo gen yon sans konplè. Italyen yo te konn konstwi tèsè yo sou de rim. Gen plizyè kalite sonè : sonè mawotik, sonè madrigalèsk, sonè libèten. Pa egzanp, sonè mawotik la òganize rim yo konsa : abba abba ccd eed. Ronsard ki se yon ekriven fransè òganize sonè a konsa : abba abba ccd ede. Yon sonè madrigalèsk genyen plis pase katòz vè.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/kisa-yon-sone-ye.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "mo-teknik",
+                      "title":  "Mo Teknik",
+                      "content":  "Mo teknik anpil fwa pa chanje sans, yo kenbe yon sans denote (sans pwòp), se nan tèks teknik ou plis jwenn yo. Tankou nan tèks sou biyodivèsite a ou jwenn anpil mo teknik.\n\nSe gras ak diferan chan ki genyen nan yon tèks ou kapab wè pwogresyon li. Lè yon mo reprann yon lòt mo ki te deja site nan yon tèks, sa rele repriz anaforik oubyen anafò. Yon lot bò, se konektè ki makònen plizyè mo oubyen plizyè fraz ansanm nan yon tèks. Se anafò ak konektè ki pèmèt pwogresyon an fèt anndan yon tèks. Kòm egzanp konektè nou jwenn : depi, premye fwa, tandiske.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/mo-teknik.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "pwos%C3%A8-v%C3%A8b-pwosesif-statif",
+                      "title":  "Pwosè, Vèb pwosesif ak statif",
+                      "content":  "An lengwistik yon pwosè se yon aksyon oubyen yon eta yon moun kapab anvizaje nan dewoulman li. Egzanp : Maknè ap keyi zaboka. (aksyon) Zaboka yo ap mi. (eta)\n\nVèb pwosesif, tankou travay, manje ekt., eksprime yon aksyon ; yo eksprime tou yon eta ki ap dewoule (egzanp : mi, dòmi, soufri). Yon lòt bò vèb statif yo eksprime yon eta ki pa an dewoulman, sa vle di ki p ap evolye. Egzanp : anvi, bezwen, konnen, gen, pè, rayi, renmen, wont eks. Lè yon moun mete mak \"ap\" devan vèb sa yo, yo vin genyen yon sens fiti. Egzanp : Map gen lajan demen.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/pwosè-vèb-pwosesif-statif.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "rejis-lang-ak-rechech-syantifik",
+                      "title":  "Rejis Lang ak rechèch syantifik",
+                      "content":  "Se fason moun pale ki montre kilti moun nan (sa vle di: lang moun nan pale ak nivo edikasyon li), milye sosyal moun ki ap pale a oswa ki ap ekri a. Kidonk, rejis la ka familye, vilgè, kouran epi soutni. Kèlkeswa lang nan, lasyans pa ka fèt ni nan rejis familye ni nan rejis kouran paske rechèch syantifik mande anpil kapasite entèlektyèl. Sa vle di fòk chèchè a pase nan inivèsite epi ou tèm k ap devlope yo se tèm teknik ki mande anpil konesans ak metòd menmsi sa fèt nan lang matènèl moun ki ap fè rechèch yo.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/rejis-lang-ak-rechech-syantifik.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "resi-diskou",
+                      "title":  "Resi ak diskou",
+                      "content":  "Nan yon tèks naratif genyen de kalite koze : resi ak diskou.\n\nResi : resi se istwa vrè oswa imajinè. Egzanp lè yon moun ap rakonte istwa bouki ak malis. Sa a se resi.\n\nDiskou : Nan yon istwa genyen diskou naratè a ak lòt diskou kouwè diskou pèsonaj prensipal la ak lòt pèsonaj yo.\n\nResi a ka prezante sou fòm diskou endirèk oubyen diskou narativize. Tandiske diskou pèsonaj yo ka prezante sou fòm diskou dirèk oubyen diskou evoke.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/resi-diskou.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "rit-anndan-yon-powem",
+                      "title":  "Rit anndan yon powèm",
+                      "content":  "Nan yon powèm, lè yon son fò, pi fò pase lòt yo tounen regilyèman yo rele sa tan fò.\n\nTan fò sa a mache men nan men ak tan fèb, lè youn pa la lòt la ranplase l.\n\nRit la kapab repoze tou sou longè vè a (mezi), fason rim yo dispoze, plas sezi yo ak distribisyon aksan yo anndan vè a.\n\nRit anndan yon estwòf depann de plizyè bagay tankou nati, kantite ak dispozisyon vè yo.\n\nRit la kapab tou enpresyon yon vè osnon yon fraz, pwodui nan konsyans moun k ap koute l la.\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/rit-anndan-yon-powem.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "teks-agimantatif",
+                      "title":  "Tèks agimantatif",
+                      "content":  "Tèm : Kesyon kle sijè a (ki sa yo pale)\n\nTèz : Pozisyon (lokitè a) moun ki ap pale a oswa moun k ap ekri sou sijè a ki ale nan menm sans ak tèm nan.\n\nAntitèz : Se pozisyon kontrè ak tèz ki ekri a.\n\nSentèz : Se yon rezònman ki fonn plizyè bagay pou fè yon sèl. Egzanp: yon gato se yon sentèz plizyè engrdyan tankou: lèt, sik, ze, farin ...\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/teks-agimantatif.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "t%C3%A8ks-enf%C3%B2matif",
+                      "title":  "Tèks enfòmatif",
+                      "content":  "Pi gwo wòl yon tèks enfòmatif se pote konesans, Si li gen istwa ladan l se pa pou distrè lektè yo, men se pou pote m enfòmasyon ba yo. Yon enfòmasyon se yon manman ki gen de pitit : youn rele tem lòt la rele rèm. Tem nan se sa w\u0027ap di a, rèm nan se sa wap di sou m tèm nan. An prensip, se ren nan ki toujou nouvo.\n\nNan yon tèks enfòmatif pifò vèb yo nan tan prezan. An kreyòl, leplisouvan mak tan yo (te, ava, pral...) ak aspè yo (ap) pa menm. Vèb ki eksprime yon pwosè ki pa rive nan bout li eksprime yon aspè enpèfektif. m Sepandan vèb ki eksprime yon pwosè ki rive nan bout li eksprime yon aspè pèfektif.\n\nEgzanp : Jilbè pa kapab vini : lap travay (aspè enpèfektif)\n\nJilbè travay anpil : i bouke (aspè pèfektif)\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/tèks-enfòmatif.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "tip-diskou-teks-naratif",
+                      "title":  "Tip diskou nan yon tèks naratif",
+                      "content":  "Ou kapab jwenn plizyè diskou anndan on tèks naratif : diskou dirèk, diskou endirèk, estil endirèk lib, diskou narativize ak diskou evoke.\n\nDiskou dirèk : Naratè a fè yon pèsonaj pale, san li pa chanje yon vigil nan sa lap di. Oubyen gen yon tirè devan pawòl pèsonaj yo ; oubyen pawòl sa yo anndan gimè. Egzanp : Woje di : « mwen santi m pa byen, tèt mwen ap fè m mal. »\n\nDiskou endirèk : Naratè a reprann pawòl yon pèsonaj san li pa fè pèsonaj sa a pale. Se vwa naratè a sèlman ki ap pale: Egzanp : Woje di li santi li pa byen, tèt li ap fè l mal\n\nDiskou narativize : Naratè a ranmase pawòl pèsonaj la, li rezime li : Woje santi Ii malad.\n\nDiskou evoke : Naratè a pran yon ti bout nan pawòl yon pèsonaj pou l mete nan pwop pawòl pa li : Woje pa t twò « byen ».\n\nKÈK LYEN ENPÒTAN",
+                      "source_url":  "https://langkreyolla.com/reg/tip-diskou-teks-naratif.html",
+                      "source_type":  "grammar_rule",
+                      "media":  [
+
+                                ]
+                  }
+              ]
+}

@@ -1,0 +1,57 @@
+{
+  "source": "https://langkreyolla.com/",
+  "sitemap_url": "https://langkreyolla.com/sitemap.xml",
+  "scraped_at": "2026-12-05T01:50:47.1244668Z",
+  "notes": [
+    "No word index/export endpoint is published. Default terms are availability probes, not a complete catalogue.",
+    "No proverb index/export endpoint is published. Static proverb explanation pages were scraped from the sitemap."
+  ],
+  "errors": [],
+  "lookup_attempts": {
+    "words": [
+      {
+        "term": "moun",
+        "url": "https://langkreyolla.com/diksyone.html?mo=moun",
+        "status": "no_result"
+      },
+      {
+        "term": "dlo",
+        "url": "https://langkreyolla.com/diksyone.html?mo=dlo",
+        "status": "no_result"
+      },
+      {
+        "term": "kay",
+        "url": "https://langkreyolla.com/diksyone.html?mo=kay",
+        "status": "no_result"
+      }
+    ],
+    "proverbs": [
+      {
+        "term": "Pale franse pa vle di lespri",
+        "url": "https://langkreyolla.com/pwoveb.html?pwoveb=Pale%20franse%20pa%20vle%20di%20lespri",
+        "status": "no_result"
+      }
+    ]
+  },
+  "counts": {
+    "words": 0,
+    "proverbs": 25,
+    "grammar_rules": 19
+  },
+  "sitemap_urls": 61,
+  "static_pages": {
+    "grammar_rules": 19,
+    "proverb_explanations": 25
+  },
+  "status": "complete_for_publicly_exposed_content",
+  "corpus_words": 828,
+  "corpus_source_pages": 44,
+  "external_definition_source": "https://kaikki.org/dictionary/Haitian%20Creole/kaikki.org-dictionary-HaitianCreole.jsonl",
+  "corpus_words_with_definitions": 500,
+  "corpus_words_without_definitions": 328,
+  "external_definition_sources": [
+    "https://kaikki.org/dictionary/Haitian%20Creole/kaikki.org-dictionary-HaitianCreole.jsonl",
+    "https://kreyolingo.com/dictionary/",
+    "https://www.haiti-reference.info/pages/plan/arts-et-culture/litterature/creole/diction/"
+  ]
+}

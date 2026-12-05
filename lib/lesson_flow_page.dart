@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'dictionary_page.dart';
 import 'kreyola_mascot.dart';
 import 'theme.dart';
 
@@ -121,6 +122,13 @@ class _LessonFlowPageState extends State<LessonFlowPage> {
         Text(
           'Li chak mo ak egzanp li anvan ou pase nan dyalòg la.',
           style: AppText.body(13, color: KreyolaColors.muted),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const DictionaryPage()),
+          ),
+          child: Text('Louvri diksyonè a', style: AppText.heading(15)),
         ),
         const SizedBox(height: 16),
         ..._vocabulary.map((item) {
