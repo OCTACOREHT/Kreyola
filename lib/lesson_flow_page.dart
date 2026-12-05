@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'dictionary_page.dart';
 import 'kreyola_mascot.dart';
+import 'sound_service.dart';
 import 'theme.dart';
 
 class LessonFlowPage extends StatefulWidget {
@@ -9,6 +10,7 @@ class LessonFlowPage extends StatefulWidget {
     required this.lesson,
     required this.learnerName,
     required this.onCompleted,
+    this.onQuizCorrect,
     this.initialTab = 0,
     super.key,
   });
@@ -16,6 +18,7 @@ class LessonFlowPage extends StatefulWidget {
   final Map<String, dynamic> lesson;
   final String learnerName;
   final void Function(int earnedXp) onCompleted;
+  final VoidCallback? onQuizCorrect;
   final int initialTab;
 
   @override
@@ -43,6 +46,7 @@ class _LessonFlowPageState extends State<LessonFlowPage> {
   int get _xpReward => (widget.lesson['xp_reward'] as int?) ?? 50;
 
   void _finishLesson() {
+    KreyolaSound.complete();
     final total = _quiz.isEmpty ? 1 : _quiz.length;
     final percent = _quiz.isEmpty
         ? 100
@@ -135,10 +139,9 @@ class _LessonFlowPageState extends State<LessonFlowPage> {
           return Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: ShapeDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: KreyolaColors.border, width: 1.5),
+              shape: kreyolaSquircle(16, borderColor: KreyolaColors.border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -237,12 +240,12 @@ class _LessonFlowPageState extends State<LessonFlowPage> {
                 Flexible(
                   child: Container(
                     padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
+                    decoration: ShapeDecoration(
                       color: isKreyola ? Colors.white : KreyolaColors.blue,
-                      borderRadius: BorderRadius.circular(18),
-                      border: isKreyola
-                          ? Border.all(color: KreyolaColors.border, width: 1.5)
-                          : null,
+                      shape: kreyolaSquircle(
+                        16,
+                        borderColor: isKreyola ? KreyolaColors.border : null,
+                      ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -344,29 +347,32 @@ class _LessonFlowPageState extends State<LessonFlowPage> {
               borderColor = KreyolaColors.red;
               bgColor = KreyolaColors.red.withValues(alpha: 0.08);
             }
+            final optShape = kreyolaSquircle(16, borderColor: borderColor, width: 1.8);
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Material(
                 color: bgColor,
-                borderRadius: BorderRadius.circular(18),
+                shape: optShape,
                 child: InkWell(
                   onTap: isAnswered
                       ? null
                       : () {
                           setState(() {
                             _pickedOption = i;
-                            if (i == correctIndex) _correctCount++;
+                            if (i == correctIndex) {
+                              _correctCount++;
+                              KreyolaSound.correct();
+                              widget.onQuizCorrect?.call();
+                            } else {
+                              KreyolaSound.wrong();
+                            }
                           });
                         },
-                  borderRadius: BorderRadius.circular(18),
-                  child: Container(
+                  customBorder: optShape,
+                  child: Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 18,
                       vertical: 16,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: borderColor, width: 2),
                     ),
                     child: Text(options[i], style: AppText.heading(15)),
                   ),
@@ -440,16 +446,17 @@ class _StageChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final shape = kreyolaSquircle(12);
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        customBorder: shape,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10),
           alignment: Alignment.center,
-          decoration: BoxDecoration(
+          decoration: ShapeDecoration(
             color: active ? KreyolaColors.blue : KreyolaColors.blueLight,
-            borderRadius: BorderRadius.circular(12),
+            shape: shape,
           ),
           child: Text(
             label,
@@ -547,10 +554,9 @@ class _ResultRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: KreyolaColors.background,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: KreyolaColors.border, width: 1.5),
+        shape: kreyolaSquircle(16, borderColor: KreyolaColors.border),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

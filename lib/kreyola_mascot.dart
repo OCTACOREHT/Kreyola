@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'theme.dart';
 
-/// Affiche uniquement la coccinelle (sans le texte "Kreyola").
+/// Affiche uniquement la coccinelle (sans le texte "Kreyola") dans un squircle.
 class KreyolaMascot extends StatelessWidget {
   const KreyolaMascot({
     this.size = 48,
@@ -31,23 +31,25 @@ class KreyolaMascot extends StatelessWidget {
         decoration: BoxDecoration(
           color: backgroundColor,
           shape: BoxShape.circle,
-          border: Border.all(color: KreyolaColors.border, width: 1.5),
+          border: Border.all(color: KreyolaColors.border, width: 1.4),
         ),
         child: ClipOval(child: image),
       );
     }
 
-    final radius = borderRadius ?? BorderRadius.circular(size * 0.28);
+    final shape = kreyolaSquircle(
+      size * 0.30,
+      borderColor: KreyolaColors.border,
+    );
     return Container(
       width: size,
       height: size,
       padding: EdgeInsets.all(size * 0.06),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: radius,
-        border: Border.all(color: KreyolaColors.border, width: 1.5),
+      decoration: ShapeDecoration(color: backgroundColor, shape: shape),
+      child: ClipPath(
+        clipper: ShapeBorderClipper(shape: shape),
+        child: image,
       ),
-      child: ClipRRect(borderRadius: radius, child: image),
     );
   }
 }

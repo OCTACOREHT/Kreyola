@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'sound_service.dart';
 import 'theme.dart';
 
 /// Premye eksperyans itilizatè a (Onboarding KREYOLA).
@@ -44,6 +45,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
 
   void _back() {
     if (_step == 0) return;
+    KreyolaSound.tap();
     FocusScope.of(context).unfocus();
     setState(() {
       _step--;
@@ -52,6 +54,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
   }
 
   void _next() {
+    KreyolaSound.tap();
     if (_step == 1) {
       final age = int.tryParse(_ageController.text.trim());
       if (age == null || age < 3 || age > 120) {
@@ -202,10 +205,9 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
+            decoration: ShapeDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: KreyolaColors.border, width: 1.2),
+              shape: kreyolaSquircle(16, borderColor: KreyolaColors.border),
             ),
             child: Text(
               'Ann kreye pakou pèsonalize ou a nan 3 ti etap senp.',
@@ -333,26 +335,21 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
         const SizedBox(height: 10),
         ..._levels.map((entry) {
           final selected = _selectedLevel == entry.$1;
+          final levelShape = kreyolaSquircle(
+            16,
+            borderColor: selected ? KreyolaColors.blue : KreyolaColors.border,
+            width: selected ? 1.8 : 1.4,
+          );
           return Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Material(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
+              color: selected ? KreyolaColors.blueLight : Colors.white,
+              shape: levelShape,
               child: InkWell(
-                borderRadius: BorderRadius.circular(18),
+                customBorder: levelShape,
                 onTap: () => setState(() => _selectedLevel = entry.$1),
-                child: Container(
+                child: Padding(
                   padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(18),
-                    color: selected ? KreyolaColors.blueLight : Colors.white,
-                    border: Border.all(
-                      color: selected
-                          ? KreyolaColors.blue
-                          : KreyolaColors.border,
-                      width: 2,
-                    ),
-                  ),
                   child: Row(
                     children: [
                       Expanded(
@@ -416,9 +413,9 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
   Widget _primaryButton() => Padding(
     padding: const EdgeInsets.only(bottom: 5),
     child: DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
+      decoration: ShapeDecoration(
+        shape: kreyolaSquircle(18),
+        shadows: const [
           BoxShadow(color: KreyolaColors.blueDark, offset: Offset(0, 5)),
         ],
       ),
@@ -427,10 +424,8 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
         style: FilledButton.styleFrom(
           backgroundColor: KreyolaColors.blue,
           foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(58),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+          minimumSize: const Size.fromHeight(54),
+          shape: kreyolaSquircle(18),
         ),
         child: Text(
           _step == 0

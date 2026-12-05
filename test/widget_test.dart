@@ -45,10 +45,7 @@ void main() {
     await completeOnboarding(tester);
 
     expect(find.text('Bonjou, Marie Pierre!'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Pratike yon konpetans'),
-      200,
-    );
+    await tester.ensureVisible(find.text('Pratike yon konpetans'));
     expect(find.text('Pratike yon konpetans'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('kreyola_language'), 'ht');

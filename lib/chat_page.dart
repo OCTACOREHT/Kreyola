@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'kreyola_mascot.dart';
+import 'sound_service.dart';
 import 'theme.dart';
 
 class ChatMessage {
@@ -20,6 +21,7 @@ class ChatPage extends StatefulWidget {
     required this.age,
     required this.goal,
     required this.level,
+    this.onMessageSent,
     super.key,
   });
 
@@ -27,6 +29,7 @@ class ChatPage extends StatefulWidget {
   final int age;
   final String goal;
   final String level;
+  final VoidCallback? onMessageSent;
 
   @override
   State<ChatPage> createState() => _ChatPageState();
@@ -67,8 +70,10 @@ class _ChatPageState extends State<ChatPage> {
   void _sendMessage([String? preset]) {
     final text = (preset ?? _controller.text).trim();
     if (text.isEmpty) return;
+    KreyolaSound.tap();
 
     if (preset == null) _controller.clear();
+    widget.onMessageSent?.call();
 
     setState(() {
       _messages.add(ChatMessage(text: text, isUser: true));
@@ -146,6 +151,7 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   void _toggleMic() {
+    KreyolaSound.tap();
     setState(() => _listening = !_listening);
     if (_listening) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -225,17 +231,12 @@ class _ChatPageState extends State<ChatPage> {
                   margin: const EdgeInsets.only(bottom: 12),
                   constraints: const BoxConstraints(maxWidth: 340),
                   padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
+                  decoration: ShapeDecoration(
                     color: msg.isUser ? KreyolaColors.blue : Colors.white,
-                    borderRadius: BorderRadius.only(
-                      topLeft: const Radius.circular(18),
-                      topRight: const Radius.circular(18),
-                      bottomLeft: Radius.circular(msg.isUser ? 18 : 4),
-                      bottomRight: Radius.circular(msg.isUser ? 4 : 18),
+                    shape: kreyolaSquircle(
+                      16,
+                      borderColor: msg.isUser ? null : KreyolaColors.border,
                     ),
-                    border: msg.isUser
-                        ? null
-                        : Border.all(color: KreyolaColors.border, width: 1.5),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -247,9 +248,9 @@ class _ChatPageState extends State<ChatPage> {
                             vertical: 6,
                           ),
                           margin: const EdgeInsets.only(bottom: 8),
-                          decoration: BoxDecoration(
+                          decoration: ShapeDecoration(
                             color: KreyolaColors.blueLight,
-                            borderRadius: BorderRadius.circular(10),
+                            shape: kreyolaSquircle(10),
                           ),
                           child: Text(
                             'Koreksyon : ${msg.correction}',
@@ -293,7 +294,7 @@ class _ChatPageState extends State<ChatPage> {
                 ),
               ),
               backgroundColor: KreyolaColors.blueLight,
-              side: const BorderSide(color: KreyolaColors.border),
+              shape: kreyolaSquircle(12, borderColor: KreyolaColors.border),
               onPressed: () => _sendMessage(_quickReplies[index]),
             ),
           ),
