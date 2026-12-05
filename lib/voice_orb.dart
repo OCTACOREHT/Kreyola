@@ -1,10 +1,14 @@
-import 'dart:math' as math;
+import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
-import 'theme.dart';
+import 'voice_orb_web_stub.dart'
+    if (dart.library.html) 'voice_orb_web.dart' as web_orb;
 
-/// An animated visual identity for KREYOLA's voice assistant.
+/// Displays the bundled React orb-ui component inside a transparent WebView.
+/// The React component is bundled with the app so it works offline.
 class VoiceOrb extends StatefulWidget {
   const VoiceOrb({this.size = 196, this.isSpeaking = false, super.key});
 
@@ -15,126 +19,77 @@ class VoiceOrb extends StatefulWidget {
   State<VoiceOrb> createState() => _VoiceOrbState();
 }
 
-class _VoiceOrbState extends State<VoiceOrb>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _motion = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 650),
-  );
+class _VoiceOrbState extends State<VoiceOrb> {
+  WebViewController? _controller;
+  bool _reactReady = false;
+  bool _failed = false;
+
+  bool get _supportsWebView => !kIsWeb &&
+      defaultTargetPlatform != TargetPlatform.windows &&
+      defaultTargetPlatform != TargetPlatform.linux;
 
   @override
   void initState() {
     super.initState();
-    _syncMotion();
+    if (_supportsWebView) {
+      _controller = WebViewController()
+        ..setJavaScriptMode(JavaScriptMode.unrestricted)
+        ..setBackgroundColor(Colors.transparent)
+        ..setNavigationDelegate(
+          NavigationDelegate(
+            onPageFinished: (_) async {
+              await Future<void>.delayed(const Duration(milliseconds: 80));
+              if (!mounted) return;
+              setState(() => _reactReady = true);
+              _sendSignal();
+            },
+            onWebResourceError: (error) {
+              if (error.isForMainFrame == true && mounted) {
+                setState(() => _failed = true);
+              }
+            },
+          ),
+        )
+        ..loadFlutterAsset('assets/orb_ui/index.html');
+    }
   }
 
   @override
   void didUpdateWidget(covariant VoiceOrb oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.isSpeaking != widget.isSpeaking) _syncMotion();
+    if (oldWidget.isSpeaking != widget.isSpeaking) _sendSignal();
   }
 
-  void _syncMotion() {
-    if (widget.isSpeaking) {
-      _motion.repeat(reverse: true);
-    } else {
-      _motion
-        ..stop()
-        ..value = 0;
-    }
-  }
-
-  @override
-  void dispose() {
-    _motion.dispose();
-    super.dispose();
+  void _sendSignal() {
+    if (!_reactReady) return;
+    final state = widget.isSpeaking ? 'speaking' : 'idle';
+    final volume = widget.isSpeaking ? 0.72 : 0;
+    unawaited(
+      _controller?.runJavaScript(
+            'window.setOrbSignal?.("$state", $volume);',
+          ) ??
+          Future<void>.value(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) {
+      return web_orb.ReactOrbFrame(
+        size: widget.size,
+        isSpeaking: widget.isSpeaking,
+      );
+    }
+    final controller = _controller;
     return Semantics(
       label: 'Asistan vwa KREYOLA',
       child: SizedBox.square(
         dimension: widget.size,
-        child: AnimatedBuilder(
-          animation: _motion,
-          builder: (context, child) {
-            final phase = _motion.value * math.pi;
-            final pulse = 1 + (math.sin(phase) * 0.035);
-
-            return Transform.scale(
-              scale: pulse,
-              child: Transform.rotate(
-                angle: math.sin(phase) * 0.035,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const SweepGradient(
-                      colors: [
-                        KreyolaColors.blue,
-                        Color(0xFF35C7F2),
-                        KreyolaColors.red,
-                        Color(0xFF8A55F7),
-                        KreyolaColors.blue,
-                      ],
-                      stops: [0, 0.28, 0.52, 0.76, 1],
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: KreyolaColors.blue.withValues(alpha: 0.2),
-                        blurRadius: 30,
-                        spreadRadius: 2,
-                      ),
-                      BoxShadow(
-                        color: KreyolaColors.red.withValues(alpha: 0.12),
-                        blurRadius: 26,
-                        spreadRadius: 1,
-                      ),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(7),
-                    child: DecoratedBox(
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: KreyolaColors.background,
-                      ),
-                      child: Center(
-                        child: Container(
-                          width: widget.size * 0.64,
-                          height: widget.size * 0.64,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: const RadialGradient(
-                              colors: [
-                                Color(0xFF2869D2),
-                                KreyolaColors.blueDark,
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: KreyolaColors.blue.withValues(
-                                  alpha: 0.3,
-                                ),
-                                blurRadius: 24,
-                                spreadRadius: 2,
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.graphic_eq_rounded,
-                            color: Colors.white,
-                            size: 56,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+        child: controller == null || _failed
+            ? const SizedBox.expand()
+            : ClipRect(
+                child: WebViewWidget(controller: controller),
               ),
-            );
-          },
-        ),
       ),
     );
   }

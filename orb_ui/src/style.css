@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+body {
+  display: grid;
+  place-items: center;
+}
+#root {
+  display: grid;
+  place-items: center;
+}
+
+/* Keep the cloud visible when the separate Flutter audio control is paused. */
+[data-orb-ui-state="idle"] canvas[data-orb-ui-slot="surface"] {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+/* orb-ui sets an inline gradient when WebGL is unavailable. */
+canvas[data-orb-ui-slot="surface"][style*="linear-gradient"] {
+  background-image:
+    radial-gradient(ellipse at 36% 56%, #eef3ff 0%, transparent 38%),
+    radial-gradient(ellipse at 72% 65%, #dfeaff 0%, transparent 36%),
+    linear-gradient(160deg, #636aef 12%, #889af8 45%, #c2d3fa 80%) !important;
+  background-size: 145% 140%, 140% 130%, cover !important;
+  animation: cloud-drift 7s ease-in-out infinite alternate;
+}
+@keyframes cloud-drift {
+  from { background-position: 15% 60%, 85% 45%, center; }
+  to { background-position: 80% 35%, 25% 70%, center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  canvas[data-orb-ui-slot="surface"] { animation: none !important; }
+}

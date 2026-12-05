@@ -49,10 +49,12 @@ class _SplashScreenState extends State<SplashScreen>
 
   Future<void> _startAfterImageReady() async {
     try {
-      await precacheImage(
-        const AssetImage('assets/images/coccinelle.png'),
-        context,
-      );
+      await Future.wait([
+        precacheImage(
+          const AssetImage('assets/images/coccinelle.png'),
+          context,
+        ),
+      ]);
     } catch (_) {}
     if (!mounted) return;
     _controller.forward();

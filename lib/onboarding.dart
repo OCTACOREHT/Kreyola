@@ -412,7 +412,10 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                VoiceOrb(size: 196, isSpeaking: _audioPlaying),
+                VoiceOrb(
+                  size: (MediaQuery.sizeOf(context).width - 48).clamp(0.0, 252.0).toDouble(),
+                  isSpeaking: _audioPlaying,
+                ),
                 const SizedBox(height: 28),
                 const SizedBox(height: 12),
                 IconButton(

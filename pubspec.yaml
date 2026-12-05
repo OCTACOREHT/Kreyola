@@ -41,6 +41,7 @@ dependencies:
   http: ^1.6.0
   shared_preferences: ^2.5.5
   audioplayers: ^6.1.0
+  webview_flutter: ^4.14.1
 
 dev_dependencies:
   flutter_test:
@@ -65,6 +66,7 @@ flutter:
     - assets/audio/
     - assets/fonts/
     - assets/data/
+    - assets/orb_ui/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
