@@ -1,0 +1,543 @@
+{
+  "pack_id": "lessons_a2",
+  "version": "1.0.0",
+  "language": "ht",
+  "pedagogical_level": "A2",
+  "lessons": [
+    {
+      "id": "lesson_06_lekol",
+      "order": 6,
+      "title_ht": "Lekòl",
+      "title_fr": "À l'école",
+      "pedagogical_level": "A2",
+      "legacy_app_level": "intermediate",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Lekòl ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « À l'école »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo A2 sou « Lekòl ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire A2) sur « À l'école »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Lekòl",
+          "translation_fr": "École",
+          "lexicon_id": "lex-b7178b04f84db011",
+          "audio_target_id": "aud_voc_lesson_06_lekol_01_lek_l",
+          "examples": [
+            {
+              "text_ht": "Mwen ale lekòl chak maten.",
+              "translation_fr": "Je vais à l'école chaque matin.",
+              "audio_target_id": "aud_sent_lesson_06_lekol_01_lek_l"
+            }
+          ]
+        },
+        {
+          "word": "Pwofesè",
+          "translation_fr": "Professeur",
+          "lexicon_id": "lex-97075e4c4799d70e",
+          "audio_target_id": "aud_voc_lesson_06_lekol_02_pwofes",
+          "examples": [
+            {
+              "text_ht": "Pwofesè a ap esplike leson an.",
+              "translation_fr": "Le professeur explique la leçon.",
+              "audio_target_id": "aud_sent_lesson_06_lekol_02_pwofes"
+            }
+          ]
+        },
+        {
+          "word": "Elèv",
+          "translation_fr": "Élève",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_06_lekol_03_el_v",
+          "examples": [
+            {
+              "text_ht": "Elèv yo ap koute ak atansyon.",
+              "translation_fr": "Les élèves écoutent attentivement.",
+              "audio_target_id": "aud_sent_lesson_06_lekol_03_el_v"
+            }
+          ]
+        },
+        {
+          "word": "Liv",
+          "translation_fr": "Livre",
+          "lexicon_id": "lex-84dd94d1c401bd07",
+          "audio_target_id": "aud_voc_lesson_06_lekol_04_liv",
+          "examples": [
+            {
+              "text_ht": "Louvri liv ou nan paj dis.",
+              "translation_fr": "Ouvre ton livre à la page dix.",
+              "audio_target_id": "aud_sent_lesson_06_lekol_04_liv"
+            }
+          ]
+        },
+        {
+          "word": "Kaye",
+          "translation_fr": "Cahier",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_06_lekol_05_kaye",
+          "examples": [
+            {
+              "text_ht": "Ekri devwa a nan kaye ou.",
+              "translation_fr": "Écris le devoir dans ton cahier.",
+              "audio_target_id": "aud_sent_lesson_06_lekol_05_kaye"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Elèv",
+        "Kaye"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Lekòl »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_06_lekol_dictation",
+          "activity_type": "dictation",
+          "prompt_fr": "Activité interactive (dictation) pour la leçon « À l'école »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Ki kote elèv yo ekri nòt yo?",
+          "options": [
+            "Nan kaye",
+            "Nan dlo",
+            "Nan pen",
+            "Nan soup"
+          ],
+          "correct_index": 0,
+          "correction_explanation_ht": "Elèv yo ekri nòt yo nan « kaye »."
+        }
+      ],
+      "dialogue_id": "conv_lesson_06_lekol",
+      "evaluation": {
+        "xp_reward": 80,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    },
+    {
+      "id": "lesson_07_jounen",
+      "order": 7,
+      "title_ht": "Moman nan Jounen an",
+      "title_fr": "Les moments de la journée",
+      "pedagogical_level": "A2",
+      "legacy_app_level": "intermediate",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Moman nan Jounen an ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « Les moments de la journée »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo A2 sou « Moman nan Jounen an ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire A2) sur « Les moments de la journée »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Maten",
+          "translation_fr": "Matin",
+          "lexicon_id": "lex-563ea883eb742d7c",
+          "audio_target_id": "aud_voc_lesson_07_jounen_01_maten",
+          "examples": [
+            {
+              "text_ht": "Chak maten mwen bwè kafe.",
+              "translation_fr": "Chaque matin je bois du café.",
+              "audio_target_id": "aud_sent_lesson_07_jounen_01_maten"
+            }
+          ]
+        },
+        {
+          "word": "Midi",
+          "translation_fr": "Midi",
+          "lexicon_id": "lex-c5c1764a8b1824b5",
+          "audio_target_id": "aud_voc_lesson_07_jounen_02_midi",
+          "examples": [
+            {
+              "text_ht": "A midi nou pran yon ti repo.",
+              "translation_fr": "À midi nous prenons un peu de repos.",
+              "audio_target_id": "aud_sent_lesson_07_jounen_02_midi"
+            }
+          ]
+        },
+        {
+          "word": "Aprèmidi",
+          "translation_fr": "Après-midi",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_07_jounen_03_apr_midi",
+          "examples": [
+            {
+              "text_ht": "Nan aprèmidi mwen fè devwa m.",
+              "translation_fr": "L'après-midi je fais mes devoirs.",
+              "audio_target_id": "aud_sent_lesson_07_jounen_03_apr_midi"
+            }
+          ]
+        },
+        {
+          "word": "Lannwit",
+          "translation_fr": "Nuit",
+          "lexicon_id": "lex-d2ca48de1b6ab6ac",
+          "audio_target_id": "aud_voc_lesson_07_jounen_04_lannwit",
+          "examples": [
+            {
+              "text_ht": "Lannwit nou dòmi byen.",
+              "translation_fr": "La nuit nous dormons bien.",
+              "audio_target_id": "aud_sent_lesson_07_jounen_04_lannwit"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Aprèmidi"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Moman nan Jounen an »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_07_jounen_quiz",
+          "activity_type": "quiz",
+          "prompt_fr": "Activité interactive (quiz) pour la leçon « Les moments de la journée »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Ki moman nan jounen an lè solèy la kouche?",
+          "options": [
+            "Maten",
+            "Midi",
+            "Lannwit",
+            "Bonjou"
+          ],
+          "correct_index": 2,
+          "correction_explanation_ht": "Lè solèy la kouche e li fè nwa, se « lannwit »."
+        }
+      ],
+      "dialogue_id": "conv_lesson_07_jounen",
+      "evaluation": {
+        "xp_reward": 80,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    },
+    {
+      "id": "lesson_08_emosyon",
+      "order": 8,
+      "title_ht": "Emosyon ak Santiman",
+      "title_fr": "Émotions et sentiments",
+      "pedagogical_level": "A2",
+      "legacy_app_level": "intermediate",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Emosyon ak Santiman ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « Émotions et sentiments »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo A2 sou « Emosyon ak Santiman ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire A2) sur « Émotions et sentiments »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Kontan",
+          "translation_fr": "Content(e) / Heureux(se)",
+          "lexicon_id": "lex-8ed30b212b39a67b",
+          "audio_target_id": "aud_voc_lesson_08_emosyon_01_kontan",
+          "examples": [
+            {
+              "text_ht": "Mwen kontan paske mwen aprann vit!",
+              "translation_fr": "Je suis content parce que j'apprends vite !",
+              "audio_target_id": "aud_sent_lesson_08_emosyon_01_kontan"
+            }
+          ]
+        },
+        {
+          "word": "Tris",
+          "translation_fr": "Triste",
+          "lexicon_id": "lex-25b93b7b3bb6c1ed",
+          "audio_target_id": "aud_voc_lesson_08_emosyon_02_tris",
+          "examples": [
+            {
+              "text_ht": "Li tris paske zanmi l pati.",
+              "translation_fr": "Il est triste parce que son ami est parti.",
+              "audio_target_id": "aud_sent_lesson_08_emosyon_02_tris"
+            }
+          ]
+        },
+        {
+          "word": "Fatige",
+          "translation_fr": "Fatigué(e)",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_08_emosyon_03_fatige",
+          "examples": [
+            {
+              "text_ht": "Mwen fatige apre travay la.",
+              "translation_fr": "Je suis fatigué après le travail.",
+              "audio_target_id": "aud_sent_lesson_08_emosyon_03_fatige"
+            }
+          ]
+        },
+        {
+          "word": "Fache",
+          "translation_fr": "Fâché(e)",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_08_emosyon_04_fache",
+          "examples": [
+            {
+              "text_ht": "Pa fache, n ap rezoud pwoblèm nan.",
+              "translation_fr": "Ne te fâche pas, nous allons résoudre le problème.",
+              "audio_target_id": "aud_sent_lesson_08_emosyon_04_fache"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Fatige",
+        "Fache"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Emosyon ak Santiman »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_08_emosyon_dialogue",
+          "activity_type": "dialogue",
+          "prompt_fr": "Activité interactive (dialogue) pour la leçon « Émotions et sentiments »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Kòman ou di « Je suis content » an kreyòl?",
+          "options": [
+            "Mwen tris",
+            "Mwen kontan",
+            "Mwen fache",
+            "Mwen fatige"
+          ],
+          "correct_index": 1,
+          "correction_explanation_ht": "« Kontan » vle di content / heureux."
+        }
+      ],
+      "dialogue_id": "conv_lesson_08_emosyon",
+      "evaluation": {
+        "xp_reward": 80,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv_lesson_06_lekol",
+      "situation": "Lekòl (À l'école)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Èske ou gen liv ou ak kaye ou jodi a?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "As-tu ton livre et ton cahier aujourd'hui ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_06_lekol_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi, tout bagay nan sak lekòl mwen.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Oui, tout est dans mon sac d'école.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_06_lekol_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-84dd94d1c401bd07",
+        "lex-97075e4c4799d70e",
+        "lex-b7178b04f84db011"
+      ],
+      "pedagogical_level": "A2",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_06_lekol)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_07_jounen",
+      "situation": "Moman nan Jounen an (Les moments de la journée)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ki lè ou konn etidye kreyòl?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Quand as-tu l'habitude d'étudier le créole ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_07_jounen_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen etidye nan aprèmidi apre lekòl.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "J'étudie l'après-midi après l'école.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_07_jounen_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-563ea883eb742d7c",
+        "lex-c5c1764a8b1824b5",
+        "lex-d2ca48de1b6ab6ac"
+      ],
+      "pedagogical_level": "A2",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_07_jounen)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_08_emosyon",
+      "situation": "Emosyon ak Santiman (Émotions et sentiments)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Kòman ou santi ou jodi a?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Comment te sens-tu aujourd'hui ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_08_emosyon_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen kontan anpil! Men mwen yon ti jan fatige.",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Je suis très content ! Mais je suis un peu fatigué.",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_08_emosyon_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-25b93b7b3bb6c1ed",
+        "lex-8ed30b212b39a67b"
+      ],
+      "pedagogical_level": "A2",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_08_emosyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    }
+  ]
+}

@@ -124,6 +124,30 @@
       "reuse_status": "permission_unverified",
       "reuse_note": "Les exports locaux contiennent des extraits liés à ce domaine; licence de redistribution non établie et source à revalider avant réutilisation.",
       "validation_status": "existing_data_unreviewed"
+    },
+    {
+      "id": "kreyola_internal_tts",
+      "name": "KREYOLA — Synthèse vocale interne (onboarding Gemini TTS)",
+      "url": "https://github.com/OCTACOREHT/Kreyola",
+      "language": "ht",
+      "resource_type": ["audio", "tts"],
+      "access_cost": "free",
+      "license": ["Projet KREYOLA (audio généré par IA, revue native requise)"],
+      "reuse_status": "allowed_with_attribution",
+      "reuse_note": "Fichiers WAV générés par kreyola-backend/scripts/generate_onboarding_audio.py pour l'accueil et les rappels. Doivent rester marqués REVIEW_REQUIRED jusqu'à validation par un locuteur natif.",
+      "validation_status": "machine_generated_unreviewed"
+    },
+    {
+      "id": "kreyola_internal_lessons",
+      "name": "KREYOLA — Catalogue de leçons internes (assets/data/lessons.json)",
+      "url": "https://github.com/OCTACOREHT/Kreyola",
+      "language": "ht",
+      "resource_type": ["lessons", "dialogues", "quizzes"],
+      "access_cost": "free",
+      "license": ["Projet KREYOLA (revue linguistique native requise)"],
+      "reuse_status": "allowed_with_attribution",
+      "reuse_note": "Catalogue initial des 10 leçons du hackathon. Orthographe créole, traductions françaises, niveaux A1-B2 et corrigés à faire valider par des locuteurs natifs.",
+      "validation_status": "needs_linguistic_review"
     }
   ]
 }

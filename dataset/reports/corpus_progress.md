@@ -75,3 +75,45 @@ Corpus validation and schema structure checks pass. Flutter integration and dict
 Piton Rodjensky explicitly approved all 2,521 generated French sense translations in the complete review sheet. `dataset/scripts/approve_all_french_translation_drafts.py` records the decision and produces `dataset/data/processed/corpus_after_review_batch_009.json`. Together with the 10 French senses previously approved for 8 entries, all 2,531 French translation records are marked `reviewed`. The app dictionary asset was rebuilt from snapshot 009; its translation UI no longer uses the machine-generated warning label for these entries.
 
 The approval is an explicit project-owner decision and is not an independent linguistic certification. Original English glosses, source references, and model provenance remain in the corpus. See `dataset/reports/french_translation_review_002.md` for the audit record. Corpus/schema checks and Flutter tests pass.
+
+## Phase 5 — Constitution du corpus audio
+
+**Statut : finalisée (structure, manifeste, plan d'enregistrement natif et étude ASR/TTS).**
+- Arborescence `dataset/audio/{vocabulary,expressions,sentences,dialogues,lessons}/` créée avec `dataset/audio/README.md` (règles Opus/MP3 et stockage des chemins uniquement hors SQLite).
+- Source `kreyola_internal_tts` ajoutée dans `dataset/sources/source_registry.json`.
+- `dataset/scripts/build_audio_manifest.py` indexe les 7 WAV d'accueil existants dans `dataset/data/processed/corpus_after_audio_phase5_010.json` (marqués `REVIEW_REQUIRED` / `unreviewed`) et génère `dataset/data/processed/audio_recording_plan.csv` (116 cibles d'enregistrement natif issues des 10 leçons et de l'onboarding).
+- Étude technique ASR & TTS documentée dans `dataset/reports/phase5_audio_asr_tts_report.md`.
+- Contrôles `check_corpus_schema_structure.py` et `validate_corpus_draft.py` sur `corpus_after_audio_phase5_010.json` réussis (`2039 VALIDATED`, `7 REJECTED`, `7 REVIEW_REQUIRED`).
+
+**Prochaine étape :** Phase 6 — Corpus pédagogique (liaison des 10 leçons au lexique validé et adaptation des niveaux A1–B2 au créole haïtien).
+
+## Phase 6 — Corpus pédagogique
+
+**Statut : structurée et générée (revue linguistique native requise).**
+- Schéma dédié `dataset/schemas/pedagogical_lesson_schema.json` et référentiel provisoire `dataset/lessons/cefr_kreyol_levels.md` créés pour l'adaptation A1–B2 au créole haïtien.
+- Source `kreyola_internal_lessons` ajoutée dans `dataset/sources/source_registry.json`.
+- `dataset/scripts/build_pedagogical_corpus.py` génère `dataset/lessons/pedagogical_lessons_001.json` (10 leçons, 24/44 liens lexique validé, 13 quiz, 10 exercices), `dataset/conversations/lesson_dialogues_001.json` (10 dialogues, 21 répliques) et `dataset/data/processed/corpus_after_pedagogy_phase6_011.json`.
+- Contrôles `check_corpus_schema_structure.py` et `validate_corpus_draft.py` sur `corpus_after_pedagogy_phase6_011.json` réussis (`2039 VALIDATED`, `7 REJECTED`, `17 REVIEW_REQUIRED`).
+- Rapport détaillé dans `dataset/reports/phase6_pedagogical_corpus_report.md`.
+
+**Prochaine étape :** Phase 7 — Préparation pour l'intelligence artificielle (architecture RAG, indexation documentaire, filtrage par niveau et traçabilité).
+
+## Phase 7 — Préparation pour l'intelligence artificielle (RAG)
+
+**Statut : terminée.**
+- `dataset/scripts/build_rag_export.py` génère `dataset/exports/ai/rag_chunks.jsonl`, `dataset/exports/ai/rag_index.sqlite` (FTS5 + BM25) et `dataset/exports/ai/rag_manifest.json`.
+- **2 059 chunks** exportés (`2 039` `lexicon`, `10` `lesson`, `10` `dialogue`; les `7` entrées `REJECTED` sont exclues), avec filtrage par niveau pédagogique (`A1`, `A2`, `B1`, `unassigned`), traçabilité des sources et indicateur `is_verified_corpus_fact`.
+- Requête test `--query "bonjou" --level A1` vérifiée avec succès.
+- Rapport détaillé dans `dataset/reports/phase7_ai_rag_report.md`.
+
+**Prochaine étape :** Phase 8 — Préparation pour le mode hors ligne (SQLite structuré sans BLOB audio, packs modulaires versionnés et synchronisation).
+
+## Phase 8 — Préparation pour le mode hors ligne
+
+**Statut : terminée.**
+- `dataset/scripts/build_offline_export.py` génère `dataset/exports/offline/kreyola_offline.sqlite` (`lexicon: 2039`, `lessons: 10`, `conversations: 10`, `audio_records: 7`, `sync_state: 5`, sans aucune colonne `BLOB`).
+- Cinq packs modulaires versionnés générés dans `dataset/exports/offline/packs/` (`pack_lessons_a1_v1.json`, `pack_lessons_a2_v1.json`, `pack_lessons_b1_v1.json`, `pack_core_lexicon_v1.json`, `pack_audio_onboarding_v1.json`) avec manifeste SHA-256 `dataset/exports/offline/packs_manifest.json`.
+- Contrôles SQLite `PRAGMA integrity_check` (`ok`), 0 colonne `BLOB`, et 5/5 checksums SHA-256 vérifiés.
+- Rapport détaillé dans `dataset/reports/phase8_offline_export_report.md`.
+
+**Bilan :** Les phases 1 à 8 du plan directeur de constitution du corpus sont finalisées et reproductibles.

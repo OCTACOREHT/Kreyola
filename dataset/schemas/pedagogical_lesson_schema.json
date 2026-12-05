@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kreyola.local/schemas/pedagogical_lesson_schema.json",
+  "title": "KREYOLA pedagogical lesson catalog",
+  "description": "Structured pedagogical lessons linked to the validated lexicon, conversations, and Phase 5 audio targets.",
+  "type": "object",
+  "required": ["schema_version", "language", "updated_at", "lessons"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "language": { "const": "ht" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "order",
+          "title_ht",
+          "title_fr",
+          "pedagogical_level",
+          "legacy_app_level",
+          "level_validation_status",
+          "learning_objectives",
+          "vocabulary_items",
+          "unlinked_vocabulary",
+          "grammar_notes",
+          "exercises",
+          "quizzes",
+          "dialogue_id",
+          "evaluation",
+          "validation"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "order": { "type": "integer", "minimum": 1 },
+          "title_ht": { "type": "string", "minLength": 1 },
+          "title_fr": { "type": "string", "minLength": 1 },
+          "pedagogical_level": { "enum": ["A1", "A2", "B1", "B2", "unassigned"] },
+          "legacy_app_level": { "enum": ["beginner", "intermediate", "advanced"] },
+          "level_validation_status": { "enum": ["provisional_mapping", "validated"] },
+          "learning_objectives": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["objective_ht", "objective_fr"],
+              "properties": {
+                "objective_ht": { "type": "string", "minLength": 1 },
+                "objective_fr": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "vocabulary_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["word", "translation_fr", "lexicon_id", "audio_target_id", "examples"],
+              "properties": {
+                "word": { "type": "string", "minLength": 1 },
+                "translation_fr": { "type": "string", "minLength": 1 },
+                "lexicon_id": { "type": ["string", "null"] },
+                "audio_target_id": { "type": ["string", "null"] },
+                "examples": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["text_ht", "translation_fr", "audio_target_id"],
+                    "properties": {
+                      "text_ht": { "type": "string", "minLength": 1 },
+                      "translation_fr": { "type": "string" },
+                      "audio_target_id": { "type": ["string", "null"] }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "unlinked_vocabulary": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "grammar_notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["grammar_id", "topic", "status"],
+              "properties": {
+                "grammar_id": { "type": ["string", "null"] },
+                "topic": { "type": "string", "minLength": 1 },
+                "status": { "enum": ["pending_authoring", "draft", "validated"] }
+              },
+              "additionalProperties": false
+            }
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["exercise_id", "activity_type", "prompt_fr"],
+              "properties": {
+                "exercise_id": { "type": "string", "minLength": 1 },
+                "activity_type": { "type": "string", "minLength": 1 },
+                "prompt_fr": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "quizzes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["question_ht", "options", "correct_index", "correction_explanation_ht"],
+              "properties": {
+                "question_ht": { "type": "string", "minLength": 1 },
+                "options": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+                "correct_index": { "type": "integer", "minimum": 0 },
+                "correction_explanation_ht": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "dialogue_id": { "type": ["string", "null"] },
+          "evaluation": {
+            "type": "object",
+            "required": ["xp_reward", "locked_by_default", "passing_criteria"],
+            "properties": {
+              "xp_reward": { "type": "integer", "minimum": 0 },
+              "locked_by_default": { "type": "boolean" },
+              "passing_criteria": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          },
+          "validation": {
+            "type": "object",
+            "required": ["status", "review_notes"],
+            "properties": {
+              "status": { "enum": ["RAW", "CLEANED", "REVIEW_REQUIRED", "VALIDATED", "REJECTED"] },
+              "review_notes": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

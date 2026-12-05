@@ -1,0 +1,349 @@
+{
+  "pack_id": "lessons_b1",
+  "version": "1.0.0",
+  "language": "ht",
+  "pedagogical_level": "B1",
+  "lessons": [
+    {
+      "id": "lesson_09_direksyon",
+      "order": 9,
+      "title_ht": "Direksyon",
+      "title_fr": "Les directions",
+      "pedagogical_level": "B1",
+      "legacy_app_level": "advanced",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Direksyon ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « Les directions »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo B1 sou « Direksyon ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire B1) sur « Les directions »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Agòch",
+          "translation_fr": "À gauche",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_09_direksyon_01_ag_ch",
+          "examples": [
+            {
+              "text_ht": "Vire agòch nan pwochen lari a.",
+              "translation_fr": "Tourne à gauche dans la prochaine rue.",
+              "audio_target_id": "aud_sent_lesson_09_direksyon_01_ag_ch"
+            }
+          ]
+        },
+        {
+          "word": "Adwat",
+          "translation_fr": "À droite",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_09_direksyon_02_adwat",
+          "examples": [
+            {
+              "text_ht": "Lekòl la sou bò adwat la.",
+              "translation_fr": "L'école est sur le côté droit.",
+              "audio_target_id": "aud_sent_lesson_09_direksyon_02_adwat"
+            }
+          ]
+        },
+        {
+          "word": "Devan",
+          "translation_fr": "Devant",
+          "lexicon_id": "lex-004a15bd168953b1",
+          "audio_target_id": "aud_voc_lesson_09_direksyon_03_devan",
+          "examples": [
+            {
+              "text_ht": "Mache dwat devan ou.",
+              "translation_fr": "Marche tout droit devant toi.",
+              "audio_target_id": "aud_sent_lesson_09_direksyon_03_devan"
+            }
+          ]
+        },
+        {
+          "word": "Dèyè",
+          "translation_fr": "Derrière",
+          "lexicon_id": "lex-e2ef5cc9de2ea024",
+          "audio_target_id": "aud_voc_lesson_09_direksyon_04_d_y",
+          "examples": [
+            {
+              "text_ht": "Jaden an dèyè kay la.",
+              "translation_fr": "Le jardin est derrière la maison.",
+              "audio_target_id": "aud_sent_lesson_09_direksyon_04_d_y"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Agòch",
+        "Adwat"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Direksyon »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_09_direksyon_direction_game",
+          "activity_type": "direction_game",
+          "prompt_fr": "Activité interactive (direction_game) pour la leçon « Les directions »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Ki mo ki opoze ak « devan »?",
+          "options": [
+            "Agòch",
+            "Adwat",
+            "Dèyè",
+            "Anwo"
+          ],
+          "correct_index": 2,
+          "correction_explanation_ht": "Opoze « devan » se « dèyè »."
+        }
+      ],
+      "dialogue_id": "conv_lesson_09_direksyon",
+      "evaluation": {
+        "xp_reward": 90,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    },
+    {
+      "id": "lesson_10_revizyon",
+      "order": 10,
+      "title_ht": "Revizyon Jeneral",
+      "title_fr": "Révision générale",
+      "pedagogical_level": "B1",
+      "legacy_app_level": "advanced",
+      "level_validation_status": "provisional_mapping",
+      "learning_objectives": [
+        {
+          "objective_ht": "Konprann ak itilize mo ak fraz kle nan tèm « Revizyon Jeneral ».",
+          "objective_fr": "Comprendre et utiliser le vocabulaire et les phrases clés du thème « Révision générale »."
+        },
+        {
+          "objective_ht": "Pratike dyalòg ak egzèsis pou nivo B1 sou « Revizyon Jeneral ».",
+          "objective_fr": "Pratiquer le dialogue et les exercices (niveau provisoire B1) sur « Révision générale »."
+        }
+      ],
+      "vocabulary_items": [
+        {
+          "word": "Felisitasyon",
+          "translation_fr": "Félicitations",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_10_revizyon_01_felisitasyon",
+          "examples": [
+            {
+              "text_ht": "Felisitasyon! Ou fini tout premye nivo yo!",
+              "translation_fr": "Félicitations ! Tu as terminé tous les premiers niveaux !",
+              "audio_target_id": "aud_sent_lesson_10_revizyon_01_felisitasyon"
+            }
+          ]
+        },
+        {
+          "word": "Kouraj",
+          "translation_fr": "Courage",
+          "lexicon_id": null,
+          "audio_target_id": "aud_voc_lesson_10_revizyon_02_kouraj",
+          "examples": [
+            {
+              "text_ht": "Kenbe kouraj ou, kreyòl la se yon bèl lang.",
+              "translation_fr": "Garde courage, le créole est une belle langue.",
+              "audio_target_id": "aud_sent_lesson_10_revizyon_02_kouraj"
+            }
+          ]
+        }
+      ],
+      "unlinked_vocabulary": [
+        "Felisitasyon",
+        "Kouraj"
+      ],
+      "grammar_notes": [
+        {
+          "grammar_id": null,
+          "topic": "Règles grammaticales associées à « Revizyon Jeneral »",
+          "status": "pending_authoring"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_id": "ex_lesson_10_revizyon_final_quiz_badge",
+          "activity_type": "final_quiz_badge",
+          "prompt_fr": "Activité interactive (final_quiz_badge) pour la leçon « Révision générale »."
+        }
+      ],
+      "quizzes": [
+        {
+          "question_ht": "Ki fraz ki vle di « Je vais bien, merci »?",
+          "options": [
+            "Mwen rele byen",
+            "Mwen byen, mèsi",
+            "Bonswa mèsi",
+            "Mwen dèyè"
+          ],
+          "correct_index": 1,
+          "correction_explanation_ht": "« Mwen byen, mèsi » se fraz egzak la."
+        },
+        {
+          "question_ht": "Kòman nou ekri 3 ak 5 an kreyòl?",
+          "options": [
+            "Twa ak senk",
+            "Trois ak cinq",
+            "De ak kat",
+            "Youn ak dis"
+          ],
+          "correct_index": 0,
+          "correction_explanation_ht": "3 = twa, 5 = senk."
+        },
+        {
+          "question_ht": "Si ou vle al « à droite », ki mo ou itilize?",
+          "options": [
+            "Agòch",
+            "Dèyè",
+            "Adwat",
+            "Devan"
+          ],
+          "correct_index": 2,
+          "correction_explanation_ht": "« Adwat » vle di à droite."
+        }
+      ],
+      "dialogue_id": "conv_lesson_10_revizyon",
+      "evaluation": {
+        "xp_reward": 150,
+        "locked_by_default": true,
+        "passing_criteria": "Réussir le quiz et compléter l'activité interactive pour débloquer la leçon suivante."
+      },
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Contenu pédagogique initial issu de assets/data/lessons.json ; niveau A1-B2 provisoire, à faire valider par des locuteurs natifs."
+      }
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv_lesson_09_direksyon",
+      "situation": "Direksyon (Les directions)",
+      "roles": [
+        "Elèv",
+        "KREYOLA"
+      ],
+      "turns": [
+        {
+          "speaker": "Elèv",
+          "text_ht": "Eskize m, ki kote bibliyotèk la ye?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Excusez-moi, où se trouve la bibliothèque ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_09_direksyon_01_el_v"
+        },
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ale tout dwat, epi vire adwat!",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Va tout droit, puis tourne à droite !",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_09_direksyon_02_kreyola"
+        }
+      ],
+      "vocabulary_ids": [
+        "lex-004a15bd168953b1",
+        "lex-e2ef5cc9de2ea024"
+      ],
+      "pedagogical_level": "B1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_09_direksyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "conv_lesson_10_revizyon",
+      "situation": "Revizyon Jeneral (Révision générale)",
+      "roles": [
+        "KREYOLA",
+        "Elèv"
+      ],
+      "turns": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Bravo! Ou rive nan dènye leson an. Èske ou pare pou defi final la?",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Bravo ! Tu es arrivé à la dernière leçon. Es-tu prêt pour le défi final ?",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_10_revizyon_01_kreyola"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi KREYOLA, mwen pare!",
+          "translations": [
+            {
+              "language": "fr",
+              "text": "Oui KREYOLA, je suis prêt !",
+              "translation_status": "reviewed"
+            }
+          ],
+          "audio_record_id": "aud_dial_lesson_10_revizyon_02_el_v"
+        }
+      ],
+      "vocabulary_ids": [],
+      "pedagogical_level": "B1",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_lessons",
+          "citation": "KREYOLA lesson dialogue (lesson_10_revizyon)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (revue linguistique native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Dialogue issu de assets/data/lessons.json ; orthographe, naturel créole et audio natif à valider.",
+        "checks": {
+          "orthography": "not_checked",
+          "meaning": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "pack_id": "audio_onboarding",
+  "version": "1.0.0",
+  "language": "ht",
+  "storage_policy": "external_files_only_no_sqlite_blob",
+  "audio_records": [
+    {
+      "id": "aud_les_welcome_ht",
+      "text_ht": "Bonjou! Byenvini nan KREYOLA. Mwen kontan ou la. M ap ede w aprann kreyòl, etap pa etap. Lè w pare, peze Ann kòmanse.",
+      "file_path": "assets/audio/welcome_ht.wav",
+      "speaker_id": "kreyola_gemini_tts_01",
+      "duration_seconds": 11.55,
+      "format": "wav",
+      "quality_status": "unreviewed",
+      "type": "lesson",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_tts",
+          "citation": "KREYOLA onboarding TTS prompt (welcome_ht.wav)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (audio généré par IA, revue native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Audio généré par Gemini TTS ; prononciation créole haïtienne à évaluer et à remplacer ou valider par un locuteur natif.",
+        "checks": {
+          "pronunciation": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "aud_les_onboarding_age_ht",
+      "text_ht": "Ki laj ou genyen? Sa ap ede m chwazi egzanp ak leson ki pi bon pou ou.",
+      "file_path": "assets/audio/onboarding_age_ht.wav",
+      "speaker_id": "kreyola_gemini_tts_01",
+      "duration_seconds": 5.32,
+      "format": "wav",
+      "quality_status": "unreviewed",
+      "type": "lesson",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_tts",
+          "citation": "KREYOLA onboarding TTS prompt (onboarding_age_ht.wav)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (audio généré par IA, revue native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Audio généré par Gemini TTS ; prononciation créole haïtienne à évaluer et à remplacer ou valider par un locuteur natif.",
+        "checks": {
+          "pronunciation": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "aud_les_onboarding_name_ht",
+      "text_ht": "Kijan ou rele? Ekri non ou vle m itilize lè m ap pale avè w.",
+      "file_path": "assets/audio/onboarding_name_ht.wav",
+      "speaker_id": "kreyola_gemini_tts_01",
+      "duration_seconds": 4.78,
+      "format": "wav",
+      "quality_status": "unreviewed",
+      "type": "lesson",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_tts",
+          "citation": "KREYOLA onboarding TTS prompt (onboarding_name_ht.wav)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (audio généré par IA, revue native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Audio généré par Gemini TTS ; prononciation créole haïtienne à évaluer et à remplacer ou valider par un locuteur natif.",
+        "checks": {
+          "pronunciation": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "aud_les_onboarding_goals_levels_ht",
+      "text_ht": "Pou ki sa ou vle aprann kreyòl? Chwazi youn: lekòl ak etid, pale chak jou, travay ak pwofesyon, oswa dekouvri kilti ayisyen. Apre sa, chwazi nivo ou: Debitan si w fèk ap kòmanse, Entèmedyè si w deja konprann, oswa Avanse si w pale kreyòl deja.",
+      "file_path": "assets/audio/onboarding_goals_levels_ht.wav",
+      "speaker_id": "kreyola_gemini_tts_01",
+      "duration_seconds": 23.68,
+      "format": "wav",
+      "quality_status": "unreviewed",
+      "type": "lesson",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_tts",
+          "citation": "KREYOLA onboarding TTS prompt (onboarding_goals_levels_ht.wav)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (audio généré par IA, revue native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Audio généré par Gemini TTS ; prononciation créole haïtienne à évaluer et à remplacer ou valider par un locuteur natif.",
+        "checks": {
+          "pronunciation": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "aud_les_reminder_age_required_ht",
+      "text_ht": "M bezwen konnen laj ou pou m ka adapte leson yo. Tanpri ekri laj ou.",
+      "file_path": "assets/audio/reminder_age_required_ht.wav",
+      "speaker_id": "kreyola_gemini_tts_01",
+      "duration_seconds": 5.32,
+      "format": "wav",
+      "quality_status": "unreviewed",
+      "type": "lesson",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_tts",
+          "citation": "KREYOLA onboarding TTS prompt (reminder_age_required_ht.wav)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (audio généré par IA, revue native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Audio généré par Gemini TTS ; prononciation créole haïtienne à évaluer et à remplacer ou valider par un locuteur natif.",
+        "checks": {
+          "pronunciation": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "aud_les_reminder_age_invalid_ht",
+      "text_ht": "Tanpri antre yon laj ant twa ak san ven an pou n kontinye.",
+      "file_path": "assets/audio/reminder_age_invalid_ht.wav",
+      "speaker_id": "kreyola_gemini_tts_01",
+      "duration_seconds": 5.59,
+      "format": "wav",
+      "quality_status": "unreviewed",
+      "type": "lesson",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_tts",
+          "citation": "KREYOLA onboarding TTS prompt (reminder_age_invalid_ht.wav)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (audio généré par IA, revue native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Audio généré par Gemini TTS ; prononciation créole haïtienne à évaluer et à remplacer ou valider par un locuteur natif.",
+        "checks": {
+          "pronunciation": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    },
+    {
+      "id": "aud_les_reminder_name_required_ht",
+      "text_ht": "M poko konn kijan pou m rele w. Tanpri ekri non ou anvan n kontinye.",
+      "file_path": "assets/audio/reminder_name_required_ht.wav",
+      "speaker_id": "kreyola_gemini_tts_01",
+      "duration_seconds": 4.81,
+      "format": "wav",
+      "quality_status": "unreviewed",
+      "type": "lesson",
+      "sources": [
+        {
+          "source_id": "kreyola_internal_tts",
+          "citation": "KREYOLA onboarding TTS prompt (reminder_name_required_ht.wav)",
+          "url": "https://github.com/OCTACOREHT/Kreyola",
+          "license": "Projet KREYOLA (audio généré par IA, revue native requise)",
+          "reuse_status": "allowed_with_attribution",
+          "consulted_at": "2026-12-06"
+        }
+      ],
+      "validation": {
+        "status": "REVIEW_REQUIRED",
+        "review_notes": "Audio généré par Gemini TTS ; prononciation créole haïtienne à évaluer et à remplacer ou valider par un locuteur natif.",
+        "checks": {
+          "pronunciation": "not_checked",
+          "provenance": "pass",
+          "license": "pass"
+        }
+      }
+    }
+  ]
+}
