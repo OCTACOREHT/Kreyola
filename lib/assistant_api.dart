@@ -11,6 +11,17 @@ class AssistantApi {
     defaultValue: 'http://127.0.0.1:8000',
   );
 
+  static Future<bool> isOnline() async {
+    try {
+      final response = await http
+          .get(Uri.parse('$_baseUrl/api/v1/health'))
+          .timeout(const Duration(seconds: 3));
+      return response.statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<String> fetchWelcomeText() async {
     final response = await http
         .post(
@@ -36,6 +47,10 @@ class AssistantApi {
   }
 
   static Future<Uint8List> fetchWelcomeAudio(String text) async {
+    return fetchSpeechAudio(text);
+  }
+
+  static Future<Uint8List> fetchSpeechAudio(String text) async {
     final response = await http
         .post(
           Uri.parse('$_baseUrl/api/v1/assistant/welcome/audio'),

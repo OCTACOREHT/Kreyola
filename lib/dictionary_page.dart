@@ -1,5 +1,9 @@
+import 'dart:async';
+
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
+import 'assistant_api.dart';
 import 'dictionary_models.dart';
 import 'dictionary_repository.dart';
 import 'theme.dart';
@@ -561,10 +565,83 @@ class _WordCard extends StatelessWidget {
   }
 }
 
-class _ProverbCard extends StatelessWidget {
+class _ProverbCard extends StatefulWidget {
   const _ProverbCard({required this.proverb});
 
   final DictionaryProverb proverb;
+
+  @override
+  State<_ProverbCard> createState() => _ProverbCardState();
+}
+
+class _ProverbCardState extends State<_ProverbCard>
+    with WidgetsBindingObserver {
+  final AudioPlayer _player = AudioPlayer();
+  late final StreamSubscription<PlayerState> _playerStateSubscription;
+  bool _loadingAudio = false;
+  bool _playingAudio = false;
+  int _audioRequestId = 0;
+
+  DictionaryProverb get proverb => widget.proverb;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _playerStateSubscription = _player.onPlayerStateChanged.listen((state) {
+      if (!mounted) return;
+      setState(() => _playingAudio = state == PlayerState.playing);
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.inactive &&
+        state != AppLifecycleState.paused &&
+        state != AppLifecycleState.detached &&
+        state != AppLifecycleState.hidden) {
+      return;
+    }
+    _audioRequestId++;
+    unawaited(_player.stop());
+    if (mounted) {
+      setState(() {
+        _loadingAudio = false;
+        _playingAudio = false;
+      });
+    }
+  }
+
+  Future<void> _playProverb() async {
+    if (_loadingAudio) return;
+    if (_playingAudio) {
+      await _player.stop();
+      return;
+    }
+
+    final requestId = ++_audioRequestId;
+    setState(() => _loadingAudio = true);
+    try {
+      final audio = await AssistantApi.fetchSpeechAudio(proverb.proverb);
+      if (!mounted || requestId != _audioRequestId) return;
+      await _player.play(BytesSource(audio));
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Vwa a pa disponib kounye a.')),
+      );
+    } finally {
+      if (mounted) setState(() => _loadingAudio = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_playerStateSubscription.cancel());
+    unawaited(_player.dispose());
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -572,9 +649,29 @@ class _ProverbCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            proverb.proverb,
-            style: AppText.heading(18, color: KreyolaColors.blue),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              IconButton(
+                tooltip: _playingAudio ? 'Kanpe lekti a' : 'Koute pwovèb la',
+                onPressed: _loadingAudio ? null : _playProverb,
+                visualDensity: VisualDensity.compact,
+                icon: Icon(
+                  _loadingAudio
+                      ? Icons.hourglass_top_rounded
+                      : _playingAudio
+                      ? Icons.stop_circle_outlined
+                      : Icons.volume_up_rounded,
+                  color: KreyolaColors.blue,
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  proverb.proverb,
+                  style: AppText.heading(18, color: KreyolaColors.blue),
+                ),
+              ),
+            ],
           ),
           if (proverb.explanation != null)
             _ContentBlock(

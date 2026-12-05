@@ -17,7 +17,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _controller;
   AudioPlayer? _blingPlayer;
   Uint8List? _blingBytes;
@@ -25,6 +25,7 @@ class _SplashScreenState extends State<SplashScreen>
   bool _audioBlocked = false;
   bool _finished = false;
   bool _started = false;
+  bool _appInForeground = true;
 
   static const Color _kreyoBlue = KreyolaColors.blue;
   static const Color _laRed = Color(0xFFE61E1E);
@@ -32,10 +33,17 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 3400),
     )..addListener(_onTick);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appInForeground = state == AppLifecycleState.resumed;
+    if (!_appInForeground) _blingPlayer?.stop();
   }
 
   @override
@@ -107,7 +115,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _playBling() async {
-    if (_blingBytes == null) return;
+    if (!_appInForeground || _blingBytes == null) return;
     try {
       await _blingPlayer?.play(BytesSource(_blingBytes!));
     } catch (_) {
@@ -119,6 +127,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _controller.removeListener(_onTick);
     _controller.dispose();
     _blingPlayer?.dispose();

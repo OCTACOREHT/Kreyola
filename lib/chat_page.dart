@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'assistant_api.dart';
 import 'kreyola_mascot.dart';
 import 'sound_service.dart';
 import 'theme.dart';
@@ -40,6 +43,8 @@ class _ChatPageState extends State<ChatPage> {
   final _scrollController = ScrollController();
   late final List<ChatMessage> _messages;
   bool _listening = false;
+  bool _isOnline = false;
+  Timer? _connectionTimer;
 
   static const _quickReplies = [
     'Bonjou KREYOLA!',
@@ -51,6 +56,11 @@ class _ChatPageState extends State<ChatPage> {
   @override
   void initState() {
     super.initState();
+    _checkConnection();
+    _connectionTimer = Timer.periodic(
+      const Duration(seconds: 10),
+      (_) => _checkConnection(),
+    );
     _messages = [
       ChatMessage(
         isUser: false,
@@ -62,9 +72,17 @@ class _ChatPageState extends State<ChatPage> {
 
   @override
   void dispose() {
+    _connectionTimer?.cancel();
     _controller.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  Future<void> _checkConnection() async {
+    final online = await AssistantApi.isOnline();
+    if (mounted && online != _isOnline) {
+      setState(() => _isOnline = online);
+    }
   }
 
   void _sendMessage([String? preset]) {
@@ -192,15 +210,17 @@ class _ChatPageState extends State<ChatPage> {
                         Container(
                           width: 7,
                           height: 7,
-                          decoration: const BoxDecoration(
-                            color: KreyolaColors.green,
+                          decoration: BoxDecoration(
+                            color: _isOnline
+                                ? KreyolaColors.green
+                                : KreyolaColors.softMuted,
                             shape: BoxShape.circle,
                           ),
                         ),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            'Mòd lokal • Pare pou pale kreyòl',
+                            '${_isOnline ? 'Ak entènèt' : 'San entènèt'} • Pare pou pale kreyòl',
                             overflow: TextOverflow.ellipsis,
                             style: AppText.body(
                               12,

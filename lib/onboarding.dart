@@ -31,7 +31,8 @@ class WelcomeOnboarding extends StatefulWidget {
   State<WelcomeOnboarding> createState() => _WelcomeOnboardingState();
 }
 
-class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
+class _WelcomeOnboardingState extends State<WelcomeOnboarding>
+    with WidgetsBindingObserver {
   static const _defaultWelcomeText = 'Bonjou! Byenvini nan KREYOLA.';
   static const _promptAudioAssets = <int, String>{
     0: 'assets/audio/welcome_ht.wav',
@@ -65,6 +66,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _playerStateSubscription = _welcomePlayer.onPlayerStateChanged.listen((
       state,
     ) {
@@ -78,6 +80,27 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
       _loadWelcomeText();
     } else if (widget.autoPlayWelcomeVoice) {
       unawaited(_playWelcomeVoice());
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.inactive &&
+        state != AppLifecycleState.paused &&
+        state != AppLifecycleState.detached &&
+        state != AppLifecycleState.hidden) {
+      return;
+    }
+
+    // Invalidate pending audio loads so they cannot start playback in background.
+    _promptRequestId++;
+    unawaited(_welcomePlayer.stop());
+    if (mounted) {
+      setState(() {
+        _audioLoading = false;
+        _audioPlaying = false;
+        _audioPaused = false;
+      });
     }
   }
 
@@ -109,6 +132,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     unawaited(_playerStateSubscription.cancel());
     unawaited(_welcomePlayer.dispose());
     _ageController.dispose();

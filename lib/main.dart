@@ -10,6 +10,7 @@ import 'dictionary_page.dart';
 import 'kreyola_mascot.dart';
 import 'lesson_flow_page.dart';
 import 'onboarding.dart';
+import 'practice_games.dart';
 import 'sound_service.dart';
 import 'splash_screen.dart';
 import 'theme.dart';
@@ -69,8 +70,31 @@ class KreyolaRoot extends StatefulWidget {
   State<KreyolaRoot> createState() => _KreyolaRootState();
 }
 
-class _KreyolaRootState extends State<KreyolaRoot> {
+class _KreyolaRootState extends State<KreyolaRoot>
+    with WidgetsBindingObserver {
   late bool _showingSplash = widget.showSplash;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached ||
+        state == AppLifecycleState.hidden) {
+      KreyolaSound.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -376,6 +400,17 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
+  void _openPracticeGames(String initialGame) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PracticeGamesPage(
+          initialGame: initialGame,
+          onEarnXp: _addXp,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final current = _currentLesson;
@@ -394,6 +429,8 @@ class _HomeShellState extends State<HomeShell> {
         onOpenDialogue: () => _openLesson(current, initialTab: 1),
         onOpenQuiz: () => _openLesson(current, initialTab: 2),
         onOpenChat: () => setState(() => _selectedIndex = 1),
+        onOpenWordSearch: () => _openPracticeGames('search'),
+        onOpenWordOrder: () => _openPracticeGames('order'),
       ),
       ChatPage(
         name: widget.name,
@@ -520,6 +557,8 @@ class PlayPage extends StatelessWidget {
     required this.onOpenDialogue,
     required this.onOpenQuiz,
     required this.onOpenChat,
+    required this.onOpenWordSearch,
+    required this.onOpenWordOrder,
     super.key,
   });
 
@@ -536,6 +575,8 @@ class PlayPage extends StatelessWidget {
   final VoidCallback onOpenDialogue;
   final VoidCallback onOpenQuiz;
   final VoidCallback onOpenChat;
+  final VoidCallback onOpenWordSearch;
+  final VoidCallback onOpenWordOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -569,6 +610,8 @@ class PlayPage extends StatelessWidget {
           onChat: onOpenChat,
           onDialogue: onOpenDialogue,
           onQuiz: onOpenQuiz,
+          onWordSearch: onOpenWordSearch,
+          onWordOrder: onOpenWordOrder,
         ),
       ],
     );
@@ -599,7 +642,7 @@ class _GreetingHeader extends StatelessWidget {
               Text('Bonjou, $name!', style: AppText.heading(20)),
               const SizedBox(height: 2),
               Text(
-                'Pare pou aprann kreyòl? • $level',
+                'Ou pare pou w aprann kreyòl\u00A0? • $level',
                 style: AppText.body(
                   13,
                   color: KreyolaColors.muted,
@@ -876,6 +919,8 @@ class SkillGrid extends StatelessWidget {
     required this.onChat,
     required this.onDialogue,
     required this.onQuiz,
+    required this.onWordSearch,
+    required this.onWordOrder,
     super.key,
   });
 
@@ -883,6 +928,8 @@ class SkillGrid extends StatelessWidget {
   final VoidCallback onChat;
   final VoidCallback onDialogue;
   final VoidCallback onQuiz;
+  final VoidCallback onWordSearch;
+  final VoidCallback onWordOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -891,6 +938,8 @@ class SkillGrid extends StatelessWidget {
       ('Konvèsasyon', 'Pale ak IA', Icons.forum_rounded, onChat),
       ('Dyalòg & Vwa', 'Pratik reyèl', Icons.graphic_eq_rounded, onDialogue),
       ('Kwiz & Òtograf', 'Teste tèt ou', Icons.edit_note_rounded, onQuiz),
+      ('Cheche mo yo', 'Jwet mo kache', Icons.grid_on_rounded, onWordSearch),
+      ('Ranje mo yo', 'Fome fraz an kreyol', Icons.sort_by_alpha_rounded, onWordOrder),
     ];
 
     return GridView.builder(
@@ -1637,16 +1686,8 @@ class _SettingsPageState extends State<SettingsPage> {
             Text('Ekip kreyatè v1.0 :', style: AppText.heading(14)),
             const SizedBox(height: 8),
             const _CreditRow(
-              name: 'Calvert Wanguy',
-              role: 'Frontend 1 • UI/UX & Animasyon',
-            ),
-            const _CreditRow(
-              name: 'Eugene Kensly',
-              role: 'Frontend 2 • Jwèt, Kwiz & Diksyonè',
-            ),
-            const _CreditRow(
-              name: 'Piton Rodjensksy Emmanuel',
-              role: 'Backend • IA, Modèl & Done',
+              name: 'OCTACORE',
+              role: 'Ekip ki kreye aplikasyon an',
             ),
           ],
         ),
@@ -1869,7 +1910,7 @@ class _SettingsPageState extends State<SettingsPage> {
               _SettingsRow(
                 icon: Icons.groups_outlined,
                 title: 'Ekip KREYOLA • Vèsyon 1.0',
-                subtitle: 'Calvert Wanguy • Eugene Kensly • Piton R. Emmanuel',
+                subtitle: 'OCTACORE',
                 chevron: true,
                 onTap: _showCreditsDialog,
               ),
@@ -1916,7 +1957,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Vèsyon 1.0.0 — Calvert Wanguy, Eugene Kensly, Piton Rodjensksy Emmanuel',
+                      'Version 1.0.0 - OCTACORE',
                       textAlign: TextAlign.center,
                       style: AppText.body(
                         12,
