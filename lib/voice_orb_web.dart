@@ -44,6 +44,7 @@ class _ReactOrbFrameState extends State<ReactOrbFrame> {
       ..style.border = '0'
       ..style.width = '100%'
       ..style.height = '100%'
+      ..style.pointerEvents = 'none'
       ..style.backgroundColor = 'transparent';
     _frame.onLoad.listen((_) => _sendSignal());
     _frame.src = _frameUrlFor(widget.isSpeaking);

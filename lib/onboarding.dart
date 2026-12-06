@@ -1,9 +1,12 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'audio/onboarding_voice_stub.dart'
+    if (dart.library.html) 'audio/onboarding_voice_web.dart' as web_voice;
 import 'sound_service.dart';
 import 'theme.dart';
 import 'voice_orb.dart';
@@ -49,6 +52,8 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
   final _ageController = TextEditingController();
   final _nameController = TextEditingController();
   final AudioPlayer _welcomePlayer = AudioPlayer();
+  web_voice.OnboardingVoicePlayer? _webVoice;
+  Uint8List? _retryVoiceBytes;
   late final StreamSubscription<PlayerState> _playerStateSubscription;
   int _step = 0;
   String _selectedGoal = 'Pou pale chak jou';
@@ -58,7 +63,6 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
   bool _audioLoading = false;
   bool _audioFailed = false;
   bool _audioPlaying = false;
-  bool _audioPaused = false;
   final Map<int, Uint8List> _promptAudioBytes = {};
   final Map<String, Uint8List> _validationAudioBytes = {};
   int _promptRequestId = 0;
@@ -67,13 +71,24 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    if (kIsWeb) {
+      _webVoice = web_voice.OnboardingVoicePlayer(
+        onPlayingChanged: (playing) {
+          if (mounted) setState(() => _audioPlaying = playing);
+        },
+        onError: () {
+          if (mounted && _retryVoiceBytes != null) {
+            setState(() => _audioFailed = true);
+          }
+        },
+      );
+    }
     _playerStateSubscription = _welcomePlayer.onPlayerStateChanged.listen((
       state,
     ) {
       if (!mounted) return;
       setState(() {
         _audioPlaying = state == PlayerState.playing;
-        _audioPaused = state == PlayerState.paused;
       });
     });
     if (widget.welcomeTextLoader != null) {
@@ -94,12 +109,11 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
 
     // Invalidate pending audio loads so they cannot start playback in background.
     _promptRequestId++;
-    unawaited(_welcomePlayer.stop());
+    unawaited(_stopVoice());
     if (mounted) {
       setState(() {
         _audioLoading = false;
         _audioPlaying = false;
-        _audioPaused = false;
       });
     }
   }
@@ -110,10 +124,14 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
       final text = loader == null ? _defaultWelcomeText : await loader();
       if (!mounted) return;
       setState(() => _welcomeText = text);
-      if (widget.autoPlayWelcomeVoice) unawaited(_playWelcomeVoice());
+      if (widget.autoPlayWelcomeVoice && _step == 0) {
+        unawaited(_playWelcomeVoice());
+      }
     } catch (_) {
       if (!mounted) return;
-      setState(() => _audioFailed = true);
+      if (widget.autoPlayWelcomeVoice && _step == 0) {
+        unawaited(_playWelcomeVoice());
+      }
     }
   }
 
@@ -134,6 +152,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_playerStateSubscription.cancel());
+    _webVoice?.dispose();
     unawaited(_welcomePlayer.dispose());
     _ageController.dispose();
     _nameController.dispose();
@@ -145,18 +164,20 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
     KreyolaSound.tap();
     FocusScope.of(context).unfocus();
     _promptRequestId++;
-    unawaited(_welcomePlayer.stop());
     setState(() {
       _step--;
       _error = null;
       _audioLoading = false;
     });
-    if (widget.autoPlayWelcomeVoice) unawaited(_playPrompt(_step));
+    if (widget.autoPlayWelcomeVoice) {
+      unawaited(_playPrompt(_step));
+    } else {
+      unawaited(_stopVoice());
+    }
   }
 
   void _next() {
     KreyolaSound.tap();
-    if (_step == 0) unawaited(_welcomePlayer.stop());
     if (_step == 1) {
       final age = int.tryParse(_ageController.text.trim());
       if (_ageController.text.trim().isEmpty) {
@@ -193,13 +214,16 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
     }
     FocusScope.of(context).unfocus();
     _promptRequestId++;
-    unawaited(_welcomePlayer.stop());
     setState(() {
       _step++;
       _error = null;
       _audioLoading = false;
     });
-    if (widget.autoPlayWelcomeVoice) unawaited(_playPrompt(_step));
+    if (widget.autoPlayWelcomeVoice) {
+      unawaited(_playPrompt(_step));
+    } else {
+      unawaited(_stopVoice());
+    }
   }
 
   void _showVoiceReminder(String message, String assetPath) {
@@ -214,16 +238,14 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
       _audioFailed = false;
     });
     try {
-      await _welcomePlayer.stop();
+      await _stopVoice();
       var bytes = _validationAudioBytes[assetPath];
       if (bytes == null) {
         bytes = (await rootBundle.load(assetPath)).buffer.asUint8List();
         _validationAudioBytes[assetPath] = bytes;
       }
       if (!mounted || requestId != _promptRequestId) return;
-      await _welcomePlayer
-          .play(BytesSource(bytes))
-          .timeout(const Duration(seconds: 8));
+      await _playVoiceBytes(bytes);
     } catch (_) {
       if (!mounted || requestId != _promptRequestId) return;
       setState(() => _audioFailed = true);
@@ -248,7 +270,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
       _audioFailed = false;
     });
     try {
-      await _welcomePlayer.stop();
+      await _stopVoice();
       final cachedBytes = _promptAudioBytes[step];
       final bytes =
           cachedBytes ??
@@ -263,9 +285,7 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
       if (requestId != _promptRequestId) return;
       if (bytes.isEmpty) throw const FormatException('Fichye odyo vid.');
       _promptAudioBytes[step] = bytes;
-      await _welcomePlayer
-          .play(BytesSource(bytes))
-          .timeout(const Duration(seconds: 8));
+      await _playVoiceBytes(bytes);
     } catch (_) {
       if (!mounted || requestId != _promptRequestId) return;
       setState(() => _audioFailed = true);
@@ -276,47 +296,59 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
     }
   }
 
-  Future<void> _replayCurrentPrompt() =>
-      _step == 0 ? _playWelcomeVoice() : _playPrompt(_step);
-
-  Future<void> _toggleWelcomeVoice() async {
-    try {
-      if (_audioPlaying) {
-        await _welcomePlayer.pause();
-      } else if (_audioPaused) {
-        await _welcomePlayer.resume();
-      } else {
-        await _replayCurrentPrompt();
-      }
-    } catch (_) {
-      if (mounted) setState(() => _audioFailed = true);
+  Future<void> _stopVoice() async {
+    _retryVoiceBytes = null;
+    if (kIsWeb) {
+      _webVoice?.stop();
+    } else {
+      await _welcomePlayer.stop();
     }
   }
 
-  Widget _promptOrb(double size) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      VoiceOrb(size: size, isSpeaking: _audioPlaying),
-      IconButton(
-        tooltip: _audioFailed
-            ? 'Vwa a pa t jwe. Eseye ankò.'
-            : _audioPlaying
-            ? 'Poz vwa a'
-            : 'Repete kestyon an',
-        onPressed: _audioLoading ? null : _toggleWelcomeVoice,
-        icon: Icon(
-          _audioLoading
-              ? Icons.hourglass_top_rounded
-              : _audioFailed
-              ? Icons.error_outline_rounded
-              : _audioPlaying
-              ? Icons.pause_circle_outline_rounded
-              : Icons.volume_up_rounded,
-          color: KreyolaColors.blue,
-        ),
-      ),
-    ],
-  );
+  Future<void> _playVoiceBytes(Uint8List bytes) {
+    if (kIsWeb) {
+      final player = _webVoice!;
+      player.setSource(bytes);
+      _retryVoiceBytes = bytes;
+      return player.play().timeout(const Duration(seconds: 8));
+    }
+    _retryVoiceBytes = bytes;
+    return _welcomePlayer
+        .play(BytesSource(bytes))
+        .timeout(const Duration(seconds: 8));
+  }
+
+  void _retryVoiceFromGesture() {
+    final bytes = _retryVoiceBytes;
+    if (!_audioFailed || bytes == null) return;
+    final requestId = _promptRequestId;
+    // Invoke play directly in the tap handler to preserve browser activation.
+    final playback = kIsWeb
+        ? _webVoice!.playFromGesture()
+        : _welcomePlayer.play(BytesSource(bytes));
+    setState(() => _audioFailed = false);
+    unawaited(_finishGesturePlayback(playback, requestId));
+  }
+
+  Future<void> _finishGesturePlayback(Future<void> playback, int requestId) async {
+    try {
+      await playback.timeout(const Duration(seconds: 8));
+    } catch (_) {
+      if (mounted && requestId == _promptRequestId) {
+        setState(() => _audioFailed = true);
+      }
+    }
+  }
+
+  Widget _promptOrb(double size) {
+    final orb = VoiceOrb(size: size, isSpeaking: _audioPlaying);
+    if (!_audioFailed || _retryVoiceBytes == null) return orb;
+    return Semantics(
+      button: true,
+      label: 'Manyen pou tande vwa a',
+      child: GestureDetector(onTap: _retryVoiceFromGesture, child: orb),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -354,6 +386,19 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
                               color: KreyolaColors.red,
                               fontWeight: FontWeight.w700,
                             ),
+                          ),
+                        ),
+                      ],
+                      if (_audioFailed) ...[
+                        const SizedBox(height: 12),
+                        Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            _retryVoiceBytes != null
+                                ? 'Manyen boul la pou tande vwa a.'
+                                : 'Vwa a pa disponib pou kounye a.',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: KreyolaColors.muted),
                           ),
                         ),
                       ],
@@ -417,30 +462,8 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                VoiceOrb(
-                  size: (MediaQuery.sizeOf(context).width - 48).clamp(0.0, 252.0).toDouble(),
-                  isSpeaking: _audioPlaying,
-                ),
-                const SizedBox(height: 28),
-                const SizedBox(height: 12),
-                IconButton(
-                  tooltip: _audioFailed
-                      ? 'Vwa a pa t jwe. Eseye ankò.'
-                      : _audioPlaying
-                      ? 'Poz vwa a'
-                      : 'Repete salitasyon an',
-                  onPressed: _audioLoading ? null : _toggleWelcomeVoice,
-                  icon: Icon(
-                    _audioLoading
-                        ? Icons.hourglass_top_rounded
-                        : _audioFailed
-                        ? Icons.error_outline_rounded
-                        : _audioPlaying
-                        ? Icons.pause_circle_outline_rounded
-                        : Icons.volume_up_rounded,
-                    color: KreyolaColors.blue,
-                    size: 30,
-                  ),
+                _promptOrb(
+                  (MediaQuery.sizeOf(context).width - 48).clamp(0.0, 252.0).toDouble(),
                 ),
               ],
             ),
