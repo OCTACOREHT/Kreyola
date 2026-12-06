@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Private ASR evaluation recordings and local transcripts/results.
+/dataset/audio/asr_eval/recordings/
+/dataset/audio/asr_eval/results/
+/dataset/audio/asr_eval/common_voice_27_ht_source/
+/dataset/audio/asr_eval/cv-corpus-*/

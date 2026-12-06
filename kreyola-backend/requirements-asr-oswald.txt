@@ -1,0 +1,6 @@
+# Optional benchmark runtime for the Haitian Creole Oswald ASR candidate.
+# This is deliberately separate from the default backend requirements because
+# PyTorch and the model weights are large and are not needed by Whisper.
+torch>=2.6
+transformers[audio]>=5.13
+accelerate>=1.0

@@ -1,4 +1,5 @@
 import io
+import os
 import wave
 import unittest
 from pathlib import Path
@@ -9,8 +10,10 @@ from fastapi.testclient import TestClient
 
 import main
 from services.asr.provider import (
+    ASRUnavailableError,
     FasterWhisperASR,
     NoSpeechDetectedError,
+    get_asr_provider,
 )
 
 
@@ -110,6 +113,31 @@ class SpeechTranscriptionEndpointTests(unittest.TestCase):
         self.assertEqual(result.text, "Bonjou KREYOLA!")
         self.assertEqual(result.language, "ht")
         self.assertEqual(result.model, "small")
+
+
+class ASRProviderSelectionTests(unittest.TestCase):
+    def setUp(self):
+        get_asr_provider.cache_clear()
+
+    def tearDown(self):
+        get_asr_provider.cache_clear()
+
+    def test_whisper_remains_the_default_provider(self):
+        with patch.dict(os.environ, {}, clear=True):
+            provider = get_asr_provider()
+
+        self.assertIsInstance(provider, FasterWhisperASR)
+
+    def test_oswald_can_be_selected_without_loading_weights(self):
+        with patch.dict(os.environ, {"KREYOLA_ASR_PROVIDER": "oswald"}):
+            provider = get_asr_provider()
+
+        self.assertEqual(type(provider).__name__, "OswaldQwenASR")
+
+    def test_unknown_provider_fails_clearly(self):
+        with patch.dict(os.environ, {"KREYOLA_ASR_PROVIDER": "unknown"}):
+            with self.assertRaises(ASRUnavailableError):
+                get_asr_provider()
 
 
 if __name__ == "__main__":

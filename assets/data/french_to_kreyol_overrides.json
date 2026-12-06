@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "translations": [
+    {
+      "aliases": [
+        "allumer",
+        "alime"
+      ],
+      "term_ht": "limen",
+      "meaning_fr": "allumer",
+      "example_ht": "Limen limy\u00e8 a.",
+      "source": "Haiti-R\u00e9f\u00e9rence, dictionnaire cr\u00e9ole",
+      "source_url": "https://www.haiti-reference.info/pages/creole/diction/display.php?action=view&id=4664",
+      "validation_status": "dictionary_verified",
+      "notes": "\u00ab alime \u00bb est accept\u00e9 comme variante de saisie/reconnaissance de \u00ab allumer \u00bb, pas comme orthographe cr\u00e9ole."
+    }
+  ]
+}

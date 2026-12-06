@@ -28,6 +28,18 @@ playback action.
 - `ASRProvider` and `get_asr_provider()` isolate model selection so a
   specialized model can replace Faster-Whisper without changing the HTTP route
   or Flutter client.
+- An optional Oswald-ASR-0.6-V2 adapter is available for local comparisons.
+  Select it for the backend process with `KREYOLA_ASR_PROVIDER=oswald`; restart
+  the backend after changing this setting. Whisper remains the default when the
+  variable is absent or set to `whisper`. Oswald's PyTorch/Transformers
+  dependencies are kept in `requirements-asr-oswald.txt`, separate from the
+  lightweight default stack. The current small CPU benchmark was substantially
+  slower with Oswald, so selecting it does not imply that it is ready for a
+  live demo; test it with the actual machine and recording first.
+- Oswald decoding uses four beams by default. `KREYOLA_OSWALD_NUM_BEAMS=1`
+  reduces decoding time at a small measured accuracy cost on the current tiny
+  Common Voice test (53.7 s vs. 171.6 s for five clips; WER 44.7% vs. 39.5%).
+  Treat this as a demo-time trade-off and verify it with the actual voice.
 - No API key or per-request cloud speech service is used. The model weights
   are downloaded once from Hugging Face when cached/prepared; local inference
   then needs no external ASR service. Whisper model code and weights use MIT
@@ -57,6 +69,19 @@ python -m pip install -r requirements.txt
 python scripts/download_asr_model.py
 fastapi dev main.py
 ```
+
+To compare the optional Haitian Creole candidate without changing Flutter,
+stop the backend, set the provider in that PowerShell session, and restart it:
+
+```powershell
+$env:KREYOLA_ASR_PROVIDER = "oswald"
+fastapi dev main.py
+```
+
+Restart with `$env:KREYOLA_ASR_PROVIDER = "whisper"` (or remove the variable
+with `Remove-Item Env:KREYOLA_ASR_PROVIDER`) to return to Faster-Whisper. The
+first Oswald request may take longer while the model loads. Do not use the
+13-clip Common Voice result as a production accuracy guarantee.
 
 Model download requires Internet the first time. Thereafter, the local backend
 can transcribe without reaching Gemini or another speech API. Flutter still

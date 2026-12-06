@@ -1,0 +1,6 @@
+clip_id,audio_path,reference_text,speaker_id,split,source_id,license_id,rights_status,validation_status,audio_quality
+cv27_ht_test_00001,recordings/common_voice_27.0_ht_test/cv27_ht_test_00001.wav,"Bob,mwen avèk ou nou gen poun fè yon ti pale après",cv_27208b1e3231ed27,test,common_voice_27.0_ht_test,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_test_00002,recordings/common_voice_27.0_ht_test/cv27_ht_test_00002.wav,mèsi pou repons ou an,cv_27208b1e3231ed27,test,common_voice_27.0_ht_test,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_test_00003,recordings/common_voice_27.0_ht_test/cv27_ht_test_00003.wav,sinon fè nou konnen,cv_27208b1e3231ed27,test,common_voice_27.0_ht_test,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_test_00004,recordings/common_voice_27.0_ht_test/cv27_ht_test_00004.wav,wi mwen la poum al manje,cv_27208b1e3231ed27,test,common_voice_27.0_ht_test,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_test_00005,recordings/common_voice_27.0_ht_test/cv27_ht_test_00005.wav,kisa pou nou ta fè pou nou ta vinn premyè antrepriz mondyal,cv_27208b1e3231ed27,test,common_voice_27.0_ht_test,CC0-1.0,license_verified,community_validated,unknown

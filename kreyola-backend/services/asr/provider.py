@@ -86,5 +86,18 @@ class FasterWhisperASR:
 
 @lru_cache(maxsize=1)
 def get_asr_provider() -> ASRProvider:
-    """Return the configured provider; replace this factory for another ASR."""
-    return FasterWhisperASR()
+    """Return the ASR provider selected for this backend process.
+
+    Restart the backend after changing KREYOLA_ASR_PROVIDER. Whisper remains
+    the default; Oswald is an opt-in candidate for local comparison.
+    """
+    provider_name = os.getenv("KREYOLA_ASR_PROVIDER", "whisper").strip().lower()
+    if provider_name in {"whisper", "faster-whisper", "faster_whisper"}:
+        return FasterWhisperASR()
+    if provider_name == "oswald":
+        from services.asr.oswald import OswaldQwenASR
+
+        return OswaldQwenASR()
+    raise ASRUnavailableError(
+        "Unsupported KREYOLA_ASR_PROVIDER. Choose 'whisper' or 'oswald'."
+    )

@@ -28,6 +28,12 @@ class RagServiceTests(unittest.TestCase):
 class RagAndOfflineEndpointTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(main.app)
+        self._learned_tempdir = tempfile.TemporaryDirectory()
+        isolated_db = Path(self._learned_tempdir.name) / "learned.sqlite"
+        self._learned_db_patcher = patch.object(rag, "DEFAULT_LEARNED_DB_PATH", isolated_db)
+        self._learned_db_patcher.start()
+        self.addCleanup(self._learned_db_patcher.stop)
+        self.addCleanup(self._learned_tempdir.cleanup)
 
     def test_rag_search_endpoint_returns_results(self):
         resp = self.client.get("/api/v1/rag/search", params={"q": "bonjou", "level": "A1"})
@@ -118,6 +124,39 @@ class RagAndOfflineEndpointTests(unittest.TestCase):
         body = resp.json()
         self.assertEqual(body["mode"], "rag_offline")
         self.assertIn("Mwen pa konprann", body["text_ht"])
+
+    def test_translation_question_does_not_get_a_random_rag_match(self):
+        with (
+            patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=True),
+            patch.object(assistant.httpx, "post", side_effect=RuntimeError("no internet")),
+        ):
+            resp = self.client.post(
+                "/api/v1/assistant/chat",
+                json={
+                    "message_ht": "Koman mwen kapab di Allumer en kreyol ?",
+                    "name": "Rodjensky",
+                    "level": "Debitan",
+                },
+            )
+
+        self.assertEqual(resp.status_code, 200)
+        body = resp.json()
+        self.assertEqual(body["mode"], "rag_offline")
+        self.assertIn("limen", body["text_ht"].casefold())
+        self.assertNotIn("kapab", body["text_ht"].casefold())
+
+    def test_unknown_translation_fails_closed_instead_of_using_rag(self):
+        with patch.dict(os.environ, {"KREYOLA_OFFLINE_ONLY": "true"}, clear=True):
+            resp = self.client.post(
+                "/api/v1/assistant/chat",
+                json={
+                    "message_ht": "Kijan mwen di flibbertigibbet an kreyol?",
+                    "level": "Debitan",
+                },
+            )
+
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("Mwen poko jwenn", resp.json()["text_ht"])
 
     def test_assistant_chat_uses_local_llama_server_when_configured(self):
         fake_response = SimpleNamespace(

@@ -1,0 +1,9 @@
+clip_id,audio_path,reference_text,speaker_id,split,source_id,license_id,rights_status,validation_status,audio_quality
+cv27_ht_dev_00001,recordings/common_voice_27.0_ht_dev/cv27_ht_dev_00001.wav,eseye prevwa pou asiste nan yon reyinyon vandredi,cv_aedbc58ef1437f7b,dev,common_voice_27.0_ht_dev,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_dev_00002,recordings/common_voice_27.0_ht_dev/cv27_ht_dev_00002.wav,li pa sanble jis pou Nannsi ap fè manje jou fèt li,cv_aedbc58ef1437f7b,dev,common_voice_27.0_ht_dev,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_dev_00003,recordings/common_voice_27.0_ht_dev/cv27_ht_dev_00003.wav,"mèsi pou enfo an, m jis beswen kad ki senp e basik",cv_aedbc58ef1437f7b,dev,common_voice_27.0_ht_dev,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_dev_00004,recordings/common_voice_27.0_ht_dev/cv27_ht_dev_00004.wav,sa banm anvi fè kèk chanjman nan lavim,cv_aedbc58ef1437f7b,dev,common_voice_27.0_ht_dev,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_dev_00005,recordings/common_voice_27.0_ht_dev/cv27_ht_dev_00005.wav,Jonathan pa okipew de mesaj sa. map okipem de li,cv_aedbc58ef1437f7b,dev,common_voice_27.0_ht_dev,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_dev_00006,recordings/common_voice_27.0_ht_dev/cv27_ht_dev_00006.wav,eske nou vle ale? banm jou lap posib nan semèn lan,cv_aedbc58ef1437f7b,dev,common_voice_27.0_ht_dev,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_dev_00007,recordings/common_voice_27.0_ht_dev/cv27_ht_dev_00007.wav,Phil ak Sarah di ke yap petèt retire plent yo an,cv_aedbc58ef1437f7b,dev,common_voice_27.0_ht_dev,CC0-1.0,license_verified,community_validated,unknown
+cv27_ht_dev_00008,recordings/common_voice_27.0_ht_dev/cv27_ht_dev_00008.wav,Larry pat prepare yo epi mte bliye voye yo ale,cv_aedbc58ef1437f7b,dev,common_voice_27.0_ht_dev,CC0-1.0,license_verified,community_validated,unknown

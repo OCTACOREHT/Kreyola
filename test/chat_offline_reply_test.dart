@@ -64,6 +64,63 @@ void main() {
     expect(find.text('San entènèt • Pare pou pale kreyòl'), findsOneWidget);
   });
 
+  testWidgets('RAG fallback does not stop later online API requests', (
+    tester,
+  ) async {
+    var chatCalls = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ChatPage(
+            name: 'Rodjensky',
+            age: 20,
+            goal: 'pale chak jou',
+            level: 'Debitan',
+            statusChecker: () async => const AssistantConnectionStatus(
+              backendReachable: true,
+              hasInternet: false,
+              deviceHasInternet: true,
+              mode: 'rag_offline',
+            ),
+            chatSender:
+                ({
+                  required messageHt,
+                  required name,
+                  required age,
+                  required goal,
+                  required level,
+                  history = const [],
+                }) async {
+                  chatCalls++;
+                  return const AssistantChatResult(
+                    textHt: 'Repons soti nan RAG lokal.',
+                    mode: 'rag_offline',
+                  );
+                },
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.textContaining('Ak ent'), findsOneWidget);
+
+    Future<void> send(String message) async {
+      await tester.enterText(find.byType(TextField), message);
+      await tester.tap(find.byIcon(Icons.send_rounded));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -1000));
+      await tester.pumpAndSettle();
+    }
+
+    await send('First message');
+    await send('Second message');
+
+    expect(chatCalls, 2);
+    expect(find.text('Repons lokal'), findsWidgets);
+  });
+
   testWidgets('French well-being answer is translated instead of corrected', (
     tester,
   ) async {

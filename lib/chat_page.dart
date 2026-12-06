@@ -152,7 +152,9 @@ class _ChatPageState extends State<ChatPage> {
   Future<void> _checkConnection() async {
     final status = await (widget.statusChecker ?? AssistantApi.checkStatus)();
     if (!mounted) return;
-    final aiOnline = status.backendReachable && status.hasInternet;
+    // Internet access belongs to the device; Gemini availability is separate.
+    // Keep trying the reachable backend even when its last answer used RAG.
+    final aiOnline = status.backendReachable && status.deviceHasInternet;
     if (aiOnline != _isOnline ||
         status.deviceHasInternet != _hasInternet ||
         status.backendReachable != _apiReachable) {
@@ -223,9 +225,10 @@ class _ChatPageState extends State<ChatPage> {
       );
       if (!mounted) return;
       setState(() {
-        _isOnline = remote.mode == 'gemini';
+        _isOnline = _hasInternet;
         _apiReachable = true;
-        _messages.add(ChatMessage(isUser: false, text: remote.textHt));
+        final reply = ChatMessage(isUser: false, text: remote.textHt);
+        _messages.add(remote.mode == 'gemini' ? reply : reply.asLocalFallback());
         _sending = false;
       });
     } catch (_) {

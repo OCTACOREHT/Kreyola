@@ -1,0 +1,31 @@
+prompt_id,category,lesson_id,text_ht,source_path,human_review_status
+word_001,word,lesson_01_salitasyon,Bonjou,assets/data/lessons.json,needs_native_review
+word_002,word,lesson_01_salitasyon,Bonswa,assets/data/lessons.json,needs_native_review
+word_003,word,lesson_02_prezantasyon,Mwen rele...,assets/data/lessons.json,needs_native_review
+word_004,word,lesson_02_prezantasyon,Mwen soti nan...,assets/data/lessons.json,needs_native_review
+word_005,word,lesson_03_chif_ak_nonb,Youn,assets/data/lessons.json,needs_native_review
+word_006,word,lesson_03_chif_ak_nonb,De,assets/data/lessons.json,needs_native_review
+word_007,word,lesson_04_fanmi,Manman,assets/data/lessons.json,needs_native_review
+word_008,word,lesson_04_fanmi,Papa,assets/data/lessons.json,needs_native_review
+word_009,word,lesson_05_manje,Manje,assets/data/lessons.json,needs_native_review
+word_010,word,lesson_05_manje,Dlo,assets/data/lessons.json,needs_native_review
+sentence_001,sentence,lesson_01_salitasyon,"Bonjou manman, kòman ou dòmi?",assets/data/lessons.json,needs_native_review
+sentence_002,sentence,lesson_01_salitasyon,"Bonswa pwofesè, mwen kontan wè ou.",assets/data/lessons.json,needs_native_review
+sentence_003,sentence,lesson_02_prezantasyon,"Bonjou, mwen rele Kensly.",assets/data/lessons.json,needs_native_review
+sentence_004,sentence,lesson_02_prezantasyon,"Mwen soti nan vil Pòtoprens.",assets/data/lessons.json,needs_native_review
+sentence_005,sentence,lesson_03_chif_ak_nonb,"Mwen gen youn sèl liv.",assets/data/lessons.json,needs_native_review
+sentence_006,sentence,lesson_03_chif_ak_nonb,"Li gen de frè.",assets/data/lessons.json,needs_native_review
+sentence_007,sentence,lesson_04_fanmi,"Manman m ap prepare manje.",assets/data/lessons.json,needs_native_review
+sentence_008,sentence,lesson_04_fanmi,"Papa m ap travay nan vil la.",assets/data/lessons.json,needs_native_review
+sentence_009,sentence,lesson_05_manje,"Mwen grangou, mwen vle manje.",assets/data/lessons.json,needs_native_review
+sentence_010,sentence,lesson_05_manje,"Tanpri, ban m yon vè dlo.",assets/data/lessons.json,needs_native_review
+dialogue_001,dialogue,lesson_01_salitasyon,"Bonjou! Kòman ou ye maten an?",assets/data/lessons.json,needs_native_review
+dialogue_002,dialogue,lesson_01_salitasyon,"Bonjou KREYOLA! Mwen byen, mèsi. E ou menm?",assets/data/lessons.json,needs_native_review
+dialogue_003,dialogue,lesson_02_prezantasyon,"Kòman ou rele e ki kote ou soti?",assets/data/lessons.json,needs_native_review
+dialogue_004,dialogue,lesson_02_prezantasyon,"Mwen rele Wanguy. Mwen soti nan Ayiti.",assets/data/lessons.json,needs_native_review
+dialogue_005,dialogue,lesson_03_chif_ak_nonb,"Konbyen frè ak sè ou genyen?",assets/data/lessons.json,needs_native_review
+dialogue_006,dialogue,lesson_03_chif_ak_nonb,"Mwen gen de frè ak youn sè.",assets/data/lessons.json,needs_native_review
+dialogue_007,dialogue,lesson_04_fanmi,"Èske ou rete ak manman ou ak papa ou?",assets/data/lessons.json,needs_native_review
+dialogue_008,dialogue,lesson_04_fanmi,"Wi, mwen rete ak manman m, papa m ak sè m.",assets/data/lessons.json,needs_native_review
+dialogue_009,dialogue,lesson_05_manje,"Ki manje ayisyen ou pi renmen?",assets/data/lessons.json,needs_native_review
+dialogue_010,dialogue,lesson_05_manje,"Mwen renmen diri ak pwa epi bannann peze.",assets/data/lessons.json,needs_native_review

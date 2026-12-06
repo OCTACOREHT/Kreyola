@@ -18,6 +18,11 @@ from schemas.chat import (
     RagCitation,
     WelcomeRequest,
 )
+from services.translation_lookup import (
+    extract_translation_term,
+    format_translation_reply,
+    lookup_translation,
+)
 from services.rag import (
     build_rag_context_block,
     save_learned_interaction,
@@ -195,6 +200,16 @@ def _build_offline_rag_reply(
     rag_hits: list[dict],
 ) -> str:
     """Natural Haitian Creole tutor reply grounded in learned API replies and local RAG facts."""
+    translation_term = extract_translation_term(request.message_ht)
+    if translation_term:
+        entry = lookup_translation(translation_term)
+        if entry:
+            return format_translation_reply(entry, name=request.name)
+        return (
+            f"Mwen poko jwenn tradiksyon verifye pou \u00ab {translation_term} \u00bb "
+            "nan diksyon\u00e8 lokal la. Mwen pa vle envante yon repons."
+        )
+
     learned_reply = search_learned_reply(request.message_ht)
     if learned_reply:
         return learned_reply[:500]
@@ -202,7 +217,7 @@ def _build_offline_rag_reply(
     name = request.name or "zanmi"
     lower = request.message_ht.lower()
 
-    if "bonjour" in lower or "salut" in lower:
+    if "bonjour" in lower or "bonjou" in lower or "salut" in lower:
         return (
             f"Bonjou {name}! An kreyòl ayisyen nou di « Bonjou » (san lèt r). "
             "Kòman ou ye jodi a?"
@@ -334,7 +349,16 @@ def generate_grounded_chat(request: AssistantChatRequest) -> GroundedChatReply:
                     citations=citations,
                 )
         except Exception as exc:
-            LOGGER.warning("Gemini chat failed, falling back to offline: %s", exc)
+            if isinstance(exc, httpx.HTTPStatusError):
+                failure = f"HTTP {exc.response.status_code}"
+            elif isinstance(exc, httpx.TimeoutException):
+                failure = "timeout"
+            elif isinstance(exc, httpx.RequestError):
+                failure = f"network error ({type(exc).__name__})"
+            else:
+                failure = type(exc).__name__
+            # Avoid exception text because the HTTP URL can contain the API key.
+            LOGGER.warning("Gemini chat failed (%s); using local fallback", failure)
 
     if local_llm_url:
         try:
