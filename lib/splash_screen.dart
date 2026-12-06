@@ -146,9 +146,9 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     const wordStyle = TextStyle(
       fontFamily: 'Nunito',
-      fontSize: 58,
-      fontWeight: FontWeight.w800,
-      letterSpacing: -1.4,
+      fontSize: 76,
+      fontWeight: FontWeight.w900,
+      letterSpacing: -1.8,
       height: 1.0,
     );
 
@@ -248,7 +248,7 @@ class _SplashScreenState extends State<SplashScreen>
                                     // Short fading wind-trail dots behind the ladybug (never a permanent pencil line)
                                     Positioned(
                                       top: -14,
-                                      left: 9,
+                                      left: 12,
                                       child: CustomPaint(
                                         painter: _FadingTrailPainter(
                                           metric: metric,
@@ -299,8 +299,8 @@ class _SplashScreenState extends State<SplashScreen>
                                         ),
                                       ),
                                     Positioned(
-                                      top: -28 + pos.dy + flapHoverY,
-                                      left: -6 + pos.dx,
+                                      top: -27 + pos.dy + flapHoverY,
+                                      left: -3 + pos.dx,
                                       child: Transform.rotate(
                                         angle: bankAngle,
                                         child: Transform.scale(
