@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'games_map_3d.dart';
 import 'sound_service.dart';
 import 'theme.dart';
 
@@ -497,32 +498,51 @@ class _WordSearchGameState extends State<_WordSearchGame> {
     if (_loading) return const Center(child: CircularProgressIndicator());
     final level = _activeLevel;
     if (level == null) {
-      return ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            'Dis tablo disponib. Jwenn senk mo nan chak griy.',
-            style: AppText.body(15),
+      final currentBoard = min(_completed + 1, _wordSets.length);
+      final nodes = [
+        for (var board = 1; board <= _wordSets.length; board++)
+          GameMapNode(
+            id: board,
+            label: 'Tablo $board',
+            status: board <= _completed
+                ? 'completed'
+                : board == currentBoard
+                ? 'current'
+                : 'locked',
+            xp: 20,
           ),
-          const SizedBox(height: 14),
-          for (var board = 1; board <= _wordSets.length; board++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _BoardTile(
-                level: board,
-                locked: board > _completed + 1,
-                completed: board <= _completed,
-                onTap: () => _openLevel(board),
-              ),
-            ),
-        ],
+      ];
+      return _GamesMapView(
+        title: 'Chèche mo yo',
+        subtitle: 'Dis tablo disponib. Tape yon tablo sou kat 3D a pou jwe.',
+        completedCount: _completed,
+        totalCount: _wordSets.length,
+        primaryActionLabel: _completed >= _wordSets.length
+            ? 'Rejwe Tablo $currentBoard'
+            : 'Jwe Tablo $currentBoard',
+        nodes: nodes,
+        onSelectNode: _openLevel,
+        onLockedNode: (_) => _showLockedNotice('Fini tablo anvan an dabò.'),
+        onPrimaryAction: () => _openLevel(currentBoard),
       );
     }
     final words = _wordSets[level - 1];
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        Text('Tablo $level', style: AppText.heading(20)),
+        Row(
+          children: [
+            Expanded(child: Text('Tablo $level', style: AppText.heading(20))),
+            TextButton.icon(
+              onPressed: () {
+                KreyolaSound.tap();
+                setState(() => _activeLevel = null);
+              },
+              icon: const Icon(Icons.map_rounded, size: 18),
+              label: const Text('Kat 3D'),
+            ),
+          ],
+        ),
         const SizedBox(height: 4),
         Text('Chwazi premye lèt la, apre sa dènye lèt mo a.', style: AppText.body(14, color: KreyolaColors.muted)),
         const SizedBox(height: 14),
@@ -584,35 +604,105 @@ class _WordSearchGameState extends State<_WordSearchGame> {
       ],
     );
   }
+  void _showLockedNotice(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
 }
 
-class _BoardTile extends StatelessWidget {
-  const _BoardTile({
-    required this.level,
-    required this.locked,
-    required this.completed,
-    required this.onTap,
+class _GamesMapView extends StatelessWidget {
+  const _GamesMapView({
+    required this.title,
+    required this.subtitle,
+    required this.completedCount,
+    required this.totalCount,
+    required this.primaryActionLabel,
+    required this.nodes,
+    required this.onSelectNode,
+    required this.onLockedNode,
+    required this.onPrimaryAction,
   });
 
-  final int level;
-  final bool locked;
-  final bool completed;
-  final VoidCallback onTap;
+  final String title;
+  final String subtitle;
+  final int completedCount;
+  final int totalCount;
+  final String primaryActionLabel;
+  final List<GameMapNode> nodes;
+  final ValueChanged<int> onSelectNode;
+  final ValueChanged<int> onLockedNode;
+  final VoidCallback onPrimaryAction;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    enabled: !locked,
-    onTap: locked ? null : onTap,
-    shape: kreyolaSquircle(14, borderColor: KreyolaColors.border),
-    tileColor: Colors.white,
-    leading: Icon(
-      completed ? Icons.check_circle : locked ? Icons.lock : Icons.grid_on,
-      color: completed ? KreyolaColors.green : KreyolaColors.blue,
-    ),
-    title: Text('Tablo $level', style: AppText.heading(15)),
-    subtitle: Text(completed ? 'Fini' : locked ? 'Fini tablo anvan an dabò' : 'Jwe kounye a'),
-    trailing: completed ? const Text('+20 XP') : null,
-  );
+  Widget build(BuildContext context) {
+    final clampedDone = min(completedCount, totalCount);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  subtitle,
+                  style: AppText.body(14, color: KreyolaColors.muted),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
+                decoration: ShapeDecoration(
+                  color: KreyolaColors.blueLight,
+                  shape: kreyolaSquircle(
+                    12,
+                    borderColor: KreyolaColors.border,
+                  ),
+                ),
+                child: Text(
+                  '$clampedDone / $totalCount',
+                  style: AppText.heading(13, color: KreyolaColors.blue),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: KreyolaGamesMap3D(
+              title: title,
+              nodes: nodes,
+              onSelectNode: onSelectNode,
+              onLockedNode: onLockedNode,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+          child: FilledButton.icon(
+            onPressed: () {
+              KreyolaSound.tap();
+              onPrimaryAction();
+            },
+            style: FilledButton.styleFrom(
+              backgroundColor: KreyolaColors.blue,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text(primaryActionLabel),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 const _sentences = <List<String>>[
@@ -634,7 +724,8 @@ class _WordOrderGame extends StatefulWidget {
 
 class _WordOrderGameState extends State<_WordOrderGame> {
   static const _progressKey = 'kreyola_word_order_completed';
-  int _round = 0;
+  int _completed = 0;
+  int? _activeExercise;
   List<String> _answer = [];
   bool? _answerCorrect;
   bool _loading = true;
@@ -650,7 +741,7 @@ class _WordOrderGameState extends State<_WordOrderGame> {
       final prefs = await SharedPreferences.getInstance();
       if (!mounted) return;
       setState(() {
-        _round = prefs.getInt(_progressKey) ?? 0;
+        _completed = prefs.getInt(_progressKey) ?? 0;
         _loading = false;
       });
     } catch (_) {
@@ -658,11 +749,22 @@ class _WordOrderGameState extends State<_WordOrderGame> {
     }
   }
 
-  List<String> get _correct => _sentences[_round % _sentences.length];
+  void _openExercise(int exercise) {
+    if (exercise > min(_completed + 1, _sentences.length)) return;
+    setState(() {
+      _activeExercise = exercise;
+      _answer = [];
+      _answerCorrect = null;
+    });
+  }
+
+  int get _roundIndex => ((_activeExercise ?? 1) - 1) % _sentences.length;
+
+  List<String> get _correct => _sentences[_roundIndex];
 
   List<String> get _shuffled {
     final words = [..._correct];
-    words.shuffle(Random(_round + 23));
+    words.shuffle(Random(_roundIndex + 23));
     if (words.join(' ') == _correct.join(' ')) words.insert(0, words.removeLast());
     return words;
   }
@@ -682,18 +784,23 @@ class _WordOrderGameState extends State<_WordOrderGame> {
     }
 
     KreyolaSound.correct();
-    setState(() => _answerCorrect = true);
+    final nextCompleted = max(_completed, _activeExercise ?? 1).toInt();
+    setState(() {
+      _answerCorrect = true;
+      _completed = nextCompleted;
+    });
     widget.onEarnXp(10);
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt(_progressKey, _round + 1);
+      await prefs.setInt(_progressKey, nextCompleted);
     } catch (_) {}
   }
 
   void _nextRound() {
     if (_answerCorrect != true) return;
+    final current = _activeExercise ?? 1;
     setState(() {
-      _round++;
+      _activeExercise = current < _sentences.length ? current + 1 : null;
       _answer = [];
       _answerCorrect = null;
     });
@@ -702,6 +809,43 @@ class _WordOrderGameState extends State<_WordOrderGame> {
   @override
   Widget build(BuildContext context) {
     if (_loading) return const Center(child: CircularProgressIndicator());
+    final exercise = _activeExercise;
+    if (exercise == null) {
+      final currentExercise = min(_completed + 1, _sentences.length);
+      final nodes = [
+        for (var idx = 1; idx <= _sentences.length; idx++)
+          GameMapNode(
+            id: idx,
+            label: 'Egzèsis $idx',
+            status: idx <= _completed
+                ? 'completed'
+                : idx == currentExercise
+                ? 'current'
+                : 'locked',
+            xp: 10,
+          ),
+      ];
+      return _GamesMapView(
+        title: 'Mete mo yo nan lòd',
+        subtitle: 'Senk egzèsis fraz kreyòl. Tape yon etap sou kat 3D a.',
+        completedCount: _completed,
+        totalCount: _sentences.length,
+        primaryActionLabel: _completed >= _sentences.length
+            ? 'Rejwe Egzèsis $currentExercise'
+            : 'Jwe Egzèsis $currentExercise',
+        nodes: nodes,
+        onSelectNode: _openExercise,
+        onLockedNode: (_) {
+          if (!mounted) return;
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(content: Text('Fini egzèsis anvan an dabò.')),
+            );
+        },
+        onPrimaryAction: () => _openExercise(currentExercise),
+      );
+    }
     final remaining = [..._shuffled];
     for (final word in _answer) {
       remaining.remove(word);
@@ -709,7 +853,21 @@ class _WordOrderGameState extends State<_WordOrderGame> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Text('Egzèsis ${_round + 1}', style: AppText.heading(20)),
+        Row(
+          children: [
+            Expanded(
+              child: Text('Egzèsis $exercise', style: AppText.heading(20)),
+            ),
+            TextButton.icon(
+              onPressed: () {
+                KreyolaSound.tap();
+                setState(() => _activeExercise = null);
+              },
+              icon: const Icon(Icons.map_rounded, size: 18),
+              label: const Text('Kat 3D'),
+            ),
+          ],
+        ),
         const SizedBox(height: 6),
         Text('Tape mo yo pou fòme yon fraz kreyòl.', style: AppText.body(14, color: KreyolaColors.muted)),
         const SizedBox(height: 22),

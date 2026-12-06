@@ -70,6 +70,7 @@ flutter:
     - assets/audio/
     - assets/fonts/
     - assets/data/
+    - assets/games_map/
     - assets/orb_ui/
 
   # The following line ensures that the Material Icons font is
