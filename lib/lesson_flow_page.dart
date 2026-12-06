@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'audio/voice_practice_panel.dart';
 import 'dictionary_page.dart';
 import 'kreyola_mascot.dart';
 import 'sound_service.dart';
@@ -227,53 +228,64 @@ class _LessonFlowPageState extends State<LessonFlowPage> {
           final isKreyola = (line['speaker'] as String? ?? '') == 'KREYOLA';
           return Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: isKreyola
-                  ? MainAxisAlignment.start
-                  : MainAxisAlignment.end,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (isKreyola) ...[
-                  const KreyolaMascot(size: 38, circular: true),
-                  const SizedBox(width: 10),
-                ],
-                Flexible(
-                  child: Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: ShapeDecoration(
-                      color: isKreyola ? Colors.white : KreyolaColors.blue,
-                      shape: kreyolaSquircle(
-                        16,
-                        borderColor: isKreyola ? KreyolaColors.border : null,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: isKreyola
+                      ? MainAxisAlignment.start
+                      : MainAxisAlignment.end,
+                  children: [
+                    if (isKreyola) ...[
+                      const KreyolaMascot(size: 38, circular: true),
+                      const SizedBox(width: 10),
+                    ],
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: ShapeDecoration(
+                          color: isKreyola ? Colors.white : KreyolaColors.blue,
+                          shape: kreyolaSquircle(
+                            16,
+                            borderColor: isKreyola
+                                ? KreyolaColors.border
+                                : null,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              line['text_ht'] as String? ?? '',
+                              style: AppText.body(
+                                15,
+                                color: isKreyola
+                                    ? KreyolaColors.text
+                                    : Colors.white,
+                                weight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              line['text_fr'] as String? ?? '',
+                              style: AppText.body(
+                                13,
+                                color: isKreyola
+                                    ? KreyolaColors.muted
+                                    : Colors.white.withValues(alpha: 0.85),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          line['text_ht'] as String? ?? '',
-                          style: AppText.body(
-                            15,
-                            color: isKreyola
-                                ? KreyolaColors.text
-                                : Colors.white,
-                            weight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          line['text_fr'] as String? ?? '',
-                          style: AppText.body(
-                            13,
-                            color: isKreyola
-                                ? KreyolaColors.muted
-                                : Colors.white.withValues(alpha: 0.85),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  ],
                 ),
+                if (!isKreyola)
+                  VoicePracticePanel(
+                    referenceText: line['text_ht'] as String? ?? '',
+                  ),
               ],
             ),
           );
@@ -330,10 +342,7 @@ class _LessonFlowPageState extends State<LessonFlowPage> {
             ),
           ),
           const SizedBox(height: 22),
-          Text(
-            q['question_ht'] as String? ?? '',
-            style: AppText.heading(19),
-          ),
+          Text(q['question_ht'] as String? ?? '', style: AppText.heading(19)),
           const SizedBox(height: 20),
           ...List.generate(options.length, (i) {
             final chosen = _pickedOption == i;
@@ -347,7 +356,11 @@ class _LessonFlowPageState extends State<LessonFlowPage> {
               borderColor = KreyolaColors.red;
               bgColor = KreyolaColors.red.withValues(alpha: 0.08);
             }
-            final optShape = kreyolaSquircle(16, borderColor: borderColor, width: 1.8);
+            final optShape = kreyolaSquircle(
+              16,
+              borderColor: borderColor,
+              width: 1.8,
+            );
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Material(

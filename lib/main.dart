@@ -519,7 +519,10 @@ class KreyolaBottomNav extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(items[index].$1, color: color, size: 26),
+                      if (index == 1)
+                        _KreyolaNavIcon(color: color)
+                      else
+                        Icon(items[index].$1, color: color, size: 26),
                       const SizedBox(height: 4),
                       Text(
                         items[index].$2,
@@ -540,6 +543,60 @@ class KreyolaBottomNav extends StatelessWidget {
       ),
     );
   }
+}
+
+class _KreyolaNavIcon extends StatelessWidget {
+  const _KreyolaNavIcon({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 26,
+      height: 26,
+      child: CustomPaint(painter: _KreyolaChatBubblePainter(color)),
+    );
+  }
+}
+
+class _KreyolaChatBubblePainter extends CustomPainter {
+  const _KreyolaChatBubblePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final fill = Paint()..color = color;
+    final bubble = Path()
+      ..moveTo(size.width * 0.5, size.height * 0.08)
+      ..cubicTo(size.width * 0.22, size.height * 0.08, size.width * 0.05,
+          size.height * 0.28, size.width * 0.05, size.height * 0.53)
+      ..cubicTo(size.width * 0.05, size.height * 0.7, size.width * 0.14,
+          size.height * 0.83, size.width * 0.29, size.height * 0.9)
+      ..lineTo(size.width * 0.24, size.height * 0.99)
+      ..cubicTo(size.width * 0.4, size.height * 0.98, size.width * 0.48,
+          size.height * 0.91, size.width * 0.55, size.height * 0.91)
+      ..cubicTo(size.width * 0.8, size.height * 0.91, size.width * 0.96,
+          size.height * 0.73, size.width * 0.96, size.height * 0.5)
+      ..cubicTo(size.width * 0.96, size.height * 0.25, size.width * 0.77,
+          size.height * 0.08, size.width * 0.5, size.height * 0.08)
+      ..close();
+    canvas.drawPath(bubble, fill);
+
+    final dots = Paint()..color = Colors.white;
+    for (final x in [0.32, 0.5, 0.68]) {
+      canvas.drawCircle(
+        Offset(size.width * x, size.height * 0.5),
+        size.width * 0.07,
+        dots,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_KreyolaChatBubblePainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class PlayPage extends StatelessWidget {

@@ -1,5 +1,7 @@
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -36,14 +38,19 @@ class RagAndOfflineEndpointTests(unittest.TestCase):
         self.assertIn("sources", body["results"][0])
 
     def test_assistant_chat_injects_rag_context_and_returns_citations(self):
-        fake_client = SimpleNamespace(
-            interactions=SimpleNamespace(
-                create=unittest.mock.Mock(
-                    return_value=SimpleNamespace(
-                        output_text="Bonjou Wanguy! Nou di bonjou le maten."
-                    )
-                )
-            )
+        fake_response = SimpleNamespace(
+            raise_for_status=lambda: None,
+            json=lambda: {
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {"text": "Bonjou Wanguy! Nou di bonjou le maten."}
+                            ]
+                        }
+                    }
+                ]
+            },
         )
         with (
             patch.dict(
@@ -51,7 +58,7 @@ class RagAndOfflineEndpointTests(unittest.TestCase):
                 {"GEMINI_API_KEY": "test-key", "KREYOLA_OFFLINE_ONLY": "false"},
                 clear=True,
             ),
-            patch.object(assistant.genai, "Client", return_value=fake_client),
+            patch.object(assistant.httpx, "post", return_value=fake_response) as post_mock,
         ):
             resp = self.client.post(
                 "/api/v1/assistant/chat",
@@ -72,7 +79,8 @@ class RagAndOfflineEndpointTests(unittest.TestCase):
         self.assertEqual(body["text_ht"], "Bonjou Wanguy! Nou di bonjou le maten.")
         self.assertGreaterEqual(len(body["citations"]), 1)
 
-        sent_prompt = fake_client.interactions.create.call_args.kwargs["input"]
+        sent_payload = post_mock.call_args.kwargs["json"]
+        sent_prompt = sent_payload["contents"][0]["parts"][0]["text"]
         self.assertIn("Non: Wanguy", sent_prompt)
         self.assertIn("bonjou vs bonswa", sent_prompt)
         self.assertIn("Referans kòpis KREYOLA (RAG):", sent_prompt)
@@ -92,6 +100,24 @@ class RagAndOfflineEndpointTests(unittest.TestCase):
         self.assertEqual(body["mode"], "rag_offline")
         self.assertIn("Bonjou Wanguy!", body["text_ht"])
         self.assertGreaterEqual(len(body["citations"]), 1)
+
+    def test_assistant_chat_falls_back_to_rag_offline_when_gemini_fails(self):
+        with (
+            patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=True),
+            patch.object(assistant.httpx, "post", side_effect=RuntimeError("no internet")),
+        ):
+            resp = self.client.post(
+                "/api/v1/assistant/chat",
+                json={
+                    "message_ht": "Je ne comprends pas",
+                    "name": "Rod",
+                    "level": "Debitan",
+                },
+            )
+        self.assertEqual(resp.status_code, 200)
+        body = resp.json()
+        self.assertEqual(body["mode"], "rag_offline")
+        self.assertIn("Mwen pa konprann", body["text_ht"])
 
     def test_assistant_chat_uses_local_llama_server_when_configured(self):
         fake_response = SimpleNamespace(
@@ -130,6 +156,75 @@ class RagAndOfflineEndpointTests(unittest.TestCase):
 
         missing_resp = self.client.get("/api/v1/offline/packs/does_not_exist")
         self.assertEqual(missing_resp.status_code, 404)
+
+    def test_health_reports_real_internet_and_active_source(self):
+        with (
+            patch.object(main, "_has_internet", return_value=True),
+            patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=True),
+        ):
+            online_resp = self.client.get("/api/v1/health")
+        self.assertEqual(online_resp.status_code, 200)
+        self.assertTrue(online_resp.json()["internet"])
+        self.assertEqual(online_resp.json()["active_source"], "gemini_api")
+
+        with (
+            patch.object(main, "_has_internet", return_value=False),
+            patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=True),
+        ):
+            offline_resp = self.client.get("/api/v1/health")
+        self.assertEqual(offline_resp.status_code, 200)
+        self.assertFalse(offline_resp.json()["internet"])
+        self.assertEqual(offline_resp.json()["active_source"], "local_rag_sqlite")
+
+    def test_offline_learns_from_online_gemini_replies(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            learned_db = Path(tmpdir) / "learned.sqlite"
+            fake_response = SimpleNamespace(
+                raise_for_status=lambda: None,
+                json=lambda: {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "text": "Padkwa Rod! Mwen toujou la pou m ede w pale kreyòl."
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+            )
+            with (
+                patch.object(rag, "DEFAULT_LEARNED_DB_PATH", learned_db),
+                patch.dict(
+                    os.environ,
+                    {"GEMINI_API_KEY": "test-key", "KREYOLA_OFFLINE_ONLY": "false"},
+                    clear=True,
+                ),
+                patch.object(assistant.httpx, "post", return_value=fake_response),
+            ):
+                online_resp = self.client.post(
+                    "/api/v1/assistant/chat",
+                    json={"message_ht": "Mèsi pou èd ou", "name": "Rod", "level": "Debitan"},
+                )
+            self.assertEqual(online_resp.status_code, 200)
+            self.assertEqual(online_resp.json()["mode"], "gemini")
+
+            with (
+                patch.object(rag, "DEFAULT_LEARNED_DB_PATH", learned_db),
+                patch.dict(os.environ, {"KREYOLA_OFFLINE_ONLY": "true"}, clear=True),
+            ):
+                offline_resp = self.client.post(
+                    "/api/v1/assistant/chat",
+                    json={"message_ht": "Mèsi pou èd ou", "name": "Rod", "level": "Debitan"},
+                )
+            self.assertEqual(offline_resp.status_code, 200)
+            self.assertEqual(offline_resp.json()["mode"], "rag_offline")
+            self.assertEqual(
+                offline_resp.json()["text_ht"],
+                "Padkwa Rod! Mwen toujou la pou m ede w pale kreyòl.",
+            )
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 class AssistantApi {
   AssistantApi._();
@@ -11,15 +12,60 @@ class AssistantApi {
     defaultValue: 'http://127.0.0.1:8000',
   );
 
-  static Future<bool> isOnline() async {
+  static Future<AssistantConnectionStatus> checkStatus() async {
+    // Check the user's device independently from the backend. The backend may
+    // be offline (or unable to reach Gemini) while the device still has access
+    // to the Internet.
+    final deviceInternetFuture = _checkDeviceInternet();
     try {
       final response = await http
           .get(Uri.parse('$_baseUrl/api/v1/health'))
-          .timeout(const Duration(seconds: 3));
-      return response.statusCode == 200;
+          .timeout(const Duration(seconds: 2));
+      if (response.statusCode == 200) {
+        final payload = jsonDecode(response.body);
+        if (payload is Map<String, dynamic>) {
+          final hasInternet = payload['internet'] == true;
+          final mode = payload['mode'] is String
+              ? payload['mode'] as String
+              : (hasInternet ? 'gemini' : 'rag_offline');
+          return AssistantConnectionStatus(
+            backendReachable: true,
+            hasInternet: hasInternet,
+            deviceHasInternet: await deviceInternetFuture,
+            mode: mode,
+          );
+        }
+        return AssistantConnectionStatus(
+          backendReachable: true,
+          hasInternet: false,
+          deviceHasInternet: await deviceInternetFuture,
+          mode: 'rag_offline',
+        );
+      }
+    } catch (_) {
+      // Backend local non démarré : on vérifie directement si l'appareil a Internet.
+    }
+
+    final directInternet = await deviceInternetFuture;
+    return AssistantConnectionStatus(
+      backendReachable: false,
+      hasInternet: directInternet,
+      deviceHasInternet: directInternet,
+      mode: 'flutter_offline',
+    );
+  }
+
+  static Future<bool> _checkDeviceInternet() async {
+    try {
+      return await InternetConnection().hasInternetAccess;
     } catch (_) {
       return false;
     }
+  }
+
+  static Future<bool> isOnline() async {
+    final status = await checkStatus();
+    return status.hasInternet;
   }
 
   static Future<String> fetchWelcomeText() async {
@@ -69,6 +115,75 @@ class AssistantApi {
     }
     return response.bodyBytes;
   }
+
+  static Future<AssistantChatResult> sendChat({
+    required String messageHt,
+    required String name,
+    required int age,
+    required String goal,
+    required String level,
+    List<String> history = const [],
+  }) async {
+    final normalizedLevel = switch (level) {
+      'Entèmedyè' => 'Entèmedyè',
+      'Avanse' => 'Avanse',
+      _ => 'Debitan',
+    };
+    final response = await http
+        .post(
+          Uri.parse('$_baseUrl/api/v1/assistant/chat'),
+          headers: const {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'message_ht': messageHt,
+            'name': name,
+            'age': age,
+            'goal': goal,
+            'level': normalizedLevel,
+            'history': history,
+          }),
+        )
+        .timeout(const Duration(seconds: 35));
+
+    if (response.statusCode != 200) {
+      throw AssistantApiException(response.statusCode);
+    }
+
+    final payload = jsonDecode(response.body);
+    if (payload is! Map<String, dynamic> || payload['text_ht'] is! String) {
+      throw const FormatException('Réponse chat invalide.');
+    }
+    final text = (payload['text_ht'] as String).trim();
+    if (text.isEmpty) throw const FormatException('Réponse chat vide.');
+    final mode = payload['mode'] is String
+        ? payload['mode'] as String
+        : 'rag_offline';
+    return AssistantChatResult(textHt: text, mode: mode);
+  }
+}
+
+class AssistantChatResult {
+  const AssistantChatResult({required this.textHt, required this.mode});
+
+  final String textHt;
+  final String mode;
+}
+
+class AssistantConnectionStatus {
+  const AssistantConnectionStatus({
+    required this.backendReachable,
+    required this.hasInternet,
+    bool? deviceHasInternet,
+    required this.mode,
+  }) : deviceHasInternet = deviceHasInternet ?? hasInternet;
+
+  final bool backendReachable;
+
+  /// Internet availability reported by the assistant backend.
+  final bool hasInternet;
+
+  /// Internet availability checked directly from the user's device.
+  final bool deviceHasInternet;
+  final String mode;
 }
 
 class AssistantApiException implements Exception {

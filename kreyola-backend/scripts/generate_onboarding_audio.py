@@ -11,16 +11,17 @@ from services.assistant import generate_speech  # noqa: E402
 
 
 STYLE = (
-    "Speak in natural Haitian Creole like a warm, patient tutor talking to one "
-    "learner. Use clear Haitian Creole pronunciation, a friendly conversational "
-    "rhythm, and a moderate pace. Sound spontaneous and encouraging, not like "
-    "you are reading instructions or a list."
+    "Speak in authentic Haitian Creole like a warm, patient native Haitian tutor "
+    "talking to one learner. Do NOT use French pronunciation habits: never add a "
+    "French 'r' at the end of 'Bonjou' (end cleanly on 'ou', like 'Bon-jou'). "
+    "Always pronounce the consonant 'n' clearly in 'Ann' ('Anne kòmanse', never "
+    "a French nasal 'anh'). Use a friendly conversational rhythm and moderate pace."
 )
 
 PROMPTS = {
     "welcome_ht.wav": (
-        "Bonjou! Byenvini nan KREYOLA. Mwen kontan ou la. M ap ede w aprann "
-        "kreyòl, etap pa etap. Lè w pare, peze Ann kòmanse."
+        "Bon-jou! Byenvini nan KREYOLA. Mwen kontan ou la. M ap ede w aprann "
+        "kreyòl, etap pa etap. Lè w pare, peze Anne kòmanse."
     ),
     "onboarding_age_ht.wav": (
         "Ki laj ou genyen? Sa ap ede m chwazi egzanp ak leson ki pi bon pou ou."

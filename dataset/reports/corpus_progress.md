@@ -117,3 +117,10 @@ The approval is an explicit project-owner decision and is not an independent lin
 - Rapport détaillé dans `dataset/reports/phase8_offline_export_report.md`.
 
 **Bilan :** Les phases 1 à 8 du plan directeur de constitution du corpus sont finalisées et reproductibles.
+
+
+## Correction du mode hors ligne de l'assistant
+
+Une phrase en francais valide telle que ? je vais bien merci et toi ? ? declenchait auparavant une correction de ? mesi ? sans rapport. Le mode hors ligne attendait egalement un appel reseau avant d'utiliser sa reponse locale. L'assistant reconnait maintenant cette reponse, propose l'equivalent creole sans fausse correction et repond directement depuis le contenu local sans appeler le backend quand il est hors ligne. Le test cible passe avec les tests du dictionnaire (9 tests). Le rapport complet est `dataset/reports/offline_chat_correction_001.md`.
+
+La suite complete Flutter rencontre encore des echecs dans les tests d'onboarding qui creent le widget WebView sans plateforme de test configuree (`webview_flutter`). Les tests chat et dictionnaire passent lorsqu'ils sont lances seuls.

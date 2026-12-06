@@ -10,7 +10,9 @@ from typing import Any
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+BACKEND_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_RAG_DB_PATH = PROJECT_ROOT / "dataset" / "exports" / "ai" / "rag_index.sqlite"
+DEFAULT_LEARNED_DB_PATH = BACKEND_DIR / "data" / "kreyola_learned_cache.sqlite"
 
 TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
 
@@ -111,3 +113,112 @@ def build_rag_context_block(hits: list[dict[str, Any]]) -> str:
             f"sous={source_ids})\n{hit['text']}"
         )
     return "\n\n".join(lines)
+
+
+def _ensure_learned_db(db_path: Path) -> sqlite3.Connection:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS learned_interactions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            query_text TEXT NOT NULL,
+            reply_ht TEXT NOT NULL,
+            level TEXT NOT NULL,
+            origin TEXT NOT NULL DEFAULT 'api_learned_draft',
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+    conn.execute(
+        """
+        CREATE VIRTUAL TABLE IF NOT EXISTS learned_fts USING fts5(
+            query_text,
+            reply_ht,
+            content='learned_interactions',
+            content_rowid='id',
+            tokenize='unicode61'
+        )
+        """
+    )
+    conn.commit()
+    return conn
+
+
+def save_learned_interaction(
+    query_text: str,
+    reply_ht: str,
+    *,
+    level: str = "Debitan",
+    db_path: Path | None = None,
+) -> None:
+    """Persist an online Gemini response so the offline engine learns its Creole phrasing."""
+    clean_q = query_text.strip()
+    clean_r = reply_ht.strip()
+    if not clean_q or not clean_r:
+        return
+    conn = _ensure_learned_db(db_path or DEFAULT_LEARNED_DB_PATH)
+    try:
+        existing = conn.execute(
+            "SELECT id FROM learned_interactions WHERE lower(query_text) = lower(?)",
+            (clean_q,),
+        ).fetchone()
+        if existing is not None:
+            conn.execute(
+                "UPDATE learned_interactions SET reply_ht = ?, level = ? WHERE id = ?",
+                (clean_r, level, existing["id"]),
+            )
+        else:
+            conn.execute(
+                "INSERT INTO learned_interactions (query_text, reply_ht, level) VALUES (?, ?, ?)",
+                (clean_q, clean_r, level),
+            )
+        conn.execute("INSERT INTO learned_fts(learned_fts) VALUES('rebuild')")
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def search_learned_reply(
+    query_text: str,
+    *,
+    db_path: Path | None = None,
+) -> str | None:
+    """Find a previously learned API reply only when the query closely matches."""
+    resolved = db_path or DEFAULT_LEARNED_DB_PATH
+    if not resolved.exists():
+        return None
+    fts_query = sanitize_fts_query(query_text)
+    if not fts_query:
+        return None
+    query_tokens = {t.lower() for t in TOKEN_RE.findall(query_text.strip())}
+    if not query_tokens:
+        return None
+    conn = _ensure_learned_db(resolved)
+    try:
+        rows = conn.execute(
+            """
+            SELECT l.query_text, l.reply_ht
+            FROM learned_fts
+            JOIN learned_interactions l ON l.id = learned_fts.rowid
+            WHERE learned_fts MATCH ?
+            ORDER BY bm25(learned_fts)
+            LIMIT 5
+            """,
+            (fts_query,),
+        ).fetchall()
+        for row in rows:
+            stored_q = str(row["query_text"])
+            if stored_q.strip().lower() == query_text.strip().lower():
+                return str(row["reply_ht"])
+            stored_tokens = {t.lower() for t in TOKEN_RE.findall(stored_q)}
+            if not stored_tokens:
+                continue
+            union = query_tokens | stored_tokens
+            jaccard = len(query_tokens & stored_tokens) / len(union)
+            if jaccard >= 0.75:
+                return str(row["reply_ht"])
+        return None
+    finally:
+        conn.close()
