@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:html' as html;
 import 'dart:ui_web' as ui_web;
 
@@ -17,23 +18,35 @@ class ReactOrbFrame extends StatefulWidget {
 class _ReactOrbFrameState extends State<ReactOrbFrame> {
   late final String _viewType;
   late final html.IFrameElement _frame;
-  String get _frameUrl => Uri.parse(html.document.baseUri!)
+  String _frameUrlFor(bool isSpeaking) => Uri.parse(html.document.baseUri!)
       .resolve('assets/assets/orb_ui/index.html')
-      .replace(fragment: widget.isSpeaking ? 'speaking' : 'idle')
+      .replace(fragment: isSpeaking ? 'speaking' : 'idle')
       .toString();
+
+  void _sendSignal() {
+    _frame.contentWindow?.postMessage(
+      jsonEncode(<String, Object>{
+        'type': 'kreyola-orb-signal',
+        'state': widget.isSpeaking ? 'speaking' : 'idle',
+        'volume': widget.isSpeaking ? 0.72 : 0,
+      }),
+      '*',
+    );
+  }
 
   @override
   void initState() {
     super.initState();
     _viewType = 'kreyola-react-orb-${identityHashCode(this)}';
     _frame = html.IFrameElement()
-      ..src = _frameUrl
       ..title = 'Asistan vwa KREYOLA'
       ..setAttribute('allow', 'autoplay')
       ..style.border = '0'
       ..style.width = '100%'
       ..style.height = '100%'
       ..style.backgroundColor = 'transparent';
+    _frame.onLoad.listen((_) => _sendSignal());
+    _frame.src = _frameUrlFor(widget.isSpeaking);
 
     ui_web.platformViewRegistry.registerViewFactory(
       _viewType,
@@ -44,7 +57,7 @@ class _ReactOrbFrameState extends State<ReactOrbFrame> {
   @override
   void didUpdateWidget(covariant ReactOrbFrame oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.isSpeaking != widget.isSpeaking) _frame.src = _frameUrl;
+    if (oldWidget.isSpeaking != widget.isSpeaking) _sendSignal();
   }
 
   @override

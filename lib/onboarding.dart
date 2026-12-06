@@ -413,25 +413,6 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: Image.asset(
-                  'assets/images/coccinelle.png',
-                  width: 42,
-                  height: 42,
-                  fit: BoxFit.contain,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                'KREYOLA',
-                style: AppText.heading(17, color: KreyolaColors.blue),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

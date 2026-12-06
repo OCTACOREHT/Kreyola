@@ -1,39 +1,81 @@
-* { box-sizing: border-box; }
-html, body, #root {
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
   width: 100%;
   height: 100%;
   margin: 0;
   overflow: hidden;
   background: transparent;
 }
+
 body {
   display: grid;
   place-items: center;
 }
-#root {
+
+.orb-stage {
+  position: relative;
   display: grid;
+  width: 100%;
+  height: 100%;
   place-items: center;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* Keep the cloud visible when the separate Flutter audio control is paused. */
-[data-orb-ui-state="idle"] canvas[data-orb-ui-slot="surface"] {
-  opacity: 1 !important;
-  transform: scale(1) !important;
+.orb-stage > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
 }
 
-/* orb-ui sets an inline gradient when WebGL is unavailable. */
-canvas[data-orb-ui-slot="surface"][style*="linear-gradient"] {
-  background-image:
-    radial-gradient(ellipse at 36% 56%, #eef3ff 0%, transparent 38%),
-    radial-gradient(ellipse at 72% 65%, #dfeaff 0%, transparent 36%),
-    linear-gradient(160deg, #636aef 12%, #889af8 45%, #c2d3fa 80%) !important;
-  background-size: 145% 140%, 140% 130%, cover !important;
-  animation: cloud-drift 7s ease-in-out infinite alternate;
+.orb-fallback {
+  position: absolute;
+  z-index: -2;
+  width: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
 }
-@keyframes cloud-drift {
-  from { background-position: 15% 60%, 85% 45%, center; }
-  to { background-position: 80% 35%, 25% 70%, center; }
+
+.orb-fallback {
+  z-index: -1;
+  display: none;
+  background:
+    radial-gradient(circle at 36% 31%, rgba(234, 252, 255, 0.98) 0 4%, transparent 17%),
+    radial-gradient(circle at 62% 68%, rgba(102, 226, 255, 0.82) 0 4%, transparent 22%),
+    radial-gradient(circle at 47% 52%, #b5e9ff 0%, #78c7f5 45%, #4c9ddc 72%, #347ec4 100%);
+  box-shadow: inset -14px -18px 30px rgba(38, 102, 176, 0.4), inset 12px 12px 22px rgba(220, 250, 255, 0.5);
 }
+
+.orb-stage--fallback .orb-fallback {
+  display: block;
+  animation: orb-breathe 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes orb-breathe {
+  from {
+    transform: scale(0.93);
+  }
+
+  to {
+    transform: scale(1.08);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  canvas[data-orb-ui-slot="surface"] { animation: none !important; }
+  .orb-stage--fallback .orb-fallback {
+    animation: none;
+  }
 }

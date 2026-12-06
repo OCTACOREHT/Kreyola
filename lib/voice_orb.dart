@@ -7,8 +7,8 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'voice_orb_web_stub.dart'
     if (dart.library.html) 'voice_orb_web.dart' as web_orb;
 
-/// Displays the bundled React orb-ui component inside a transparent WebView.
-/// The React component is bundled with the app so it works offline.
+/// Displays the bundled Three.js orb inside a transparent WebView.
+/// The scene is bundled with the app so it works offline.
 class VoiceOrb extends StatefulWidget {
   const VoiceOrb({this.size = 196, this.isSpeaking = false, super.key});
 
@@ -86,10 +86,79 @@ class _VoiceOrbState extends State<VoiceOrb> {
       child: SizedBox.square(
         dimension: widget.size,
         child: controller == null || _failed
-            ? const SizedBox.expand()
+            ? _FallbackOrb(isSpeaking: widget.isSpeaking)
             : ClipRect(
                 child: WebViewWidget(controller: controller),
               ),
+      ),
+    );
+  }
+}
+
+/// Keeps the assistant visible on desktop and when a WebView cannot load.
+class _FallbackOrb extends StatefulWidget {
+  const _FallbackOrb({required this.isSpeaking});
+
+  final bool isSpeaking;
+
+  @override
+  State<_FallbackOrb> createState() => _FallbackOrbState();
+}
+
+class _FallbackOrbState extends State<_FallbackOrb>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _breath = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2800),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _breath.stop();
+    } else if (!_breath.isAnimating) {
+      _breath.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _breath.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return AnimatedBuilder(
+      animation: _breath,
+      builder: (context, child) {
+        final breath = reduceMotion ? 0.5 : _breath.value;
+        final scale = 0.95 + breath * 0.04 + (widget.isSpeaking ? 0.04 : 0);
+        return Center(
+          child: FractionallySizedBox(
+            widthFactor: 0.7,
+            heightFactor: 0.7,
+            child: Transform.scale(scale: scale, child: child),
+          ),
+        );
+      },
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: const RadialGradient(
+            center: Alignment(-0.35, -0.4),
+            radius: 0.9,
+            colors: [
+              Color(0xFFBDF6FF),
+              Color(0xFF91D6F8),
+              Color(0xFF62B2E9),
+              Color(0xFF438CCF),
+            ],
+            stops: [0, 0.3, 0.68, 1],
+          ),
+        ),
       ),
     );
   }

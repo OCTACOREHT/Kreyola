@@ -13,6 +13,7 @@ export default defineConfig({
       cssFileName: 'orb',
     },
     outDir: '../assets/orb_ui',
-    emptyOutDir: true,
+    // The Flutter host page lives beside the generated bundle.
+    emptyOutDir: false,
   },
 });
