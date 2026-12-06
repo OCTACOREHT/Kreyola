@@ -127,6 +127,9 @@ class _DictionaryPageState extends State<DictionaryPage> {
       _filteredLetter = letter;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_wordsScrollController.hasClients) {
+        _wordsScrollController.jumpTo(0);
+      }
       final targetContext = _letterHeaderKeys[letter]?.currentContext;
       if (targetContext != null) {
         Scrollable.ensureVisible(
@@ -201,7 +204,12 @@ class _DictionaryPageState extends State<DictionaryPage> {
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
             child: TextField(
               controller: _searchController,
-              onChanged: (_) => setState(() {}),
+              onChanged: (_) {
+                setState(() {});
+                if (_wordsScrollController.hasClients) {
+                  _wordsScrollController.jumpTo(0);
+                }
+              },
               decoration: InputDecoration(
                 hintText: 'Chèche yon mo, sans oswa egzanp',
                 hintStyle: AppText.body(14, color: KreyolaColors.softMuted),
@@ -218,6 +226,9 @@ class _DictionaryPageState extends State<DictionaryPage> {
                         onPressed: () {
                           _searchController.clear();
                           setState(() {});
+                          if (_wordsScrollController.hasClients) {
+                            _wordsScrollController.jumpTo(0);
+                          }
                         },
                       ),
                 filled: true,
@@ -310,9 +321,17 @@ class _DictionaryPageState extends State<DictionaryPage> {
   ) {
     final items = <_DictionaryListItem>[];
 
-    void addWords(Iterable<DictionaryWord> words, {String? sectionTitle}) {
+    void addWords(
+      Iterable<DictionaryWord> words, {
+      String? sectionTitle,
+      bool groupByLetter = true,
+    }) {
       if (sectionTitle != null) {
         items.add(_DictionaryListItem.section(sectionTitle));
+      }
+      if (!groupByLetter) {
+        items.addAll(words.map(_DictionaryListItem.word));
+        return;
       }
       for (final entry in catalog.groupWords(words).entries) {
         items.add(_DictionaryListItem.alphabet(entry.key));
@@ -338,14 +357,40 @@ class _DictionaryPageState extends State<DictionaryPage> {
     }
 
     if (results.hasQuery) {
-      if (results.words.isNotEmpty) {
-        addWords(results.words, sectionTitle: 'Mo');
+      void addWordResults() {
+        if (results.words.isNotEmpty) {
+          addWords(
+            results.words,
+            sectionTitle: 'Mo',
+            groupByLetter: false,
+          );
+        }
       }
-      if (results.proverbs.isNotEmpty) {
-        addProverbs(results.proverbs, sectionTitle: 'Pwovèb');
+
+      void addProverbResults() {
+        if (results.proverbs.isNotEmpty) {
+          addProverbs(results.proverbs, sectionTitle: 'Pwovèb');
+        }
       }
-      if (results.grammarRules.isNotEmpty) {
-        addRules(results.grammarRules, sectionTitle: 'Règ gramè');
+
+      void addRuleResults() {
+        if (results.grammarRules.isNotEmpty) {
+          addRules(results.grammarRules, sectionTitle: 'Règ gramè');
+        }
+      }
+
+      if (_selectedSection == 1) {
+        addProverbResults();
+        addWordResults();
+        addRuleResults();
+      } else if (_selectedSection == 2) {
+        addRuleResults();
+        addWordResults();
+        addProverbResults();
+      } else {
+        addWordResults();
+        addProverbResults();
+        addRuleResults();
       }
       return items;
     }

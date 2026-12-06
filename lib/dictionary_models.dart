@@ -62,19 +62,52 @@ class DictionaryCatalog {
 
   DictionarySearchResult search(String query) {
     final queryKey = DictionaryText.searchKey(query);
+    final rawIdentityQuery = DictionaryText.identityKey(query);
     final tokens = queryKey.isEmpty
         ? const <String>[]
         : List<String>.unmodifiable(queryKey.split(' '));
+    if (tokens.isEmpty) {
+      return DictionarySearchResult(
+        hasQuery: false,
+        words: words,
+        proverbs: proverbs,
+        grammarRules: grammarRules,
+      );
+    }
+
+    final matchedWords = words.where((item) => item.matches(tokens)).toList()
+      ..sort((a, b) {
+        final byRank = a
+            .searchRank(queryKey, tokens, rawIdentityQuery)
+            .compareTo(b.searchRank(queryKey, tokens, rawIdentityQuery));
+        if (byRank != 0) return byRank;
+        return DictionaryText.compareAlphabetically(a.term, b.term);
+      });
+
+    final matchedProverbs =
+        proverbs.where((item) => item.matches(tokens)).toList()..sort((a, b) {
+          final byRank = a
+              .searchRank(queryKey, tokens)
+              .compareTo(b.searchRank(queryKey, tokens));
+          if (byRank != 0) return byRank;
+          return DictionaryText.compareAlphabetically(a.proverb, b.proverb);
+        });
+
+    final matchedRules =
+        grammarRules.where((item) => item.matches(tokens)).toList()
+          ..sort((a, b) {
+            final byRank = a
+                .searchRank(queryKey, tokens)
+                .compareTo(b.searchRank(queryKey, tokens));
+            if (byRank != 0) return byRank;
+            return DictionaryText.compareAlphabetically(a.title, b.title);
+          });
 
     return DictionarySearchResult(
-      hasQuery: tokens.isNotEmpty,
-      words: List.unmodifiable(words.where((item) => item.matches(tokens))),
-      proverbs: List.unmodifiable(
-        proverbs.where((item) => item.matches(tokens)),
-      ),
-      grammarRules: List.unmodifiable(
-        grammarRules.where((item) => item.matches(tokens)),
-      ),
+      hasQuery: true,
+      words: List.unmodifiable(matchedWords),
+      proverbs: List.unmodifiable(matchedProverbs),
+      grammarRules: List.unmodifiable(matchedRules),
     );
   }
 
@@ -133,6 +166,15 @@ class DictionaryWord {
   final List<DictionarySourceReference> sources;
   final String? frenchDefinitionStatus;
 
+  late final String _termSearchKey = DictionaryText.searchKey(term);
+  late final List<String> _termTokens = _termSearchKey.isEmpty
+      ? const <String>[]
+      : _termSearchKey.split(' ');
+  late final List<String> _translationSearchKeys = translations
+      .map((translation) => DictionaryText.searchKey(translation.text))
+      .where((key) => key.isNotEmpty)
+      .toList(growable: false);
+
   late final String _searchIndex = DictionaryText.searchKey(
     [
       term,
@@ -142,6 +184,21 @@ class DictionaryWord {
       ...examples,
     ].join(' '),
   );
+
+  int searchRank(String queryKey, List<String> tokens, String rawIdentityQuery) {
+    if (_termSearchKey == queryKey) {
+      return DictionaryText.identityKey(term) == rawIdentityQuery ? 0 : 1;
+    }
+    if (_termSearchKey.startsWith(queryKey)) return 2;
+    if (_termTokens.any((w) => tokens.any((t) => w == t || w.startsWith(t)))) {
+      return 3;
+    }
+    if (_termSearchKey.contains(queryKey)) return 4;
+    if (_translationSearchKeys.any((k) => k == queryKey)) return 5;
+    if (_translationSearchKeys.any((k) => k.startsWith(queryKey))) return 6;
+    if (_translationSearchKeys.any((k) => tokens.every(k.contains))) return 7;
+    return 8;
+  }
 
   static DictionaryWord? tryParse(dynamic raw) {
     if (raw is! Map) return null;
@@ -307,9 +364,17 @@ class DictionaryProverb {
   final List<String> examples;
   final List<DictionarySourceReference> sources;
 
+  late final String _proverbSearchKey = DictionaryText.searchKey(proverb);
   late final String _searchIndex = DictionaryText.searchKey(
     [proverb, explanation, ...examples].whereType<String>().join(' '),
   );
+
+  int searchRank(String queryKey, List<String> tokens) {
+    if (_proverbSearchKey == queryKey) return 0;
+    if (_proverbSearchKey.startsWith(queryKey)) return 1;
+    if (tokens.every(_proverbSearchKey.contains)) return 2;
+    return 3;
+  }
 
   static DictionaryProverb? tryParse(dynamic raw) {
     if (raw is! Map) return null;
@@ -374,9 +439,17 @@ class GrammarRule {
   final List<String> examples;
   final List<DictionarySourceReference> sources;
 
+  late final String _titleSearchKey = DictionaryText.searchKey(title);
   late final String _searchIndex = DictionaryText.searchKey(
     [title, content, ...examples].whereType<String>().join(' '),
   );
+
+  int searchRank(String queryKey, List<String> tokens) {
+    if (_titleSearchKey == queryKey) return 0;
+    if (_titleSearchKey.startsWith(queryKey)) return 1;
+    if (tokens.every(_titleSearchKey.contains)) return 2;
+    return 3;
+  }
 
   static GrammarRule? tryParse(dynamic raw) {
     if (raw is! Map) return null;

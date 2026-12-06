@@ -17,6 +17,7 @@ class GamesMapWebFrame extends StatefulWidget {
     required this.nodes,
     required this.onSelectNode,
     this.onLockedNode,
+    this.onReady,
     this.onUnavailable,
     super.key,
   });
@@ -25,6 +26,7 @@ class GamesMapWebFrame extends StatefulWidget {
   final List<GameMapNode> nodes;
   final ValueChanged<int> onSelectNode;
   final ValueChanged<int>? onLockedNode;
+  final VoidCallback? onReady;
   final VoidCallback? onUnavailable;
 
   @override
@@ -48,9 +50,11 @@ class _GamesMapWebFrameState extends State<GamesMapWebFrame> {
   );
 
   String _buildInitialUrl() {
+    final initial = _encodedPayload();
+    _lastSentPayload = initial;
     final base = Uri.parse(web.document.baseURI)
         .resolve('assets/assets/games_map/index.html');
-    final dataFragment = 'data=${Uri.encodeComponent(_encodedPayload())}';
+    final dataFragment = 'data=${Uri.encodeComponent(initial)}';
     return base.replace(fragment: dataFragment).toString();
   }
 
@@ -79,7 +83,10 @@ class _GamesMapWebFrameState extends State<GamesMapWebFrame> {
     if (type == 'ready') {
       _receivedReady = true;
       _readyWatchdog?.cancel();
-      _sendMapData(force: true);
+      _frame.style.opacity = '1';
+      _frame.style.pointerEvents = 'auto';
+      widget.onReady?.call();
+      _sendMapData();
     } else if (type == 'select') {
       final id = (data['id'] as num?)?.toInt();
       if (id != null) widget.onSelectNode(id);
@@ -104,12 +111,15 @@ class _GamesMapWebFrameState extends State<GamesMapWebFrame> {
       ..style.display = 'block'
       ..style.width = '100%'
       ..style.height = '100%'
+      ..style.opacity = '0'
+      ..style.pointerEvents = 'none'
+      ..style.transition = 'opacity 180ms ease-out'
       ..style.backgroundColor = '#f7faff';
     _frame.onLoad.listen((_) => _sendMapData());
     _frame.src = _buildInitialUrl();
 
     _messageSub = web.window.onMessage.listen(_handleWindowMessage);
-    _readyWatchdog = Timer(const Duration(milliseconds: 2500), () {
+    _readyWatchdog = Timer(const Duration(milliseconds: 3000), () {
       if (mounted && !_receivedReady) {
         widget.onUnavailable?.call();
       }

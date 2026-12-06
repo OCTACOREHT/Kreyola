@@ -2,23 +2,17 @@ import * as THREE from 'three';
 import './games_map.css';
 
 const CHANNEL_SOURCE = 'kreyola-games-map';
-const MAX_PIXEL_RATIO = 2;
+const MAX_PIXEL_RATIO = 1.6;
 
 const COLORS = {
   bg: 0xf7faff,
   boardTop: 0xffffff,
   boardEdge: 0xdbe5f3,
-  boardGrid: 0xeff4fc,
   blue: 0x0047ab,
   blueAccent: 0x1d6fe8,
-  blueLight: 0xeaf2ff,
   green: 0x16a34a,
-  greenLight: 0xdcfce7,
   red: 0xe11d48,
-  lockedSurface: 0xe6edf6,
   lockedEdge: 0xcbd5e1,
-  textDark: '#0f1e36',
-  textMuted: '#64748b',
 };
 
 function emitToFlutter(payload) {
@@ -54,6 +48,21 @@ function parseInitialPayload() {
   };
 }
 
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + w - radius, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+  ctx.lineTo(x + w, y + h - radius);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+  ctx.lineTo(x + radius, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+}
+
 function createRoundedRectShape(width, height, radius) {
   const shape = new THREE.Shape();
   const x = -width / 2;
@@ -72,7 +81,7 @@ function createRoundedRectShape(width, height, radius) {
 }
 
 function createGridTexture() {
-  const size = 256;
+  const size = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -81,7 +90,7 @@ function createGridTexture() {
   ctx.fillRect(0, 0, size, size);
 
   ctx.strokeStyle = '#eef3fb';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 1.5;
   const step = 32;
   for (let i = 0; i <= size; i += step) {
     ctx.beginPath();
@@ -102,8 +111,25 @@ function createGridTexture() {
   return tex;
 }
 
+function createShadowDiscTexture() {
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createRadialGradient(size / 2, size / 2, 4, size / 2, size / 2, size / 2);
+  grad.addColorStop(0, 'rgba(15, 30, 54, 0.22)');
+  grad.addColorStop(0.65, 'rgba(15, 30, 54, 0.08)');
+  grad.addColorStop(1, 'rgba(15, 30, 54, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function createNodeCapTexture(number, status) {
-  const size = 256;
+  const size = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -122,51 +148,44 @@ function createNodeCapTexture(number, status) {
         : '#eaf2ff';
   ctx.fillRect(0, 0, size, size);
 
-  // Subtle inner ring for crisp tabletop feel
   ctx.beginPath();
   ctx.arc(size / 2, size / 2, size * 0.42, 0, Math.PI * 2);
-  ctx.strokeStyle = isCompleted
+  ctx.strokeStyle = isCompleted || isCurrent
     ? 'rgba(255,255,255,0.35)'
-    : isCurrent
-      ? 'rgba(255,255,255,0.35)'
-      : isLocked
-        ? 'rgba(148,163,184,0.35)'
-        : 'rgba(0,71,171,0.28)';
-  ctx.lineWidth = 8;
+    : isLocked
+      ? 'rgba(148,163,184,0.35)'
+      : 'rgba(0,71,171,0.28)';
+  ctx.lineWidth = 4;
   ctx.stroke();
 
-  // Level number
   ctx.fillStyle = isCompleted || isCurrent
     ? '#ffffff'
     : isLocked
       ? '#64748b'
       : '#0047ab';
-  ctx.font = '800 108px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.font = '800 54px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(String(number), size / 2, size / 2 + 4);
+  ctx.fillText(String(number), size / 2, size / 2 + 2);
 
-  // Small lock indicator at bottom for locked nodes
   if (isLocked) {
     ctx.fillStyle = '#94a3b8';
-    ctx.beginPath();
-    ctx.roundRect(size / 2 - 14, size * 0.75, 28, 20, 5);
+    drawRoundedRect(ctx, size / 2 - 7, size * 0.75, 14, 10, 2.5);
     ctx.fill();
     ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(size / 2, size * 0.75, 8, Math.PI, 0);
+    ctx.arc(size / 2, size * 0.75, 4, Math.PI, 0);
     ctx.stroke();
   }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
   return tex;
 }
 
 function createCheckBadgeTexture() {
-  const size = 128;
+  const size = 64;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -178,7 +197,7 @@ function createCheckBadgeTexture() {
   ctx.fill();
 
   ctx.strokeStyle = '#16a34a';
-  ctx.lineWidth = 14;
+  ctx.lineWidth = 7;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.beginPath();
@@ -192,29 +211,34 @@ function createCheckBadgeTexture() {
   return tex;
 }
 
+function createRenderer(canvas) {
+  for (const antialias of [true, false]) {
+    try {
+      return new THREE.WebGLRenderer({
+        canvas,
+        antialias,
+        alpha: false,
+        powerPreference: 'default',
+      });
+    } catch (_) {}
+  }
+  return null;
+}
+
 function initGamesMap() {
   const stage = document.getElementById('map-stage');
   const canvas = document.getElementById('map-canvas');
   if (!stage || !canvas) return;
 
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: false,
-      powerPreference: 'high-performance',
-    });
-  } catch (err) {
-    emitToFlutter({ type: 'error', message: String(err) });
+  const renderer = createRenderer(canvas);
+  if (!renderer) {
+    emitToFlutter({ type: 'error', message: 'WebGL unavailable' });
     return;
   }
 
   renderer.setClearColor(COLORS.bg, 1);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(COLORS.bg);
@@ -222,22 +246,11 @@ function initGamesMap() {
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
 
-  // Clean studio lighting matching Kreyola's crisp light theme
-  const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8e4f5, 1.35);
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8e4f5, 1.4);
   scene.add(hemiLight);
 
-  const dirLight = new THREE.DirectionalLight(0xffffff, 1.15);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1.05);
   dirLight.position.set(5.5, 11, 6.5);
-  dirLight.castShadow = true;
-  dirLight.shadow.mapSize.set(1024, 1024);
-  dirLight.shadow.camera.near = 1;
-  dirLight.shadow.camera.far = 36;
-  const d = 12;
-  dirLight.shadow.camera.left = -d;
-  dirLight.shadow.camera.right = d;
-  dirLight.shadow.camera.top = d;
-  dirLight.shadow.camera.bottom = -d;
-  dirLight.shadow.bias = -0.0005;
   scene.add(dirLight);
 
   const fillLight = new THREE.DirectionalLight(0xeaf2ff, 0.45);
@@ -248,6 +261,7 @@ function initGamesMap() {
   scene.add(worldGroup);
 
   const gridTexture = createGridTexture();
+  const shadowTexture = createShadowDiscTexture();
   const checkTexture = createCheckBadgeTexture();
 
   let nodeEntries = [];
@@ -257,6 +271,7 @@ function initGamesMap() {
   let currentCamZ = 0;
   let targetTiltX = 0;
   let currentTiltX = 0;
+  let lastBoardKey = '';
 
   const raycaster = new THREE.Raycaster();
   const pointerNdc = new THREE.Vector2();
@@ -275,7 +290,12 @@ function initGamesMap() {
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         for (const m of mats) {
           if (!m) continue;
-          if (m.map && m.map !== gridTexture && m.map !== checkTexture) {
+          if (
+            m.map &&
+            m.map !== gridTexture &&
+            m.map !== checkTexture &&
+            m.map !== shadowTexture
+          ) {
             m.map.dispose();
           }
           m.dispose();
@@ -285,26 +305,29 @@ function initGamesMap() {
   }
 
   function buildBoard(payload) {
-    disposeGroup(worldGroup);
-    nodeEntries = [];
-
     const nodes = Array.isArray(payload?.nodes) && payload.nodes.length > 0
       ? payload.nodes
       : parseInitialPayload().nodes;
+
+    const boardKey = JSON.stringify(nodes);
+    if (boardKey === lastBoardKey && nodeEntries.length > 0) return;
+    lastBoardKey = boardKey;
+
+    disposeGroup(worldGroup);
+    nodeEntries = [];
 
     const stepZ = 2.45;
     const totalLength = Math.max(6.5, (nodes.length - 1) * stepZ + 4.4);
     const boardWidth = 6.6;
     const startZ = (nodes.length - 1) * stepZ * 0.5;
 
-    // 1. Clean beveled 3D tabletop board base
     const slabShape = createRoundedRectShape(boardWidth, totalLength, 0.65);
     const slabGeom = new THREE.ExtrudeGeometry(slabShape, {
-      depth: 0.34,
+      depth: 0.32,
       bevelEnabled: true,
-      bevelThickness: 0.08,
-      bevelSize: 0.08,
-      bevelSegments: 3,
+      bevelThickness: 0.06,
+      bevelSize: 0.06,
+      bevelSegments: 2,
     });
     slabGeom.rotateX(Math.PI / 2);
 
@@ -315,10 +338,8 @@ function initGamesMap() {
     });
     const slabMesh = new THREE.Mesh(slabGeom, slabMat);
     slabMesh.position.y = -0.02;
-    slabMesh.receiveShadow = true;
     worldGroup.add(slabMesh);
 
-    // Top surface with subtle geometric grid
     gridTexture.repeat.set(boardWidth * 0.55, totalLength * 0.55);
     const topShape = createRoundedRectShape(boardWidth - 0.16, totalLength - 0.16, 0.55);
     const topGeom = new THREE.ShapeGeometry(topShape);
@@ -331,10 +352,8 @@ function initGamesMap() {
     });
     const topMesh = new THREE.Mesh(topGeom, topMat);
     topMesh.position.y = 0.07;
-    topMesh.receiveShadow = true;
     worldGroup.add(topMesh);
 
-    // Subtle Kreyola blue trim bar at start & finish of board
     const trimGeom = new THREE.BoxGeometry(boardWidth - 1.2, 0.04, 0.09);
     const trimMat = new THREE.MeshStandardMaterial({
       color: COLORS.blue,
@@ -344,17 +363,15 @@ function initGamesMap() {
     startTrim.position.set(0, 0.085, startZ + 1.55);
     worldGroup.add(startTrim);
 
-    // 2. Compute S-curve coordinates for each level node
-    const points = nodes.map((node, index) => {
+    const points = nodes.map((_, index) => {
       const z = startZ - index * stepZ;
       const x = Math.sin(index * 0.92) * 1.48;
       return new THREE.Vector3(x, 0.11, z);
     });
 
-    // 3. Connecting 3D path segments (colored by progression)
     if (points.length >= 2) {
       const fullCurve = new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.45);
-      const samples = fullCurve.getPoints(Math.max(40, nodes.length * 16));
+      const samples = fullCurve.getPoints(Math.max(24, nodes.length * 10));
 
       let activeIndex = nodes.findIndex((n) => n.status === 'current');
       if (activeIndex < 0) {
@@ -366,25 +383,22 @@ function initGamesMap() {
 
       if (splitSample >= 1) {
         const doneCurve = new THREE.CatmullRomCurve3(samples.slice(0, splitSample + 1));
-        const doneGeom = new THREE.TubeGeometry(doneCurve, Math.max(16, splitSample * 2), 0.11, 12, false);
+        const doneGeom = new THREE.TubeGeometry(doneCurve, Math.max(12, splitSample), 0.11, 8, false);
         const doneMat = new THREE.MeshStandardMaterial({
           color: COLORS.blue,
           roughness: 0.35,
           metalness: 0.08,
         });
-        const doneTube = new THREE.Mesh(doneGeom, doneMat);
-        doneTube.castShadow = true;
-        doneTube.receiveShadow = true;
-        worldGroup.add(doneTube);
+        worldGroup.add(new THREE.Mesh(doneGeom, doneMat));
       }
 
       if (splitSample < samples.length - 1) {
         const todoCurve = new THREE.CatmullRomCurve3(samples.slice(splitSample));
         const todoGeom = new THREE.TubeGeometry(
           todoCurve,
-          Math.max(16, (samples.length - splitSample) * 2),
+          Math.max(12, samples.length - splitSample),
           0.095,
-          10,
+          8,
           false,
         );
         const todoMat = new THREE.MeshStandardMaterial({
@@ -392,13 +406,17 @@ function initGamesMap() {
           roughness: 0.65,
           metalness: 0.03,
         });
-        const todoTube = new THREE.Mesh(todoGeom, todoMat);
-        todoTube.receiveShadow = true;
-        worldGroup.add(todoTube);
+        worldGroup.add(new THREE.Mesh(todoGeom, todoMat));
       }
     }
 
-    // 4. Create 3D pedestals for every level
+    const shadowMat = new THREE.MeshBasicMaterial({
+      map: shadowTexture,
+      transparent: true,
+      depthWrite: false,
+    });
+    const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+
     let focusZ = startZ;
     nodes.forEach((node, index) => {
       const pos = points[index];
@@ -418,8 +436,16 @@ function initGamesMap() {
       const height = isCurrent ? 0.34 : isCompleted ? 0.24 : 0.18;
       const radius = isCurrent ? 0.64 : 0.56;
 
-      // Pedestal body
-      const bodyGeom = new THREE.CylinderGeometry(radius, radius * 1.07, height, 36);
+      // Lightweight soft contact shadow disc (replaces expensive 1024px ShadowMap pass)
+      const shadowDisc = new THREE.Mesh(
+        new THREE.PlaneGeometry(radius * 2.55, radius * 2.55),
+        shadowMat,
+      );
+      shadowDisc.rotation.x = -Math.PI / 2;
+      shadowDisc.position.y = 0.002;
+      nodeGroup.add(shadowDisc);
+
+      const bodyGeom = new THREE.CylinderGeometry(radius, radius * 1.07, height, 24);
       const bodyMat = new THREE.MeshStandardMaterial({
         color: isCompleted
           ? COLORS.green
@@ -433,13 +459,10 @@ function initGamesMap() {
       });
       const bodyMesh = new THREE.Mesh(bodyGeom, bodyMat);
       bodyMesh.position.y = height / 2;
-      bodyMesh.castShadow = true;
-      bodyMesh.receiveShadow = true;
       nodeGroup.add(bodyMesh);
 
-      // Top face with level number
       const capTex = createNodeCapTexture(node.id ?? index + 1, status);
-      const capGeom = new THREE.CylinderGeometry(radius * 0.90, radius * 0.90, 0.03, 36);
+      const capGeom = new THREE.CylinderGeometry(radius * 0.90, radius * 0.90, 0.03, 24);
       const capMat = new THREE.MeshStandardMaterial({
         map: capTex,
         roughness: 0.4,
@@ -448,12 +471,9 @@ function initGamesMap() {
       const capMesh = new THREE.Mesh(capGeom, capMat);
       capMesh.position.y = height + 0.015;
       capMesh.rotation.y = -Math.PI / 2;
-      capMesh.receiveShadow = true;
       nodeGroup.add(capMesh);
 
-      // Invisible enlarged hit cylinder for effortless finger tapping
-      const hitGeom = new THREE.CylinderGeometry(0.84, 0.84, 0.9, 16);
-      const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+      const hitGeom = new THREE.CylinderGeometry(0.84, 0.84, 0.9, 12);
       const hitMesh = new THREE.Mesh(hitGeom, hitMat);
       hitMesh.position.y = 0.45;
       hitMesh.userData = { nodeIndex: index };
@@ -463,8 +483,7 @@ function initGamesMap() {
       let beacon = null;
 
       if (isCurrent) {
-        // Soft pulsing ring around active board
-        const ringGeom = new THREE.RingGeometry(0.74, 0.90, 40);
+        const ringGeom = new THREE.RingGeometry(0.74, 0.90, 28);
         ringGeom.rotateX(-Math.PI / 2);
         const ringMat = new THREE.MeshBasicMaterial({
           color: COLORS.blueAccent,
@@ -476,7 +495,6 @@ function initGamesMap() {
         pulseRing.position.y = 0.02;
         nodeGroup.add(pulseRing);
 
-        // Clean Kreyola-red floating beacon diamond above active pedestal
         const beaconGroup = new THREE.Group();
         const diamondGeom = new THREE.OctahedronGeometry(0.18, 0);
         const diamondMat = new THREE.MeshStandardMaterial({
@@ -488,14 +506,12 @@ function initGamesMap() {
         });
         const diamond = new THREE.Mesh(diamondGeom, diamondMat);
         diamond.scale.set(1, 1.32, 1);
-        diamond.castShadow = true;
         beaconGroup.add(diamond);
         beaconGroup.position.y = height + 0.62;
         nodeGroup.add(beaconGroup);
         beacon = beaconGroup;
       } else if (isCompleted) {
-        // Floating green check badge on corner
-        const badgeGeom = new THREE.CylinderGeometry(0.18, 0.18, 0.04, 24);
+        const badgeGeom = new THREE.CylinderGeometry(0.18, 0.18, 0.04, 18);
         const badgeMat = new THREE.MeshStandardMaterial({
           map: checkTexture,
           roughness: 0.3,
@@ -520,17 +536,14 @@ function initGamesMap() {
       });
     });
 
-    // Camera scroll bounds along Z
     minScrollZ = -startZ - 0.5;
     maxScrollZ = startZ + 0.8;
     targetCamZ = THREE.MathUtils.clamp(focusZ, minScrollZ, maxScrollZ);
     currentCamZ = targetCamZ;
   }
 
-  // Initial board
   buildBoard(parseInitialPayload());
 
-  // Camera setup & resize
   function updateCameraPosition() {
     camera.position.set(currentTiltX, 6.9, currentCamZ + 6.4);
     camera.lookAt(currentTiltX * 0.3, 0.1, currentCamZ - 0.5);
@@ -542,24 +555,18 @@ function initGamesMap() {
     const h = Math.max(1, rect.height);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // Slightly widen FOV on narrow portrait screens so the full board width stays framed
     camera.fov = w < h ? 44 : 36;
     camera.updateProjectionMatrix();
     updateCameraPosition();
   }
 
-  // Pointer drag & raycast tap handling
   let pointerDown = false;
-  let downX = 0;
-  let downY = 0;
   let lastY = 0;
   let lastX = 0;
   let movedDistance = 0;
 
   canvas.addEventListener('pointerdown', (e) => {
     pointerDown = true;
-    downX = e.clientX;
-    downY = e.clientY;
     lastX = e.clientX;
     lastY = e.clientY;
     movedDistance = 0;
@@ -628,7 +635,6 @@ function initGamesMap() {
     { passive: false },
   );
 
-  // Animation loop
   let lastTime = performance.now();
   let rafId = 0;
 
@@ -637,7 +643,6 @@ function initGamesMap() {
     lastTime = now;
     const t = now / 1000;
 
-    // Smooth camera glide + gentle return to center X
     const damp = 1 - Math.exp(-dt * 9);
     currentCamZ += (targetCamZ - currentCamZ) * damp;
     if (!pointerDown) {
@@ -700,7 +705,6 @@ function initGamesMap() {
     startLoop();
   });
 
-  // Expose Flutter -> Three.js bridge
   function applyIncomingData(raw) {
     let data = raw;
     if (typeof data === 'string') {
@@ -731,8 +735,17 @@ function initGamesMap() {
   });
 
   resize();
+  renderFrame(performance.now());
   startLoop();
   emitToFlutter({ type: 'ready' });
 }
 
-initGamesMap();
+window.addEventListener('error', (e) => {
+  emitToFlutter({ type: 'error', message: e?.message || 'Script error' });
+});
+
+try {
+  initGamesMap();
+} catch (err) {
+  emitToFlutter({ type: 'error', message: String(err) });
+}

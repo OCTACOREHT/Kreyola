@@ -38,6 +38,41 @@ void main() {
     expect(catalog.words, hasLength(3));
   });
 
+  test('search ranks exact and prefix term matches before definition hits', () {
+    final catalog = DictionaryCatalog.fromCollections(
+      words: [
+        DictionaryWord(
+          term: 'abitan',
+          partsOfSpeech: const ['non'],
+          definitions: const ['Moun ki pale kreyòl nan mòn.'],
+          translations: const [],
+          examples: const [],
+        ),
+        DictionaryWord(
+          term: 'kreyòl ayisyen',
+          partsOfSpeech: const ['non'],
+          definitions: const ['Lang nasyonal Ayiti.'],
+          translations: const [],
+          examples: const [],
+        ),
+        DictionaryWord(
+          term: 'kreyòl',
+          partsOfSpeech: const ['non'],
+          definitions: const ['Lang pèp ayisyen.'],
+          translations: const [],
+          examples: const [],
+        ),
+      ],
+      proverbs: const [],
+      grammarRules: const [],
+    );
+
+    expect(
+      catalog.search('kreyol').words.map((w) => w.term).toList(),
+      ['kreyòl', 'kreyòl ayisyen', 'abitan'],
+    );
+  });
+
   test('word projection keeps linguistic fields and provenance', () {
     final word = DictionaryWord.tryParse({
       'term': 'egzanp',

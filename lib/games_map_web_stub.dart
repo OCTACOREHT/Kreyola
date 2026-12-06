@@ -35,6 +35,7 @@ class GamesMapWebFrame extends StatelessWidget {
     required this.nodes,
     required this.onSelectNode,
     this.onLockedNode,
+    this.onReady,
     this.onUnavailable,
     super.key,
   });
@@ -43,6 +44,7 @@ class GamesMapWebFrame extends StatelessWidget {
   final List<GameMapNode> nodes;
   final ValueChanged<int> onSelectNode;
   final ValueChanged<int>? onLockedNode;
+  final VoidCallback? onReady;
   final VoidCallback? onUnavailable;
 
   @override

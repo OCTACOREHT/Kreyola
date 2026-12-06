@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -15,7 +16,8 @@ import 'theme.dart';
 export 'games_map_web_stub.dart' show GameMapNode;
 
 /// Interactive Three.js 3D progression board for KREYOLA practice games.
-/// Falls back gracefully to a clean Flutter tabletop path on desktop or tests.
+/// Shows an instant Flutter tabletop path immediately while Three.js warms up,
+/// and falls back gracefully if WebGL/WebView is unavailable.
 class KreyolaGamesMap3D extends StatefulWidget {
   const KreyolaGamesMap3D({
     required this.title,
@@ -35,8 +37,13 @@ class KreyolaGamesMap3D extends StatefulWidget {
 }
 
 class _KreyolaGamesMap3DState extends State<KreyolaGamesMap3D> {
+  static final Set<Factory<OneSequenceGestureRecognizer>> _mapGestures = {
+    const Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new),
+  };
+
   WebViewController? _controller;
-  bool _ready = false;
+  Timer? _mobileWatchdog;
+  bool _threeReady = false;
   bool _failed = false;
   String? _lastSentPayload;
 
@@ -64,11 +71,8 @@ class _KreyolaGamesMap3DState extends State<KreyolaGamesMap3D> {
         )
         ..setNavigationDelegate(
           NavigationDelegate(
-            onPageFinished: (_) async {
-              await Future<void>.delayed(const Duration(milliseconds: 60));
-              if (!mounted) return;
-              setState(() => _ready = true);
-              _pushDataToWebView();
+            onPageFinished: (_) {
+              _pushDataToWebView(force: true);
             },
             onWebResourceError: (error) {
               if (error.isForMainFrame == true && mounted) {
@@ -79,6 +83,11 @@ class _KreyolaGamesMap3DState extends State<KreyolaGamesMap3D> {
         )
         ..loadFlutterAsset('assets/games_map/index.html');
       _controller = controller;
+      _mobileWatchdog = Timer(const Duration(milliseconds: 3500), () {
+        if (mounted && !_threeReady) {
+          setState(() => _failed = true);
+        }
+      });
     } catch (_) {
       _failed = true;
     }
@@ -92,8 +101,15 @@ class _KreyolaGamesMap3DState extends State<KreyolaGamesMap3D> {
     }
   }
 
+  @override
+  void dispose() {
+    _mobileWatchdog?.cancel();
+    super.dispose();
+  }
+
   void _pushDataToWebView({bool force = false}) {
-    if (!_ready || _controller == null) return;
+    final controller = _controller;
+    if (controller == null || _failed) return;
     final payload = jsonEncode(<String, Object>{
       'title': widget.title,
       'nodes': [for (final n in widget.nodes) n.toJson()],
@@ -101,7 +117,7 @@ class _KreyolaGamesMap3DState extends State<KreyolaGamesMap3D> {
     if (!force && payload == _lastSentPayload) return;
     _lastSentPayload = payload;
     unawaited(
-      _controller!.runJavaScript('window.setKreyolaMapData?.($payload);'),
+      controller.runJavaScript('window.setKreyolaMapData?.($payload);'),
     );
   }
 
@@ -111,8 +127,11 @@ class _KreyolaGamesMap3DState extends State<KreyolaGamesMap3D> {
       if (decoded is! Map) return;
       final type = decoded['type'];
       if (type == 'ready') {
-        _ready = true;
+        _mobileWatchdog?.cancel();
         _pushDataToWebView(force: true);
+        if (mounted && !_threeReady) {
+          setState(() => _threeReady = true);
+        }
       } else if (type == 'select') {
         final id = (decoded['id'] as num?)?.toInt();
         if (id != null) widget.onSelectNode(id);
@@ -120,6 +139,7 @@ class _KreyolaGamesMap3DState extends State<KreyolaGamesMap3D> {
         final id = (decoded['id'] as num?)?.toInt();
         if (id != null) widget.onLockedNode?.call(id);
       } else if (type == 'error' && mounted) {
+        _mobileWatchdog?.cancel();
         setState(() => _failed = true);
       }
     } catch (_) {}
@@ -127,36 +147,58 @@ class _KreyolaGamesMap3DState extends State<KreyolaGamesMap3D> {
 
   @override
   Widget build(BuildContext context) {
+    final fallback = _FallbackTabletopMap(
+      nodes: widget.nodes,
+      onSelectNode: widget.onSelectNode,
+      onLockedNode: widget.onLockedNode,
+    );
+
     if (kIsWeb && !_failed) {
-      return web_map.GamesMapWebFrame(
-        title: widget.title,
-        nodes: widget.nodes,
-        onSelectNode: widget.onSelectNode,
-        onLockedNode: widget.onLockedNode,
-        onUnavailable: () {
-          if (mounted) setState(() => _failed = true);
-        },
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          if (!_threeReady) fallback,
+          web_map.GamesMapWebFrame(
+            title: widget.title,
+            nodes: widget.nodes,
+            onSelectNode: widget.onSelectNode,
+            onLockedNode: widget.onLockedNode,
+            onReady: () {
+              if (mounted && !_threeReady) setState(() => _threeReady = true);
+            },
+            onUnavailable: () {
+              if (mounted) setState(() => _failed = true);
+            },
+          ),
+        ],
       );
     }
+
     final controller = _controller;
     if (controller == null || _failed) {
-      return _FallbackTabletopMap(
-        nodes: widget.nodes,
-        onSelectNode: widget.onSelectNode,
-        onLockedNode: widget.onLockedNode,
-      );
+      return fallback;
     }
+
     return Semantics(
       label: 'Kat 3D ${widget.title}',
       child: ClipRRect(
         borderRadius: BorderRadius.circular(22),
-        child: WebViewWidget(controller: controller),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            WebViewWidget(
+              controller: controller,
+              gestureRecognizers: _mapGestures,
+            ),
+            if (!_threeReady) fallback,
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Clean Kreyola tabletop fallback rendered on desktop or in headless tests.
+/// Clean Kreyola tabletop fallback rendered immediately while 3D warms up or on desktop/tests.
 class _FallbackTabletopMap extends StatelessWidget {
   const _FallbackTabletopMap({
     required this.nodes,

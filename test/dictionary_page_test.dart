@@ -138,4 +138,45 @@ void main() {
     expect(find.text('Nou pa rive chaje diksyonè a.'), findsOneWidget);
     expect(find.text('Eseye ankò'), findsOneWidget);
   });
+
+  testWidgets('places exact searched word above alphabetical definition matches', (
+    tester,
+  ) async {
+    final catalog = DictionaryCatalog.fromCollections(
+      words: [
+        DictionaryWord(
+          term: 'abitan',
+          partsOfSpeech: const ['non'],
+          definitions: const ['Moun ki pale kreyòl.'],
+          translations: const [],
+          examples: const [],
+        ),
+        DictionaryWord(
+          term: 'kreyòl',
+          partsOfSpeech: const ['non'],
+          definitions: const ['Lang Ayiti pale.'],
+          translations: const [],
+          examples: const [],
+        ),
+      ],
+      proverbs: const [],
+      grammarRules: const [],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DictionaryPage(
+          repository: _FakeRepository(() async => catalog),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'kreyol');
+    await tester.pumpAndSettle();
+
+    final kreyolTop = tester.getTopLeft(find.text('kreyòl')).dy;
+    final abitanTop = tester.getTopLeft(find.text('abitan')).dy;
+    expect(kreyolTop, lessThan(abitanTop));
+  });
 }

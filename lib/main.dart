@@ -451,7 +451,6 @@ class _HomeShellState extends State<HomeShell> {
         completedIds: _completedIds,
         xp: _xp,
         chatCount: _chatCount,
-        name: widget.name,
         onOpenLesson: (lesson) => _openLesson(lesson),
       ),
       _dictionaryVisited ? const DictionaryPage() : const SizedBox.shrink(),
@@ -1070,7 +1069,6 @@ class ProgressPage extends StatelessWidget {
     required this.completedIds,
     required this.xp,
     required this.chatCount,
-    required this.name,
     required this.onOpenLesson,
     super.key,
   });
@@ -1079,7 +1077,6 @@ class ProgressPage extends StatelessWidget {
   final Set<String> completedIds;
   final int xp;
   final int chatCount;
-  final String name;
   final ValueChanged<Map<String, dynamic>> onOpenLesson;
 
   @override
@@ -1347,54 +1344,6 @@ class ProgressPage extends StatelessWidget {
             ),
           );
         }),
-        const SizedBox(height: 18),
-        Text('Klasman', style: AppText.heading(20)),
-        const SizedBox(height: 4),
-        Text(
-          'Gwoup aprann Kreyòl • Semèn sa a',
-          style: AppText.body(13, color: KreyolaColors.muted),
-        ),
-        const SizedBox(height: 12),
-        ..._leaderboard(name, xp).asMap().entries.map((ranked) {
-          final index = ranked.key;
-          final entry = ranked.value;
-          return Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: ShapeDecoration(
-              color: entry.$3 ? KreyolaColors.blueLight : Colors.white,
-              shape: kreyolaSquircle(
-                16,
-                borderColor: entry.$3
-                    ? KreyolaColors.blue
-                    : KreyolaColors.border,
-                width: entry.$3 ? 1.8 : 1.2,
-              ),
-            ),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  backgroundColor: index == 0
-                      ? KreyolaColors.blue
-                      : KreyolaColors.background,
-                  child: Text(
-                    '${index + 1}',
-                    style: AppText.heading(
-                      15,
-                      color: index == 0 ? Colors.white : KreyolaColors.text,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(child: Text(entry.$1, style: AppText.heading(15))),
-                Text(
-                  '${entry.$2} XP',
-                  style: AppText.heading(15, color: KreyolaColors.blue),
-                ),
-              ],
-            ),
-          );
-        }),
       ],
     );
   }
@@ -1432,77 +1381,6 @@ class _StatCard extends StatelessWidget {
     );
   }
 }
-
-class RanksPage extends StatelessWidget {
-  const RanksPage({required this.name, required this.xp, super.key});
-
-  final String name;
-  final int xp;
-
-  @override
-  Widget build(BuildContext context) {
-    final leaderboard = _leaderboard(name, xp);
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-      children: [
-        Text('Klasman', style: AppText.heading(24)),
-        const SizedBox(height: 4),
-        Text(
-          'Gwoup aprann Kreyòl • Semèn sa a',
-          style: AppText.body(13, color: KreyolaColors.muted),
-        ),
-        const SizedBox(height: 20),
-        ...List.generate(leaderboard.length, (i) {
-          final entry = leaderboard[i];
-          return Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: ShapeDecoration(
-              color: entry.$3 ? KreyolaColors.blueLight : Colors.white,
-              shape: kreyolaSquircle(
-                16,
-                borderColor: entry.$3
-                    ? KreyolaColors.blue
-                    : KreyolaColors.border,
-                width: entry.$3 ? 1.8 : 1.2,
-              ),
-            ),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  backgroundColor: i == 0
-                      ? KreyolaColors.blue
-                      : KreyolaColors.background,
-                  child: Text(
-                    '${i + 1}',
-                    style: AppText.heading(
-                      16,
-                      color: i == 0 ? Colors.white : KreyolaColors.text,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(child: Text(entry.$1, style: AppText.heading(17))),
-                Text(
-                  '${entry.$2} XP',
-                  style: AppText.heading(16, color: KreyolaColors.blue),
-                ),
-              ],
-            ),
-          );
-        }),
-      ],
-    );
-  }
-}
-
-List<(String, int, bool)> _leaderboard(String name, int xp) => [
-  (name, xp, true),
-  ('Kensly', 110, false),
-  ('Piton', 90, false),
-  ('Mireille', 45, false),
-]..sort((a, b) => b.$2.compareTo(a.$2));
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({
