@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "language": "ht",
   "lessons": [
     {
@@ -44,20 +44,42 @@
         }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Bonjou! Kòman ou ye maten an?", "text_fr": "Bonjour ! Comment vas-tu ce matin ?" },
-        { "speaker": "Elèv", "text_ht": "Bonjou KREYOLA! Mwen byen, mèsi. E ou menm?", "text_fr": "Bonjour KREYOLA ! Je vais bien, merci. Et toi ?" },
-        { "speaker": "KREYOLA", "text_ht": "Mwen anfòm! Ann kòmanse aprann ansanm.", "text_fr": "Je suis en forme ! Commençons à apprendre ensemble." }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Bonjou! Kòman ou ye maten an?",
+          "text_fr": "Bonjour ! Comment vas-tu ce matin ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Bonjou KREYOLA! Mwen byen, mèsi. E ou menm?",
+          "text_fr": "Bonjour KREYOLA ! Je vais bien, merci. Et toi ?"
+        },
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Mwen anfòm! Ann kòmanse aprann ansanm.",
+          "text_fr": "Je suis en forme ! Commençons à apprendre ensemble."
+        }
       ],
       "quiz": [
         {
           "question_ht": "Ki mo nou di lè nou rankontre yon moun le maten?",
-          "options": ["Bonswa", "Bonjou", "N a wè pita", "Bòn nwit"],
+          "options": [
+            "Bonswa",
+            "Bonjou",
+            "N a wè pita",
+            "Bòn nwit"
+          ],
           "correct_index": 1,
           "explanation_ht": "Nou di « Bonjou » le maten, epi « Bonswa » nan aprèmidi ak leswa."
         },
         {
           "question_ht": "Kòman ou reponn lè yon moun mande ou « Kòman ou ye? »?",
-          "options": ["Mwen rele Wanguy", "Mwen byen, mèsi", "Bonjou", "Gôch"],
+          "options": [
+            "Mwen rele Wanguy",
+            "Mwen byen, mèsi",
+            "Bonjou",
+            "Gôch"
+          ],
           "correct_index": 1,
           "explanation_ht": "Pou reponn lè ou anfòm, ou di « Mwen byen, mèsi »."
         }
@@ -66,10 +88,17 @@
         "type": "dialogue_choice",
         "prompt_ht": "Chwazi bon repons lan pou kontinye konvèsasyon an.",
         "items": [
-          { "prompt": "Li 8 è nan maten. Ou rankontre vwazen ou.", "answer": "Bonjou! Kòman ou ye?" },
-          { "prompt": "Li 7 è nan aswè. Ou antre lakay ou.", "answer": "Bonswa tout moun!" }
+          {
+            "prompt": "Li 8 è nan maten. Ou rankontre vwazen ou.",
+            "answer": "Bonjou! Kòman ou ye?"
+          },
+          {
+            "prompt": "Li 7 è nan aswè. Ou antre lakay ou.",
+            "answer": "Bonswa tout moun!"
+          }
         ]
-      }
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_02_prezantasyon",
@@ -107,13 +136,26 @@
         }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Kòman ou rele e ki kote ou soti?", "text_fr": "Comment t'appelles-tu et d'où viens-tu ?" },
-        { "speaker": "Elèv", "text_ht": "Mwen rele Wanguy. Mwen soti nan Ayiti.", "text_fr": "Je m'appelle Wanguy. Je viens d'Haïti." }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Kòman ou rele e ki kote ou soti?",
+          "text_fr": "Comment t'appelles-tu et d'où viens-tu ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen rele Wanguy. Mwen soti nan Ayiti.",
+          "text_fr": "Je m'appelle Wanguy. Je viens d'Haïti."
+        }
       ],
       "quiz": [
         {
           "question_ht": "Ki fraz ki kòrèk pou di non ou an kreyòl?",
-          "options": ["Mwen gen rele", "Mwen rele...", "Mwen soti rele", "Ou rele mwen"],
+          "options": [
+            "Mwen gen rele",
+            "Mwen rele...",
+            "Mwen soti rele",
+            "Ou rele mwen"
+          ],
           "correct_index": 1,
           "explanation_ht": "Pou di non ou, nou itilize « Mwen rele... »."
         }
@@ -122,10 +164,29 @@
         "type": "sentence_builder",
         "prompt_ht": "Mete mo yo nan bon lòd pou fè yon fraz prezantasyon.",
         "items": [
-          { "words": ["Mwen", "rele", "KREYOLA", "mwen", "soti", "Ayiti"], "answer": "Mwen rele KREYOLA mwen soti Ayiti" },
-          { "words": ["Kontan", "fè", "konesans", "ou"], "answer": "Kontan fè konesans ou" }
+          {
+            "words": [
+              "Mwen",
+              "rele",
+              "KREYOLA",
+              "mwen",
+              "soti",
+              "Ayiti"
+            ],
+            "answer": "Mwen rele KREYOLA mwen soti Ayiti"
+          },
+          {
+            "words": [
+              "Kontan",
+              "fè",
+              "konesans",
+              "ou"
+            ],
+            "answer": "Kontan fè konesans ou"
+          }
         ]
-      }
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_03_chif_ak_nonb",
@@ -137,21 +198,64 @@
       "xp_reward": 60,
       "activity_type": "matching_and_quiz",
       "vocabulary": [
-        { "word": "Youn", "translation_fr": "Un (1)", "example_ht": "Mwen gen youn sèl liv.", "example_fr": "J'ai un seul livre." },
-        { "word": "De", "translation_fr": "Deux (2)", "example_ht": "Li gen de frè.", "example_fr": "Il a deux frères." },
-        { "word": "Twa", "translation_fr": "Trois (3)", "example_ht": "Nou bezwen twa plim.", "example_fr": "Nous avons besoin de trois stylos." },
-        { "word": "Kat", "translation_fr": "Quatre (4)", "example_ht": "Gen kat chèz nan sal la.", "example_fr": "Il y a quatre chaises dans la salle." },
-        { "word": "Senk", "translation_fr": "Cinq (5)", "example_ht": "Mwen gen senk minit.", "example_fr": "J'ai cinq minutes." },
-        { "word": "Dis", "translation_fr": "Dix (10)", "example_ht": "Gen dis leson nan pakou a.", "example_fr": "Il y a dix leçons dans le parcours." }
+        {
+          "word": "Youn",
+          "translation_fr": "Un (1)",
+          "example_ht": "Mwen gen youn sèl liv.",
+          "example_fr": "J'ai un seul livre."
+        },
+        {
+          "word": "De",
+          "translation_fr": "Deux (2)",
+          "example_ht": "Li gen de frè.",
+          "example_fr": "Il a deux frères."
+        },
+        {
+          "word": "Twa",
+          "translation_fr": "Trois (3)",
+          "example_ht": "Nou bezwen twa plim.",
+          "example_fr": "Nous avons besoin de trois stylos."
+        },
+        {
+          "word": "Kat",
+          "translation_fr": "Quatre (4)",
+          "example_ht": "Gen kat chèz nan sal la.",
+          "example_fr": "Il y a quatre chaises dans la salle."
+        },
+        {
+          "word": "Senk",
+          "translation_fr": "Cinq (5)",
+          "example_ht": "Mwen gen senk minit.",
+          "example_fr": "J'ai cinq minutes."
+        },
+        {
+          "word": "Dis",
+          "translation_fr": "Dix (10)",
+          "example_ht": "Gen dis leson nan pakou a.",
+          "example_fr": "Il y a dix leçons dans le parcours."
+        }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Konbyen frè ak sè ou genyen?", "text_fr": "Combien de frères et sœurs as-tu ?" },
-        { "speaker": "Elèv", "text_ht": "Mwen gen de frè ak youn sè.", "text_fr": "J'ai deux frères et une sœur." }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Konbyen frè ak sè ou genyen?",
+          "text_fr": "Combien de frères et sœurs as-tu ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen gen de frè ak youn sè.",
+          "text_fr": "J'ai deux frères et une sœur."
+        }
       ],
       "quiz": [
         {
           "question_ht": "Kòman nou ekri chif 5 an kreyòl ayisyen?",
-          "options": ["Cinq", "Senk", "Sank", "Sèt"],
+          "options": [
+            "Cinq",
+            "Senk",
+            "Sank",
+            "Sèt"
+          ],
           "correct_index": 1,
           "explanation_ht": "Chif 5 ekri « senk » an kreyòl ayisyen."
         }
@@ -160,13 +264,29 @@
         "type": "matching",
         "prompt_ht": "Asosye chak chif ak non li an kreyòl.",
         "items": [
-          { "left": "1", "right": "Youn" },
-          { "left": "2", "right": "De" },
-          { "left": "3", "right": "Twa" },
-          { "left": "4", "right": "Kat" },
-          { "left": "5", "right": "Senk" }
+          {
+            "left": "1",
+            "right": "Youn"
+          },
+          {
+            "left": "2",
+            "right": "De"
+          },
+          {
+            "left": "3",
+            "right": "Twa"
+          },
+          {
+            "left": "4",
+            "right": "Kat"
+          },
+          {
+            "left": "5",
+            "right": "Senk"
+          }
         ]
-      }
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_04_fanmi",
@@ -178,20 +298,58 @@
       "xp_reward": 70,
       "activity_type": "memory_game",
       "vocabulary": [
-        { "word": "Manman", "translation_fr": "Maman / Mère", "example_ht": "Manman m ap prepare manje.", "example_fr": "Ma maman prépare à manger." },
-        { "word": "Papa", "translation_fr": "Papa / Père", "example_ht": "Papa m ap travay nan vil la.", "example_fr": "Mon papa travaille en ville." },
-        { "word": "Frè", "translation_fr": "Frère", "example_ht": "Ti frè m nan renmen jwe foutbòl.", "example_fr": "Mon petit frère aime jouer au football." },
-        { "word": "Sè", "translation_fr": "Sœur", "example_ht": "Sè m nan ap etidye medsin.", "example_fr": "Ma sœur étudie la médecine." },
-        { "word": "Grann", "translation_fr": "Grand-mère", "example_ht": "Grann mwen rakonte bèl istwa.", "example_fr": "Ma grand-mère raconte de belles histoires." }
+        {
+          "word": "Manman",
+          "translation_fr": "Maman / Mère",
+          "example_ht": "Manman m ap prepare manje.",
+          "example_fr": "Ma maman prépare à manger."
+        },
+        {
+          "word": "Papa",
+          "translation_fr": "Papa / Père",
+          "example_ht": "Papa m ap travay nan vil la.",
+          "example_fr": "Mon papa travaille en ville."
+        },
+        {
+          "word": "Frè",
+          "translation_fr": "Frère",
+          "example_ht": "Ti frè m nan renmen jwe foutbòl.",
+          "example_fr": "Mon petit frère aime jouer au football."
+        },
+        {
+          "word": "Sè",
+          "translation_fr": "Sœur",
+          "example_ht": "Sè m nan ap etidye medsin.",
+          "example_fr": "Ma sœur étudie la médecine."
+        },
+        {
+          "word": "Grann",
+          "translation_fr": "Grand-mère",
+          "example_ht": "Grann mwen rakonte bèl istwa.",
+          "example_fr": "Ma grand-mère raconte de belles histoires."
+        }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Èske ou rete ak manman ou ak papa ou?", "text_fr": "Habites-tu avec ta maman et ton papa ?" },
-        { "speaker": "Elèv", "text_ht": "Wi, mwen rete ak manman m, papa m ak sè m.", "text_fr": "Oui, j'habite avec ma maman, mon papa et ma sœur." }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Èske ou rete ak manman ou ak papa ou?",
+          "text_fr": "Habites-tu avec ta maman et ton papa ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi, mwen rete ak manman m, papa m ak sè m.",
+          "text_fr": "Oui, j'habite avec ma maman, mon papa et ma sœur."
+        }
       ],
       "quiz": [
         {
           "question_ht": "Kòman nou rele « Grand-mère » an kreyòl?",
-          "options": ["Sè", "Grann", "Matant", "Kouzin"],
+          "options": [
+            "Sè",
+            "Grann",
+            "Matant",
+            "Kouzin"
+          ],
           "correct_index": 1,
           "explanation_ht": "« Grann » vle di grand-mère an kreyòl ayisyen."
         }
@@ -200,12 +358,25 @@
         "type": "memory",
         "prompt_ht": "Jwenn pè mo kreyòl ak tradiksyon fransè yo.",
         "items": [
-          { "ht": "Manman", "fr": "Maman" },
-          { "ht": "Papa", "fr": "Papa" },
-          { "ht": "Frè", "fr": "Frère" },
-          { "ht": "Sè", "fr": "Sœur" }
+          {
+            "ht": "Manman",
+            "fr": "Maman"
+          },
+          {
+            "ht": "Papa",
+            "fr": "Papa"
+          },
+          {
+            "ht": "Frè",
+            "fr": "Frère"
+          },
+          {
+            "ht": "Sè",
+            "fr": "Sœur"
+          }
         ]
-      }
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_05_manje",
@@ -217,20 +388,58 @@
       "xp_reward": 70,
       "activity_type": "quiz_and_image",
       "vocabulary": [
-        { "word": "Manje", "translation_fr": "Nourriture / Manger", "example_ht": "Mwen grangou, mwen vle manje.", "example_fr": "J'ai faim, je veux manger." },
-        { "word": "Dlo", "translation_fr": "Eau", "example_ht": "Tanpri, ban m yon vè dlo.", "example_fr": "S'il te plaît, donne-moi un verre d'eau." },
-        { "word": "Pen", "translation_fr": "Pain", "example_ht": "Mwen manje pen ak manba le maten.", "example_fr": "Je mange du pain avec du beurre de cacahuète le matin." },
-        { "word": "Diri ak pwa", "translation_fr": "Riz et haricots", "example_ht": "Diri ak pwa se yon bon manje ayisyen.", "example_fr": "Le riz aux haricots est un bon plat haïtien." },
-        { "word": "Soup joumou", "translation_fr": "Soupe au giraumon", "example_ht": "Nou bwè soup joumou chak premye janvye.", "example_fr": "Nous buvons la soupe joumou chaque 1er janvier." }
+        {
+          "word": "Manje",
+          "translation_fr": "Nourriture / Manger",
+          "example_ht": "Mwen grangou, mwen vle manje.",
+          "example_fr": "J'ai faim, je veux manger."
+        },
+        {
+          "word": "Dlo",
+          "translation_fr": "Eau",
+          "example_ht": "Tanpri, ban m yon vè dlo.",
+          "example_fr": "S'il te plaît, donne-moi un verre d'eau."
+        },
+        {
+          "word": "Pen",
+          "translation_fr": "Pain",
+          "example_ht": "Mwen manje pen ak manba le maten.",
+          "example_fr": "Je mange du pain avec du beurre de cacahuète le matin."
+        },
+        {
+          "word": "Diri ak pwa",
+          "translation_fr": "Riz et haricots",
+          "example_ht": "Diri ak pwa se yon bon manje ayisyen.",
+          "example_fr": "Le riz aux haricots est un bon plat haïtien."
+        },
+        {
+          "word": "Soup joumou",
+          "translation_fr": "Soupe au giraumon",
+          "example_ht": "Nou bwè soup joumou chak premye janvye.",
+          "example_fr": "Nous buvons la soupe joumou chaque 1er janvier."
+        }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Ki manje ayisyen ou pi renmen?", "text_fr": "Quel plat haïtien préfères-tu ?" },
-        { "speaker": "Elèv", "text_ht": "Mwen renmen diri ak pwa epi bannann peze.", "text_fr": "J'aime le riz aux haricots et les bananes pesées." }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ki manje ayisyen ou pi renmen?",
+          "text_fr": "Quel plat haïtien préfères-tu ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen renmen diri ak pwa epi bannann peze.",
+          "text_fr": "J'aime le riz aux haricots et les bananes pesées."
+        }
       ],
       "quiz": [
         {
-          "question_ht": "Ki sa nou bwè lè nou swaf?",
-          "options": ["Pen", "Dlo", "Diri", "Liv"],
+          "question_ht": "Ki sa nou bwè lè nou swafè",
+          "options": [
+            "Pen",
+            "Dlo",
+            "Diri",
+            "Liv"
+          ],
           "correct_index": 1,
           "explanation_ht": "Nou bwè « dlo » lè nou swaf."
         }
@@ -239,11 +448,21 @@
         "type": "word_image",
         "prompt_ht": "Chwazi imaj ki koresponn ak mo kreyòl la.",
         "items": [
-          { "word": "Dlo", "icon": "water_drop" },
-          { "word": "Pen", "icon": "bakery_dining" },
-          { "word": "Diri", "icon": "rice_bowl" }
+          {
+            "word": "Dlo",
+            "icon": "water_drop"
+          },
+          {
+            "word": "Pen",
+            "icon": "bakery_dining"
+          },
+          {
+            "word": "Diri",
+            "icon": "rice_bowl"
+          }
         ]
-      }
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_06_lekol",
@@ -255,20 +474,58 @@
       "xp_reward": 80,
       "activity_type": "dictation",
       "vocabulary": [
-        { "word": "Lekòl", "translation_fr": "École", "example_ht": "Mwen ale lekòl chak maten.", "example_fr": "Je vais à l'école chaque matin." },
-        { "word": "Pwofesè", "translation_fr": "Professeur", "example_ht": "Pwofesè a ap esplike leson an.", "example_fr": "Le professeur explique la leçon." },
-        { "word": "Elèv", "translation_fr": "Élève", "example_ht": "Elèv yo ap koute ak atansyon.", "example_fr": "Les élèves écoutent attentivement." },
-        { "word": "Liv", "translation_fr": "Livre", "example_ht": "Louvri liv ou nan paj dis.", "example_fr": "Ouvre ton livre à la page dix." },
-        { "word": "Kaye", "translation_fr": "Cahier", "example_ht": "Ekri devwa a nan kaye ou.", "example_fr": "Écris le devoir dans ton cahier." }
+        {
+          "word": "Lekòl",
+          "translation_fr": "École",
+          "example_ht": "Mwen ale lekòl chak maten.",
+          "example_fr": "Je vais à l'école chaque matin."
+        },
+        {
+          "word": "Pwofesè",
+          "translation_fr": "Professeur",
+          "example_ht": "Pwofesè a ap esplike leson an.",
+          "example_fr": "Le professeur explique la leçon."
+        },
+        {
+          "word": "Elèv",
+          "translation_fr": "Élève",
+          "example_ht": "Elèv yo ap koute ak atansyon.",
+          "example_fr": "Les élèves écoutent attentivement."
+        },
+        {
+          "word": "Liv",
+          "translation_fr": "Livre",
+          "example_ht": "Louvri liv ou nan paj dis.",
+          "example_fr": "Ouvre ton livre à la page dix."
+        },
+        {
+          "word": "Kaye",
+          "translation_fr": "Cahier",
+          "example_ht": "Ekri devwa a nan kaye ou.",
+          "example_fr": "Écris le devoir dans ton cahier."
+        }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Èske ou gen liv ou ak kaye ou jodi a?", "text_fr": "As-tu ton livre et ton cahier aujourd'hui ?" },
-        { "speaker": "Elèv", "text_ht": "Wi, tout bagay nan sak lekòl mwen.", "text_fr": "Oui, tout est dans mon sac d'école." }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Èske ou gen liv ou ak kaye ou jodi a?",
+          "text_fr": "As-tu ton livre et ton cahier aujourd'hui ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi, tout bagay nan sak lekòl mwen.",
+          "text_fr": "Oui, tout est dans mon sac d'école."
+        }
       ],
       "quiz": [
         {
           "question_ht": "Ki kote elèv yo ekri nòt yo?",
-          "options": ["Nan kaye", "Nan dlo", "Nan pen", "Nan soup"],
+          "options": [
+            "Nan kaye",
+            "Nan dlo",
+            "Nan pen",
+            "Nan soup"
+          ],
           "correct_index": 0,
           "explanation_ht": "Elèv yo ekri nòt yo nan « kaye »."
         }
@@ -277,10 +534,15 @@
         "type": "dictation",
         "prompt_ht": "Koute oswa li fraz la epi ekri l san erè òtograf.",
         "items": [
-          { "target": "Elèv la ap li liv li nan lekòl la." },
-          { "target": "Pwofesè a ekri sou tablo a." }
+          {
+            "target": "Elèv la ap li liv li nan lekòl la."
+          },
+          {
+            "target": "Pwofesè a ekri sou tablo a."
+          }
         ]
-      }
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_07_jounen",
@@ -292,19 +554,52 @@
       "xp_reward": 80,
       "activity_type": "quiz",
       "vocabulary": [
-        { "word": "Maten", "translation_fr": "Matin", "example_ht": "Chak maten mwen bwè kafe.", "example_fr": "Chaque matin je bois du café." },
-        { "word": "Midi", "translation_fr": "Midi", "example_ht": "A midi nou pran yon ti repo.", "example_fr": "À midi nous prenons un peu de repos." },
-        { "word": "Aprèmidi", "translation_fr": "Après-midi", "example_ht": "Nan aprèmidi mwen fè devwa m.", "example_fr": "L'après-midi je fais mes devoirs." },
-        { "word": "Lannwit", "translation_fr": "Nuit", "example_ht": "Lannwit nou dòmi byen.", "example_fr": "La nuit nous dormons bien." }
+        {
+          "word": "Maten",
+          "translation_fr": "Matin",
+          "example_ht": "Chak maten mwen bwè kafe.",
+          "example_fr": "Chaque matin je bois du café."
+        },
+        {
+          "word": "Midi",
+          "translation_fr": "Midi",
+          "example_ht": "A midi nou pran yon ti repo.",
+          "example_fr": "À midi nous prenons un peu de repos."
+        },
+        {
+          "word": "Aprèmidi",
+          "translation_fr": "Après-midi",
+          "example_ht": "Nan aprèmidi mwen fè devwa m.",
+          "example_fr": "L'après-midi je fais mes devoirs."
+        },
+        {
+          "word": "Lannwit",
+          "translation_fr": "Nuit",
+          "example_ht": "Lannwit nou dòmi byen.",
+          "example_fr": "La nuit nous dormons bien."
+        }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Ki lè ou konn etidye kreyòl?", "text_fr": "Quand as-tu l'habitude d'étudier le créole ?" },
-        { "speaker": "Elèv", "text_ht": "Mwen etidye nan aprèmidi apre lekòl.", "text_fr": "J'étudie l'après-midi après l'école." }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ki lè ou konn etidye kreyòl?",
+          "text_fr": "Quand as-tu l'habitude d'étudier le créole ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen etidye nan aprèmidi apre lekòl.",
+          "text_fr": "J'étudie l'après-midi après l'école."
+        }
       ],
       "quiz": [
         {
           "question_ht": "Ki moman nan jounen an lè solèy la kouche?",
-          "options": ["Maten", "Midi", "Lannwit", "Bonjou"],
+          "options": [
+            "Maten",
+            "Midi",
+            "Lannwit",
+            "Bonjou"
+          ],
           "correct_index": 2,
           "explanation_ht": "Lè solèy la kouche e li fè nwa, se « lannwit »."
         }
@@ -312,8 +607,14 @@
       "game": {
         "type": "ordering",
         "prompt_ht": "Klase moman jounen an depi pi bonè rive pi ta.",
-        "items": ["Maten", "Midi", "Aprèmidi", "Lannwit"]
-      }
+        "items": [
+          "Maten",
+          "Midi",
+          "Aprèmidi",
+          "Lannwit"
+        ]
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_08_emosyon",
@@ -325,19 +626,52 @@
       "xp_reward": 80,
       "activity_type": "dialogue",
       "vocabulary": [
-        { "word": "Kontan", "translation_fr": "Content(e) / Heureux(se)", "example_ht": "Mwen kontan paske mwen aprann vit!", "example_fr": "Je suis content parce que j'apprends vite !" },
-        { "word": "Tris", "translation_fr": "Triste", "example_ht": "Li tris paske zanmi l pati.", "example_fr": "Il est triste parce que son ami est parti." },
-        { "word": "Fatige", "translation_fr": "Fatigué(e)", "example_ht": "Mwen fatige apre travay la.", "example_fr": "Je suis fatigué après le travail." },
-        { "word": "Fache", "translation_fr": "Fâché(e)", "example_ht": "Pa fache, n ap rezoud pwoblèm nan.", "example_fr": "Ne te fâche pas, nous allons résoudre le problème." }
+        {
+          "word": "Kontan",
+          "translation_fr": "Content(e) / Heureux(se)",
+          "example_ht": "Mwen kontan paske mwen aprann vit!",
+          "example_fr": "Je suis content parce que j'apprends vite !"
+        },
+        {
+          "word": "Tris",
+          "translation_fr": "Triste",
+          "example_ht": "Li tris paske zanmi l pati.",
+          "example_fr": "Il est triste parce que son ami est parti."
+        },
+        {
+          "word": "Fatige",
+          "translation_fr": "Fatigué(e)",
+          "example_ht": "Mwen fatige apre travay la.",
+          "example_fr": "Je suis fatigué après le travail."
+        },
+        {
+          "word": "Fache",
+          "translation_fr": "Fâché(e)",
+          "example_ht": "Pa fache, n ap rezoud pwoblèm nan.",
+          "example_fr": "Ne te fâche pas, nous allons résoudre le problème."
+        }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Kòman ou santi ou jodi a?", "text_fr": "Comment te sens-tu aujourd'hui ?" },
-        { "speaker": "Elèv", "text_ht": "Mwen kontan anpil! Men mwen yon ti jan fatige.", "text_fr": "Je suis très content ! Mais je suis un peu fatigué." }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Kòman ou santi ou jodi a?",
+          "text_fr": "Comment te sens-tu aujourd'hui ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen kontan anpil! Men mwen yon ti jan fatige.",
+          "text_fr": "Je suis très content ! Mais je suis un peu fatigué."
+        }
       ],
       "quiz": [
         {
           "question_ht": "Kòman ou di « Je suis content » an kreyòl?",
-          "options": ["Mwen tris", "Mwen kontan", "Mwen fache", "Mwen fatige"],
+          "options": [
+            "Mwen tris",
+            "Mwen kontan",
+            "Mwen fache",
+            "Mwen fatige"
+          ],
           "correct_index": 1,
           "explanation_ht": "« Kontan » vle di content / heureux."
         }
@@ -346,9 +680,13 @@
         "type": "dialogue_roleplay",
         "prompt_ht": "Reponn KREYOLA sou kijan ou santi ou jodi a.",
         "items": [
-          { "prompt": "Ou fèk reyisi yon egzamen. Kòman ou ye?", "expected_keyword": "kontan" }
+          {
+            "prompt": "Ou fèk reyisi yon egzamen. Kòman ou ye?",
+            "expected_keyword": "kontan"
+          }
         ]
-      }
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_09_direksyon",
@@ -360,19 +698,52 @@
       "xp_reward": 90,
       "activity_type": "direction_game",
       "vocabulary": [
-        { "word": "Agòch", "translation_fr": "À gauche", "example_ht": "Vire agòch nan pwochen lari a.", "example_fr": "Tourne à gauche dans la prochaine rue." },
-        { "word": "Adwat", "translation_fr": "À droite", "example_ht": "Lekòl la sou bò adwat la.", "example_fr": "L'école est sur le côté droit." },
-        { "word": "Devan", "translation_fr": "Devant", "example_ht": "Mache dwat devan ou.", "example_fr": "Marche tout droit devant toi." },
-        { "word": "Dèyè", "translation_fr": "Derrière", "example_ht": "Jaden an dèyè kay la.", "example_fr": "Le jardin est derrière la maison." }
+        {
+          "word": "Agòch",
+          "translation_fr": "À gauche",
+          "example_ht": "Vire agòch nan pwochen lari a.",
+          "example_fr": "Tourne à gauche dans la prochaine rue."
+        },
+        {
+          "word": "Adwat",
+          "translation_fr": "À droite",
+          "example_ht": "Lekòl la sou bò adwat la.",
+          "example_fr": "L'école est sur le côté droit."
+        },
+        {
+          "word": "Devan",
+          "translation_fr": "Devant",
+          "example_ht": "Mache dwat devan ou.",
+          "example_fr": "Marche tout droit devant toi."
+        },
+        {
+          "word": "Dèyè",
+          "translation_fr": "Derrière",
+          "example_ht": "Jaden an dèyè kay la.",
+          "example_fr": "Le jardin est derrière la maison."
+        }
       ],
       "dialogue": [
-        { "speaker": "Elèv", "text_ht": "Eskize m, ki kote bibliyotèk la ye?", "text_fr": "Excusez-moi, où se trouve la bibliothèque ?" },
-        { "speaker": "KREYOLA", "text_ht": "Ale tout dwat, epi vire adwat!", "text_fr": "Va tout droit, puis tourne à droite !" }
+        {
+          "speaker": "Elèv",
+          "text_ht": "Eskize m, ki kote bibliyotèk la ye?",
+          "text_fr": "Excusez-moi, où se trouve la bibliothèque ?"
+        },
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ale tout dwat, epi vire adwat!",
+          "text_fr": "Va tout droit, puis tourne à droite !"
+        }
       ],
       "quiz": [
         {
           "question_ht": "Ki mo ki opoze ak « devan »?",
-          "options": ["Agòch", "Adwat", "Dèyè", "Anwo"],
+          "options": [
+            "Agòch",
+            "Adwat",
+            "Dèyè",
+            "Anwo"
+          ],
           "correct_index": 2,
           "explanation_ht": "Opoze « devan » se « dèyè »."
         }
@@ -381,11 +752,21 @@
         "type": "direction_puzzle",
         "prompt_ht": "Swiv enstriksyon yo pou jwenn wout lekòl la.",
         "items": [
-          { "instruction": "Vire agòch", "direction": "left" },
-          { "instruction": "Mache devan", "direction": "forward" },
-          { "instruction": "Vire adwat", "direction": "right" }
+          {
+            "instruction": "Vire agòch",
+            "direction": "left"
+          },
+          {
+            "instruction": "Mache devan",
+            "direction": "forward"
+          },
+          {
+            "instruction": "Vire adwat",
+            "direction": "right"
+          }
         ]
-      }
+      },
+      "age_group": "adults"
     },
     {
       "id": "lesson_10_revizyon",
@@ -397,29 +778,62 @@
       "xp_reward": 150,
       "activity_type": "final_quiz_badge",
       "vocabulary": [
-        { "word": "Felisitasyon", "translation_fr": "Félicitations", "example_ht": "Felisitasyon! Ou fini tout premye nivo yo!", "example_fr": "Félicitations ! Tu as terminé tous les premiers niveaux !" },
-        { "word": "Kouraj", "translation_fr": "Courage", "example_ht": "Kenbe kouraj ou, kreyòl la se yon bèl lang.", "example_fr": "Garde courage, le créole est une belle langue." }
+        {
+          "word": "Felisitasyon",
+          "translation_fr": "Félicitations",
+          "example_ht": "Felisitasyon! Ou fini tout premye nivo yo!",
+          "example_fr": "Félicitations ! Tu as terminé tous les premiers niveaux !"
+        },
+        {
+          "word": "Kouraj",
+          "translation_fr": "Courage",
+          "example_ht": "Kenbe kouraj ou, kreyòl la se yon bèl lang.",
+          "example_fr": "Garde courage, le créole est une belle langue."
+        }
       ],
       "dialogue": [
-        { "speaker": "KREYOLA", "text_ht": "Bravo! Ou rive nan dènye leson an. Èske ou pare pou defi final la?", "text_fr": "Bravo ! Tu es arrivé à la dernière leçon. Es-tu prêt pour le défi final ?" },
-        { "speaker": "Elèv", "text_ht": "Wi KREYOLA, mwen pare!", "text_fr": "Oui KREYOLA, je suis prêt !" }
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Bravo! Ou rive nan dènye leson an. Èske ou pare pou defi final la?",
+          "text_fr": "Bravo ! Tu es arrivé à la dernière leçon. Es-tu prêt pour le défi final ?"
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wi KREYOLA, mwen pare!",
+          "text_fr": "Oui KREYOLA, je suis prêt !"
+        }
       ],
       "quiz": [
         {
           "question_ht": "Ki fraz ki vle di « Je vais bien, merci »?",
-          "options": ["Mwen rele byen", "Mwen byen, mèsi", "Bonswa mèsi", "Mwen dèyè"],
+          "options": [
+            "Mwen rele byen",
+            "Mwen byen, mèsi",
+            "Bonswa mèsi",
+            "Mwen dèyè"
+          ],
           "correct_index": 1,
           "explanation_ht": "« Mwen byen, mèsi » se fraz egzak la."
         },
         {
           "question_ht": "Kòman nou ekri 3 ak 5 an kreyòl?",
-          "options": ["Twa ak senk", "Trois ak cinq", "De ak kat", "Youn ak dis"],
+          "options": [
+            "Twa ak senk",
+            "Trois ak cinq",
+            "De ak kat",
+            "Youn ak dis"
+          ],
           "correct_index": 0,
           "explanation_ht": "3 = twa, 5 = senk."
         },
         {
           "question_ht": "Si ou vle al « à droite », ki mo ou itilize?",
-          "options": ["Agòch", "Dèyè", "Adwat", "Devan"],
+          "options": [
+            "Agòch",
+            "Dèyè",
+            "Adwat",
+            "Devan"
+          ],
           "correct_index": 2,
           "explanation_ht": "« Adwat » vle di à droite."
         }
@@ -428,6 +842,1467 @@
         "type": "final_challenge",
         "prompt_ht": "Reyisi tout kesyon yo pou genyen badj « Mèt Kreyòl »!",
         "badge_reward": "Mèt Kreyòl - Nivo 1"
+      },
+      "age_group": "adults"
+    },
+    {
+      "id": "lesson_children_01",
+      "order": 1,
+      "age_group": "children",
+      "title_ht": "Bonjou ak orevwa",
+      "title_fr": "Bonjour et au revoir",
+      "level": "beginner",
+      "locked_by_default": false,
+      "xp_reward": 50,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Bonjou",
+          "translation_fr": "Bonjour",
+          "example_ht": "Bonjou se yon mo sou bonjou ak orevwa.",
+          "example_fr": "Bonjour est un mot sur bonjour et au revoir."
+        },
+        {
+          "word": "Bonswa",
+          "translation_fr": "Bonsoir",
+          "example_ht": "Mwen aprann mo bonswa la.",
+          "example_fr": "J’apprends le mot bonsoir."
+        },
+        {
+          "word": "N a wè pita",
+          "translation_fr": "À plus tard",
+          "example_ht": "Mwen aprann mo n a wè pita la.",
+          "example_fr": "J’apprends le mot à plus tard."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou bonjou ak orevwa.",
+          "text_fr": "Apprenons bonjour et au revoir."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Bonjou se yon mo sou bonjou ak orevwa.",
+          "text_fr": "Bonjour est un mot sur bonjour et au revoir."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Bonjou » vle di?",
+          "options": [
+            "Bonjour",
+            "Bonsoir",
+            "À plus tard"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Bonjou\" vle di Bonjour."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Bonjou se yon mo sou bonjou ak orevwa.",
+            "answer": "Bonjou"
+          },
+          {
+            "prompt": "Mwen aprann mo bonswa la.",
+            "answer": "Bonswa"
+          },
+          {
+            "prompt": "Mwen aprann mo n a wè pita la.",
+            "answer": "N a wè pita"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_02",
+      "order": 2,
+      "age_group": "children",
+      "title_ht": "Fanmi mwen",
+      "title_fr": "Ma famille",
+      "level": "beginner",
+      "locked_by_default": true,
+      "xp_reward": 55,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Manman",
+          "translation_fr": "Maman",
+          "example_ht": "Manman se yon mo sou fanmi mwen.",
+          "example_fr": "Maman est un mot sur ma famille."
+        },
+        {
+          "word": "Papa",
+          "translation_fr": "Papa",
+          "example_ht": "Mwen aprann mo papa la.",
+          "example_fr": "J’apprends le mot papa."
+        },
+        {
+          "word": "Frè",
+          "translation_fr": "Frère",
+          "example_ht": "Mwen aprann mo frè la.",
+          "example_fr": "J’apprends le mot frère."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou fanmi mwen.",
+          "text_fr": "Apprenons ma famille."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Manman se yon mo sou fanmi mwen.",
+          "text_fr": "Maman est un mot sur ma famille."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Manman » vle di?",
+          "options": [
+            "Maman",
+            "Papa",
+            "Frère"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Manman\" vle di Maman."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Manman se yon mo sou fanmi mwen.",
+            "answer": "Manman"
+          },
+          {
+            "prompt": "Mwen aprann mo papa la.",
+            "answer": "Papa"
+          },
+          {
+            "prompt": "Mwen aprann mo frè la.",
+            "answer": "Frè"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_03",
+      "order": 3,
+      "age_group": "children",
+      "title_ht": "Koulè yo",
+      "title_fr": "Les couleurs",
+      "level": "beginner",
+      "locked_by_default": true,
+      "xp_reward": 60,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Wouj",
+          "translation_fr": "Rouge",
+          "example_ht": "Wouj se yon mo sou koulè yo.",
+          "example_fr": "Rouge est un mot sur les couleurs."
+        },
+        {
+          "word": "Ble",
+          "translation_fr": "Bleu",
+          "example_ht": "Mwen aprann mo ble la.",
+          "example_fr": "J’apprends le mot bleu."
+        },
+        {
+          "word": "Vèt",
+          "translation_fr": "Vert",
+          "example_ht": "Mwen aprann mo vèt la.",
+          "example_fr": "J’apprends le mot vert."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou koulè yo.",
+          "text_fr": "Apprenons les couleurs."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Wouj se yon mo sou koulè yo.",
+          "text_fr": "Rouge est un mot sur les couleurs."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Wouj » vle di?",
+          "options": [
+            "Rouge",
+            "Bleu",
+            "Vert"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Wouj\" vle di Rouge."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Wouj se yon mo sou koulè yo.",
+            "answer": "Wouj"
+          },
+          {
+            "prompt": "Mwen aprann mo ble la.",
+            "answer": "Ble"
+          },
+          {
+            "prompt": "Mwen aprann mo vèt la.",
+            "answer": "Vèt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_04",
+      "order": 4,
+      "age_group": "children",
+      "title_ht": "Konte youn rive dis",
+      "title_fr": "Compter de 1 à 10",
+      "level": "beginner",
+      "locked_by_default": true,
+      "xp_reward": 65,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Youn",
+          "translation_fr": "Un",
+          "example_ht": "Youn se yon mo sou konte youn rive dis.",
+          "example_fr": "Un est un mot sur compter de 1 à 10."
+        },
+        {
+          "word": "De",
+          "translation_fr": "Deux",
+          "example_ht": "Mwen aprann mo de la.",
+          "example_fr": "J’apprends le mot deux."
+        },
+        {
+          "word": "Twa",
+          "translation_fr": "Trois",
+          "example_ht": "Mwen aprann mo twa la.",
+          "example_fr": "J’apprends le mot trois."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou konte youn rive dis.",
+          "text_fr": "Apprenons compter de 1 à 10."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Youn se yon mo sou konte youn rive dis.",
+          "text_fr": "Un est un mot sur compter de 1 à 10."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Youn » vle di?",
+          "options": [
+            "Un",
+            "Deux",
+            "Trois"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Youn\" vle di Un."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Youn se yon mo sou konte youn rive dis.",
+            "answer": "Youn"
+          },
+          {
+            "prompt": "Mwen aprann mo de la.",
+            "answer": "De"
+          },
+          {
+            "prompt": "Mwen aprann mo twa la.",
+            "answer": "Twa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_05",
+      "order": 5,
+      "age_group": "children",
+      "title_ht": "Bèt yo",
+      "title_fr": "Les animaux",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 70,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Chen",
+          "translation_fr": "Chien",
+          "example_ht": "Chen se yon mo sou bèt yo.",
+          "example_fr": "Chien est un mot sur les animaux."
+        },
+        {
+          "word": "Chat",
+          "translation_fr": "Chat",
+          "example_ht": "Mwen aprann mo chat la.",
+          "example_fr": "J’apprends le mot chat."
+        },
+        {
+          "word": "Zwazo",
+          "translation_fr": "Oiseau",
+          "example_ht": "Mwen aprann mo zwazo la.",
+          "example_fr": "J’apprends le mot oiseau."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou bèt yo.",
+          "text_fr": "Apprenons les animaux."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Chen se yon mo sou bèt yo.",
+          "text_fr": "Chien est un mot sur les animaux."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Chen » vle di?",
+          "options": [
+            "Chien",
+            "Chat",
+            "Oiseau"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Chen\" vle di Chien."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Chen se yon mo sou bèt yo.",
+            "answer": "Chen"
+          },
+          {
+            "prompt": "Mwen aprann mo chat la.",
+            "answer": "Chat"
+          },
+          {
+            "prompt": "Mwen aprann mo zwazo la.",
+            "answer": "Zwazo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_06",
+      "order": 6,
+      "age_group": "children",
+      "title_ht": "Manje ak fwi",
+      "title_fr": "Les aliments et les fruits",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 75,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Mango",
+          "translation_fr": "Mangue",
+          "example_ht": "Mango se yon mo sou manje ak fwi.",
+          "example_fr": "Mangue est un mot sur les aliments et les fruits."
+        },
+        {
+          "word": "Bannann",
+          "translation_fr": "Banane",
+          "example_ht": "Mwen aprann mo bannann la.",
+          "example_fr": "J’apprends le mot banane."
+        },
+        {
+          "word": "Diri",
+          "translation_fr": "Riz",
+          "example_ht": "Mwen aprann mo diri la.",
+          "example_fr": "J’apprends le mot riz."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou manje ak fwi.",
+          "text_fr": "Apprenons les aliments et les fruits."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mango se yon mo sou manje ak fwi.",
+          "text_fr": "Mangue est un mot sur les aliments et les fruits."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Mango » vle di?",
+          "options": [
+            "Mangue",
+            "Banane",
+            "Riz"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Mango\" vle di Mangue."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Mango se yon mo sou manje ak fwi.",
+            "answer": "Mango"
+          },
+          {
+            "prompt": "Mwen aprann mo bannann la.",
+            "answer": "Bannann"
+          },
+          {
+            "prompt": "Mwen aprann mo diri la.",
+            "answer": "Diri"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_07",
+      "order": 7,
+      "age_group": "children",
+      "title_ht": "Pati nan kò mwen",
+      "title_fr": "Les parties du corps",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 80,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Tèt",
+          "translation_fr": "Tête",
+          "example_ht": "Tèt se yon mo sou pati nan kò mwen.",
+          "example_fr": "Tète est un mot sur les parties du corps."
+        },
+        {
+          "word": "Je",
+          "translation_fr": "Œil",
+          "example_ht": "Mwen aprann mo je la.",
+          "example_fr": "J’apprends le mot Œil."
+        },
+        {
+          "word": "Men",
+          "translation_fr": "Main",
+          "example_ht": "Mwen aprann mo men la.",
+          "example_fr": "J’apprends le mot main."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou pati nan kò mwen.",
+          "text_fr": "Apprenons les parties du corps."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Tèt se yon mo sou pati nan kò mwen.",
+          "text_fr": "Tète est un mot sur les parties du corps."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Tèt » vle di?",
+          "options": [
+            "Tête",
+            "Œil",
+            "Main"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Tèt\" vle di Tête."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Tèt se yon mo sou pati nan kò mwen.",
+            "answer": "Tèt"
+          },
+          {
+            "prompt": "Mwen aprann mo je la.",
+            "answer": "Je"
+          },
+          {
+            "prompt": "Mwen aprann mo men la.",
+            "answer": "Men"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_08",
+      "order": 8,
+      "age_group": "children",
+      "title_ht": "Emosyon mwen",
+      "title_fr": "Les émotions",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 85,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Kontan",
+          "translation_fr": "Content",
+          "example_ht": "Kontan se yon mo sou emosyon mwen.",
+          "example_fr": "Content est un mot sur les Émotions."
+        },
+        {
+          "word": "Tris",
+          "translation_fr": "Triste",
+          "example_ht": "Mwen aprann mo tris la.",
+          "example_fr": "J’apprends le mot triste."
+        },
+        {
+          "word": "Fache",
+          "translation_fr": "Fâché",
+          "example_ht": "Mwen aprann mo fache la.",
+          "example_fr": "J’apprends le mot fâché."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou emosyon mwen.",
+          "text_fr": "Apprenons les Émotions."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Kontan se yon mo sou emosyon mwen.",
+          "text_fr": "Content est un mot sur les Émotions."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Kontan » vle di?",
+          "options": [
+            "Content",
+            "Triste",
+            "Fâché"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Kontan\" vle di Content."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Kontan se yon mo sou emosyon mwen.",
+            "answer": "Kontan"
+          },
+          {
+            "prompt": "Mwen aprann mo tris la.",
+            "answer": "Tris"
+          },
+          {
+            "prompt": "Mwen aprann mo fache la.",
+            "answer": "Fache"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_09",
+      "order": 9,
+      "age_group": "children",
+      "title_ht": "Lekòl ak materyèl",
+      "title_fr": "École et fournitures",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 90,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Liv",
+          "translation_fr": "Livre",
+          "example_ht": "Liv se yon mo sou lekòl ak materyèl.",
+          "example_fr": "Livre est un mot sur École et fournitures."
+        },
+        {
+          "word": "Kreyon",
+          "translation_fr": "Crayon",
+          "example_ht": "Mwen aprann mo kreyon la.",
+          "example_fr": "J’apprends le mot crayon."
+        },
+        {
+          "word": "Pwofesè",
+          "translation_fr": "Professeur",
+          "example_ht": "Mwen aprann mo pwofesè la.",
+          "example_fr": "J’apprends le mot professeur."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou lekòl ak materyèl.",
+          "text_fr": "Apprenons École et fournitures."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Liv se yon mo sou lekòl ak materyèl.",
+          "text_fr": "Livre est un mot sur École et fournitures."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Liv » vle di?",
+          "options": [
+            "Livre",
+            "Crayon",
+            "Professeur"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Liv\" vle di Livre."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Liv se yon mo sou lekòl ak materyèl.",
+            "answer": "Liv"
+          },
+          {
+            "prompt": "Mwen aprann mo kreyon la.",
+            "answer": "Kreyon"
+          },
+          {
+            "prompt": "Mwen aprann mo pwofesè la.",
+            "answer": "Pwofesè"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_children_10",
+      "order": 10,
+      "age_group": "children",
+      "title_ht": "Jwèt ak aktivite",
+      "title_fr": "Jeux et activités",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 95,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Jwe",
+          "translation_fr": "Jouer",
+          "example_ht": "Jwe se yon mo sou jwèt ak aktivite.",
+          "example_fr": "Jouer est un mot sur jeux et activités."
+        },
+        {
+          "word": "Kouri",
+          "translation_fr": "Courir",
+          "example_ht": "Mwen aprann mo kouri la.",
+          "example_fr": "J’apprends le mot courir."
+        },
+        {
+          "word": "Desine",
+          "translation_fr": "Dessiner",
+          "example_ht": "Mwen aprann mo desine la.",
+          "example_fr": "J’apprends le mot dessiner."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou jwèt ak aktivite.",
+          "text_fr": "Apprenons jeux et activités."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Jwe se yon mo sou jwèt ak aktivite.",
+          "text_fr": "Jouer est un mot sur jeux et activités."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Jwe » vle di?",
+          "options": [
+            "Jouer",
+            "Courir",
+            "Dessiner"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Jwe\" vle di Jouer."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Jwe se yon mo sou jwèt ak aktivite.",
+            "answer": "Jwe"
+          },
+          {
+            "prompt": "Mwen aprann mo kouri la.",
+            "answer": "Kouri"
+          },
+          {
+            "prompt": "Mwen aprann mo desine la.",
+            "answer": "Desine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_01",
+      "order": 1,
+      "age_group": "teens",
+      "title_ht": "Prezante tèt mwen",
+      "title_fr": "Se présenter",
+      "level": "beginner",
+      "locked_by_default": false,
+      "xp_reward": 50,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Mwen rele",
+          "translation_fr": "Je m’appelle",
+          "example_ht": "Mwen rele se yon mo sou prezante tèt mwen.",
+          "example_fr": "Je m’appelle est un mot sur se présenter."
+        },
+        {
+          "word": "Mwen soti",
+          "translation_fr": "Je viens de",
+          "example_ht": "Mwen aprann mo mwen soti la.",
+          "example_fr": "J’apprends le mot je viens de."
+        },
+        {
+          "word": "Mwen gen...an",
+          "translation_fr": "J’ai ... ans",
+          "example_ht": "Mwen aprann mo mwen gen...an la.",
+          "example_fr": "J’apprends le mot j’ai ... ans."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou prezante tèt mwen.",
+          "text_fr": "Apprenons se présenter."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mwen rele se yon mo sou prezante tèt mwen.",
+          "text_fr": "Je m’appelle est un mot sur se présenter."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Mwen rele » vle di?",
+          "options": [
+            "Je m’appelle",
+            "Je viens de",
+            "J’ai ... ans"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Mwen rele\" vle di Je m’appelle."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Mwen rele se yon mo sou prezante tèt mwen.",
+            "answer": "Mwen rele"
+          },
+          {
+            "prompt": "Mwen aprann mo mwen soti la.",
+            "answer": "Mwen soti"
+          },
+          {
+            "prompt": "Mwen aprann mo mwen gen...an la.",
+            "answer": "Mwen gen...an"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_02",
+      "order": 2,
+      "age_group": "teens",
+      "title_ht": "Zanmi ak relasyon",
+      "title_fr": "Les amis et les relations",
+      "level": "beginner",
+      "locked_by_default": true,
+      "xp_reward": 55,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Zanmi",
+          "translation_fr": "Ami",
+          "example_ht": "Zanmi se yon mo sou zanmi ak relasyon.",
+          "example_fr": "Ami est un mot sur les amis et les relations."
+        },
+        {
+          "word": "Fè konesans",
+          "translation_fr": "Faire connaissance",
+          "example_ht": "Mwen aprann mo fè konesans la.",
+          "example_fr": "J’apprends le mot faire connaissance."
+        },
+        {
+          "word": "Fè konfyans",
+          "translation_fr": "Faire confiance",
+          "example_ht": "Mwen aprann mo fè konfyans la.",
+          "example_fr": "J’apprends le mot faire confiance."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou zanmi ak relasyon.",
+          "text_fr": "Apprenons les amis et les relations."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Zanmi se yon mo sou zanmi ak relasyon.",
+          "text_fr": "Ami est un mot sur les amis et les relations."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Zanmi » vle di?",
+          "options": [
+            "Ami",
+            "Faire connaissance",
+            "Faire confiance"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Zanmi\" vle di Ami."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Zanmi se yon mo sou zanmi ak relasyon.",
+            "answer": "Zanmi"
+          },
+          {
+            "prompt": "Mwen aprann mo fè konesans la.",
+            "answer": "Fè konesans"
+          },
+          {
+            "prompt": "Mwen aprann mo fè konfyans la.",
+            "answer": "Fè konfyans"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_03",
+      "order": 3,
+      "age_group": "teens",
+      "title_ht": "Sa mwen renmen fè",
+      "title_fr": "Goûts, loisirs et musique",
+      "level": "beginner",
+      "locked_by_default": true,
+      "xp_reward": 60,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Mizik",
+          "translation_fr": "Musique",
+          "example_ht": "Mizik se yon mo sou sa mwen renmen fè.",
+          "example_fr": "Musique est un mot sur goûts, loisirs et musique."
+        },
+        {
+          "word": "Danse",
+          "translation_fr": "Danser",
+          "example_ht": "Mwen aprann mo danse la.",
+          "example_fr": "J’apprends le mot danser."
+        },
+        {
+          "word": "Chante",
+          "translation_fr": "Chanter",
+          "example_ht": "Mwen aprann mo chante la.",
+          "example_fr": "J’apprends le mot chanter."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou sa mwen renmen fè.",
+          "text_fr": "Apprenons goûts, loisirs et musique."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mizik se yon mo sou sa mwen renmen fè.",
+          "text_fr": "Musique est un mot sur goûts, loisirs et musique."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Mizik » vle di?",
+          "options": [
+            "Musique",
+            "Danser",
+            "Chanter"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Mizik\" vle di Musique."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Mizik se yon mo sou sa mwen renmen fè.",
+            "answer": "Mizik"
+          },
+          {
+            "prompt": "Mwen aprann mo danse la.",
+            "answer": "Danse"
+          },
+          {
+            "prompt": "Mwen aprann mo chante la.",
+            "answer": "Chante"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_04",
+      "order": 4,
+      "age_group": "teens",
+      "title_ht": "Lekòl ak pwojè",
+      "title_fr": "École, matières et projets",
+      "level": "beginner",
+      "locked_by_default": true,
+      "xp_reward": 65,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Devwa",
+          "translation_fr": "Devoirs",
+          "example_ht": "Devwa se yon mo sou lekòl ak pwojè.",
+          "example_fr": "Devoirs est un mot sur École, matières et projets."
+        },
+        {
+          "word": "Matematik",
+          "translation_fr": "Mathématiques",
+          "example_ht": "Mwen aprann mo matematik la.",
+          "example_fr": "J’apprends le mot mathématiques."
+        },
+        {
+          "word": "Pwojè",
+          "translation_fr": "Projet",
+          "example_ht": "Mwen aprann mo pwojè la.",
+          "example_fr": "J’apprends le mot projet."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou lekòl ak pwojè.",
+          "text_fr": "Apprenons École, matières et projets."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Devwa se yon mo sou lekòl ak pwojè.",
+          "text_fr": "Devoirs est un mot sur École, matières et projets."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Devwa » vle di?",
+          "options": [
+            "Devoirs",
+            "Mathématiques",
+            "Projet"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Devwa\" vle di Devoirs."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Devwa se yon mo sou lekòl ak pwojè.",
+            "answer": "Devwa"
+          },
+          {
+            "prompt": "Mwen aprann mo matematik la.",
+            "answer": "Matematik"
+          },
+          {
+            "prompt": "Mwen aprann mo pwojè la.",
+            "answer": "Pwojè"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_05",
+      "order": 5,
+      "age_group": "teens",
+      "title_ht": "Emosyon ak byennèt",
+      "title_fr": "Émotions et bien-être",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 70,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Enkyè",
+          "translation_fr": "Inquiet",
+          "example_ht": "Enkyè se yon mo sou emosyon ak byennèt.",
+          "example_fr": "Inquiet est un mot sur Émotions et bien-être."
+        },
+        {
+          "word": "Kontan",
+          "translation_fr": "Content",
+          "example_ht": "Mwen aprann mo kontan la.",
+          "example_fr": "J’apprends le mot content."
+        },
+        {
+          "word": "Repoze",
+          "translation_fr": "Se reposer",
+          "example_ht": "Mwen aprann mo repoze la.",
+          "example_fr": "J’apprends le mot se reposer."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou emosyon ak byennèt.",
+          "text_fr": "Apprenons Émotions et bien-être."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Enkyè se yon mo sou emosyon ak byennèt.",
+          "text_fr": "Inquiet est un mot sur Émotions et bien-être."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Enkyè » vle di?",
+          "options": [
+            "Inquiet",
+            "Content",
+            "Se reposer"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Enkyè\" vle di Inquiet."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Enkyè se yon mo sou emosyon ak byennèt.",
+            "answer": "Enkyè"
+          },
+          {
+            "prompt": "Mwen aprann mo kontan la.",
+            "answer": "Kontan"
+          },
+          {
+            "prompt": "Mwen aprann mo repoze la.",
+            "answer": "Repoze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_06",
+      "order": 6,
+      "age_group": "teens",
+      "title_ht": "Rezo sosyal ak kominikasyon",
+      "title_fr": "Réseaux sociaux et communication",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 75,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Mesaj",
+          "translation_fr": "Message",
+          "example_ht": "Mesaj se yon mo sou rezo sosyal ak kominikasyon.",
+          "example_fr": "Message est un mot sur réseaux sociaux et communication."
+        },
+        {
+          "word": "Rele",
+          "translation_fr": "Appeler",
+          "example_ht": "Mwen aprann mo rele la.",
+          "example_fr": "J’apprends le mot appeler."
+        },
+        {
+          "word": "Sekirite",
+          "translation_fr": "Sécurité",
+          "example_ht": "Mwen aprann mo sekirite la.",
+          "example_fr": "J’apprends le mot sécurité."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou rezo sosyal ak kominikasyon.",
+          "text_fr": "Apprenons réseaux sociaux et communication."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Mesaj se yon mo sou rezo sosyal ak kominikasyon.",
+          "text_fr": "Message est un mot sur réseaux sociaux et communication."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Mesaj » vle di?",
+          "options": [
+            "Message",
+            "Appeler",
+            "Sécurité"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Mesaj\" vle di Message."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Mesaj se yon mo sou rezo sosyal ak kominikasyon.",
+            "answer": "Mesaj"
+          },
+          {
+            "prompt": "Mwen aprann mo rele la.",
+            "answer": "Rele"
+          },
+          {
+            "prompt": "Mwen aprann mo sekirite la.",
+            "answer": "Sekirite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_07",
+      "order": 7,
+      "age_group": "teens",
+      "title_ht": "Rad ak stil",
+      "title_fr": "Vêtements et style",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 80,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Chemiz",
+          "translation_fr": "Chemise",
+          "example_ht": "Chemiz se yon mo sou rad ak stil.",
+          "example_fr": "Chemise est un mot sur vètements et style."
+        },
+        {
+          "word": "Soulye",
+          "translation_fr": "Chaussures",
+          "example_ht": "Mwen aprann mo soulye la.",
+          "example_fr": "J’apprends le mot chaussures."
+        },
+        {
+          "word": "Mete",
+          "translation_fr": "Porter",
+          "example_ht": "Mwen aprann mo mete la.",
+          "example_fr": "J’apprends le mot porter."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou rad ak stil.",
+          "text_fr": "Apprenons vètements et style."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Chemiz se yon mo sou rad ak stil.",
+          "text_fr": "Chemise est un mot sur vètements et style."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Chemiz » vle di?",
+          "options": [
+            "Chemise",
+            "Chaussures",
+            "Porter"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Chemiz\" vle di Chemise."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Chemiz se yon mo sou rad ak stil.",
+            "answer": "Chemiz"
+          },
+          {
+            "prompt": "Mwen aprann mo soulye la.",
+            "answer": "Soulye"
+          },
+          {
+            "prompt": "Mwen aprann mo mete la.",
+            "answer": "Mete"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_08",
+      "order": 8,
+      "age_group": "teens",
+      "title_ht": "Sòti ak direksyon",
+      "title_fr": "Sorties et directions",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 85,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Dwat",
+          "translation_fr": "Tout droit",
+          "example_ht": "Dwat se yon mo sou sòti ak direksyon.",
+          "example_fr": "Tout droit est un mot sur sorties et directions."
+        },
+        {
+          "word": "Agoch",
+          "translation_fr": "À gauche",
+          "example_ht": "Mwen aprann mo agoch la.",
+          "example_fr": "J’apprends le mot À gauche."
+        },
+        {
+          "word": "Toupre",
+          "translation_fr": "Près de",
+          "example_ht": "Mwen aprann mo toupre la.",
+          "example_fr": "J’apprends le mot près de."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou sòti ak direksyon.",
+          "text_fr": "Apprenons sorties et directions."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Dwat se yon mo sou sòti ak direksyon.",
+          "text_fr": "Tout droit est un mot sur sorties et directions."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Dwat » vle di?",
+          "options": [
+            "Tout droit",
+            "À gauche",
+            "Près de"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Dwat\" vle di Tout droit."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Dwat se yon mo sou sòti ak direksyon.",
+            "answer": "Dwat"
+          },
+          {
+            "prompt": "Mwen aprann mo agoch la.",
+            "answer": "Agoch"
+          },
+          {
+            "prompt": "Mwen aprann mo toupre la.",
+            "answer": "Toupre"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_09",
+      "order": 9,
+      "age_group": "teens",
+      "title_ht": "Fanmi ak responsablite",
+      "title_fr": "Famille et responsabilités",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 90,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Ede",
+          "translation_fr": "Aider",
+          "example_ht": "Ede se yon mo sou fanmi ak responsablite.",
+          "example_fr": "Aider est un mot sur famille et responsabilités."
+        },
+        {
+          "word": "Responsablite",
+          "translation_fr": "Responsabilitè",
+          "example_ht": "Mwen aprann mo responsablite la.",
+          "example_fr": "J’apprends le mot responsabilité."
+        },
+        {
+          "word": "Respekte",
+          "translation_fr": "Respecter",
+          "example_ht": "Mwen aprann mo respekte la.",
+          "example_fr": "J’apprends le mot respecter."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou fanmi ak responsablite.",
+          "text_fr": "Apprenons famille et responsabilités."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Ede se yon mo sou fanmi ak responsablite.",
+          "text_fr": "Aider est un mot sur famille et responsabilités."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Ede » vle di?",
+          "options": [
+            "Aider",
+            "Responsabilitè",
+            "Respecter"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Ede\" vle di Aider."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Ede se yon mo sou fanmi ak responsablite.",
+            "answer": "Ede"
+          },
+          {
+            "prompt": "Mwen aprann mo responsablite la.",
+            "answer": "Responsablite"
+          },
+          {
+            "prompt": "Mwen aprann mo respekte la.",
+            "answer": "Respekte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson_teens_10",
+      "order": 10,
+      "age_group": "teens",
+      "title_ht": "Objektif ak lavni",
+      "title_fr": "Objectifs et avenir",
+      "level": "intermediate",
+      "locked_by_default": true,
+      "xp_reward": 95,
+      "activity_type": "quiz_and_dialogue",
+      "vocabulary": [
+        {
+          "word": "Lavni",
+          "translation_fr": "Avenir",
+          "example_ht": "Lavni se yon mo sou objektif ak lavni.",
+          "example_fr": "Avenir est un mot sur objectifs et avenir."
+        },
+        {
+          "word": "Objektif",
+          "translation_fr": "Objectif",
+          "example_ht": "Mwen aprann mo objektif la.",
+          "example_fr": "J’apprends le mot objectif."
+        },
+        {
+          "word": "Rèv",
+          "translation_fr": "Rève",
+          "example_ht": "Mwen aprann mo rèv la.",
+          "example_fr": "J’apprends le mot rève."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "KREYOLA",
+          "text_ht": "Ann aprann sou objektif ak lavni.",
+          "text_fr": "Apprenons objectifs et avenir."
+        },
+        {
+          "speaker": "Elèv",
+          "text_ht": "Lavni se yon mo sou objektif ak lavni.",
+          "text_fr": "Avenir est un mot sur objectifs et avenir."
+        }
+      ],
+      "quiz": [
+        {
+          "question_ht": "Kisa « Lavni » vle di?",
+          "options": [
+            "Avenir",
+            "Objectif",
+            "Rève"
+          ],
+          "correct_index": 0,
+          "explanation_ht": "\"Lavni\" vle di Avenir."
+        }
+      ],
+      "game": {
+        "type": "dialogue_choice",
+        "prompt_ht": "Chwazi bon mo a.",
+        "items": [
+          {
+            "prompt": "Lavni se yon mo sou objektif ak lavni.",
+            "answer": "Lavni"
+          },
+          {
+            "prompt": "Mwen aprann mo objektif la.",
+            "answer": "Objektif"
+          },
+          {
+            "prompt": "Mwen aprann mo rèv la.",
+            "answer": "Rèv"
+          }
+        ]
       }
     }
   ]

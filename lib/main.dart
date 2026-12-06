@@ -321,8 +321,15 @@ class _HomeShellState extends State<HomeShell> {
       final savedIds = prefs.getStringList('kreyola_completed_lessons') ?? [];
       final raw = await rootBundle.loadString('assets/data/lessons.json');
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final ageGroup = widget.age < 13
+          ? 'children'
+          : widget.age < 18
+          ? 'teens'
+          : 'adults';
       final list = (decoded['lessons'] as List<dynamic>)
-          .cast<Map<String, dynamic>>();
+          .cast<Map<String, dynamic>>()
+          .where((lesson) => lesson['age_group'] == ageGroup)
+          .toList();
       if (!mounted) return;
       setState(() {
         _xp = savedXp;
@@ -493,7 +500,7 @@ class KreyolaBottomNav extends StatelessWidget {
       (Icons.chat_bubble_rounded, 'KREYOLA'),
       (Icons.trending_up_rounded, 'Pwogrè'),
       (Icons.menu_book_rounded, 'Diksyonè'),
-      (Icons.person_rounded, 'Paramèt'),
+      (Icons.settings_rounded, 'Paramèt'),
     ];
 
     return Container(

@@ -11,6 +11,7 @@ import 'dictionary_repository.dart';
 import 'dictionary_text.dart';
 import 'audio/voice_recording_service.dart';
 import 'audio/speech_transcription_api.dart';
+import 'audio/voice_chat_mode.dart';
 import 'kreyola_mascot.dart';
 import 'sound_service.dart';
 import 'theme.dart';
@@ -80,12 +81,7 @@ class _ChatPageState extends State<ChatPage> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
   late final List<ChatMessage> _messages;
-  bool _listening = false;
   late final VoicePracticeRecorder _voiceRecorder;
-  String? _recordedTake;
-  String? _transcriptionError;
-  String? _draftBeforeRecording;
-  bool _transcribing = false;
   bool _hasInternet = false;
   bool _apiReachable = false;
   bool _isOnline = false;
@@ -129,6 +125,14 @@ class _ChatPageState extends State<ChatPage> {
       final decoded = jsonDecode(rawLessons) as Map<String, dynamic>;
       final lessonsList = (decoded['lessons'] as List<dynamic>? ?? const [])
           .whereType<Map<String, dynamic>>()
+          .where((lesson) {
+            final group = widget.age < 13
+                ? 'children'
+                : widget.age < 18
+                ? 'teens'
+                : 'adults';
+            return lesson['age_group'] == group;
+          })
           .toList();
       if (!mounted) return;
       setState(() {
@@ -636,96 +640,40 @@ class _ChatPageState extends State<ChatPage> {
         .firstOrNull;
   }
 
-  Future<void> _toggleMic() async {
+  Future<void> _openVoiceMode() async {
     KreyolaSound.tap();
-    if (_listening) {
-      try {
-        final take = await _voiceRecorder.stop();
-        if (!mounted) return;
-        final previousTake = _recordedTake;
-        setState(() {
-          _listening = false;
-          _recordedTake = take;
-          _transcriptionError = null;
-        });
-        if (previousTake != null) {
-          unawaited(_voiceRecorder.delete(previousTake));
-        }
-        unawaited(_transcribeRecording());
-      } catch (error) {
-        if (!mounted) return;
-        setState(() => _listening = false);
-        _showVoiceError(error);
-      }
-      return;
-    }
-
-    try {
-      final oldTake = _recordedTake;
-      if (oldTake != null) {
-        await _voiceRecorder.delete(oldTake);
-        if (mounted) setState(() => _recordedTake = null);
-      }
-      _draftBeforeRecording = _controller.text.trim();
-      await _voiceRecorder.start();
-      if (!mounted) {
-        final abandonedTake = await _voiceRecorder.stop();
-        await _voiceRecorder.delete(abandonedTake);
-        return;
-      }
-      setState(() => _listening = true);
-    } catch (error) {
-      if (mounted) {
-        _showVoiceError(error);
-      }
-    }
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => VoiceChatMode(
+          recorder: _voiceRecorder,
+          transcriber: widget.speechTranscriber ?? SpeechTranscriptionApi(),
+          onSend: _sendVoiceMessage,
+        ),
+      ),
+    );
   }
 
-  Future<void> _transcribeRecording() async {
-    final take = _recordedTake;
-    if (take == null || _transcribing) return;
-    setState(() {
-      _transcribing = true;
-      _transcriptionError = null;
-    });
-    try {
-      final bytes = await _voiceRecorder.readBytes(take);
-      final result =
-          await (widget.speechTranscriber ?? SpeechTranscriptionApi())
-              .transcribe(bytes);
-      if (!mounted) return;
-      final draft = _draftBeforeRecording?.trim() ?? '';
-      final text = draft.isEmpty ? result.text : '$draft ${result.text}';
-      _controller.value = TextEditingValue(
-        text: text,
-        selection: TextSelection.collapsed(offset: text.length),
-      );
-      setState(() => _transcriptionError = null);
-    } catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _transcriptionError = error is SpeechTranscriptionException
-            ? error.message
-            : 'Pa t kapab transkri anrejistreman an. Eseye ankò.';
-      });
-    } finally {
-      if (mounted) setState(() => _transcribing = false);
+  Future<String?> _sendVoiceMessage(String transcript) async {
+    if (!mounted || transcript.trim().isEmpty) return null;
+    final draft = _controller.text.trim();
+    final message = draft.isEmpty
+        ? transcript.trim()
+        : draft + ' ' + transcript.trim();
+    _controller.value = TextEditingValue(
+      text: message,
+      selection: TextSelection.collapsed(offset: message.length),
+    );
+    await _sendMessage();
+    if (!mounted) return null;
+    for (final item in _messages.reversed) {
+      if (!item.isUser) return item.text;
     }
+    return null;
   }
 
   Future<void> _disposeVoiceRecorder() async {
-    final take = _recordedTake;
-    if (take != null) await _voiceRecorder.delete(take);
     await _voiceRecorder.dispose();
-  }
-
-  void _showVoiceError(Object error) {
-    final message = error is VoiceRecordingException
-        ? error.message
-        : 'Pa t kapab kòmanse mikwo a. Verifye pèmisyon mikwo a epi eseye ankò.';
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -887,44 +835,6 @@ class _ChatPageState extends State<ChatPage> {
           ),
         ),
         const SizedBox(height: 8),
-        if (_transcribing || _transcriptionError != null)
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            padding: const EdgeInsets.all(12),
-            decoration: ShapeDecoration(
-              color: Colors.white,
-              shape: kreyolaSquircle(12, borderColor: KreyolaColors.border),
-            ),
-            child: _transcribing
-                ? const Row(
-                    children: [
-                      SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                      SizedBox(width: 10),
-                      Text('M ap transkri vwa a...'),
-                    ],
-                  )
-                : Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          _transcriptionError!,
-                          style: AppText.body(13, color: KreyolaColors.red),
-                        ),
-                      ),
-                      TextButton.icon(
-                        onPressed: _transcribing ? null : _transcribeRecording,
-                        icon: const Icon(Icons.refresh_rounded),
-                        label: const Text('Eseye ankò'),
-                      ),
-                    ],
-                  ),
-          ),
         Container(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
           decoration: const BoxDecoration(
@@ -934,63 +844,19 @@ class _ChatPageState extends State<ChatPage> {
           child: Row(
             children: [
               IconButton(
-                onPressed: _toggleMic,
-                tooltip: _listening
-                    ? 'Sispann anrejistreman'
-                    : 'Anrejistre vwa ou',
-                icon: Icon(
-                  _listening ? Icons.mic_rounded : Icons.mic_none_rounded,
-                ),
+                onPressed: _sending ? null : _openVoiceMode,
+                tooltip: 'Pale ak KREYOLA',
+                icon: const Icon(Icons.mic_none_rounded),
                 style: IconButton.styleFrom(
-                  backgroundColor: _listening
-                      ? KreyolaColors.red.withValues(alpha: 0.12)
-                      : KreyolaColors.blueLight,
-                  foregroundColor: _listening
-                      ? KreyolaColors.red
-                      : KreyolaColors.blue,
+                  backgroundColor: KreyolaColors.blueLight,
+                  foregroundColor: KreyolaColors.blue,
                 ),
               ),
-              if (_recordedTake != null) ...[
-                const SizedBox(width: 4),
-                IconButton(
-                  tooltip: 'Koute anrejistreman an',
-                  onPressed: () async {
-                    try {
-                      await _voiceRecorder.play(_recordedTake!);
-                    } catch (error) {
-                      if (mounted) _showVoiceError(error);
-                    }
-                  },
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  style: IconButton.styleFrom(
-                    backgroundColor: KreyolaColors.blueLight,
-                    foregroundColor: KreyolaColors.blue,
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Efase anrejistreman an',
-                  onPressed: () async {
-                    final take = _recordedTake;
-                    if (take == null) return;
-                    await _voiceRecorder.delete(take);
-                    if (mounted) {
-                      setState(() {
-                        _recordedTake = null;
-                        _transcriptionError = null;
-                      });
-                    }
-                  },
-                  icon: const Icon(Icons.delete_outline_rounded),
-                  style: IconButton.styleFrom(
-                    foregroundColor: KreyolaColors.muted,
-                  ),
-                ),
-              ],
               const SizedBox(width: 8),
               Expanded(
                 child: TextField(
                   controller: _controller,
-                  enabled: !_transcribing,
+                  enabled: !_sending,
                   textInputAction: TextInputAction.send,
                   onSubmitted: (_) => _sendMessage(),
                   decoration: InputDecoration(

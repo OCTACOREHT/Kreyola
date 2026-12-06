@@ -389,19 +389,6 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
                           ),
                         ),
                       ],
-                      if (_audioFailed) ...[
-                        const SizedBox(height: 12),
-                        Semantics(
-                          liveRegion: true,
-                          child: Text(
-                            _retryVoiceBytes != null
-                                ? 'Manyen boul la pou tande vwa a.'
-                                : 'Vwa a pa disponib pou kounye a.',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: KreyolaColors.muted),
-                          ),
-                        ),
-                      ],
                       const SizedBox(height: 24),
                       _primaryButton(),
                       const SizedBox(height: 8),
@@ -492,7 +479,12 @@ class _WelcomeOnboardingState extends State<WelcomeOnboarding>
                     FilteringTextInputFormatter.digitsOnly,
                     LengthLimitingTextInputFormatter(3),
                   ]
-                : [LengthLimitingTextInputFormatter(100)],
+                : [
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r"[\p{L}\p{M} '-]", unicode: true),
+                    ),
+                    LengthLimitingTextInputFormatter(100),
+                  ],
             onChanged: (_) {
               if (_error != null) setState(() => _error = null);
             },
